@@ -19,12 +19,18 @@ const anchors=[['setting','experiences','operations','locations'],['white-label'
 const mark=readFileSync('web/assets/mark.svg','utf8').replace('#173d32','currentColor').replace('<svg ','<svg aria-hidden="true" ');
 const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 12h19m-7-7 7 7-7 7"/></svg>';
 const logo='<a class="brand" href="/">'+mark+'Retreat Partners</a>';
-const phone='+62 822-3756-5997', desk='Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia';
-const wa='https://wa.me/6282237565997?text=Hello%20Retreat%20Partners%2C%20I%20would%20like%20to%20discuss%20a%20retreat.';
-const direct='<a href="'+wa+'" rel="noreferrer">Chat on WhatsApp <span class="out">'+arrow+'</span></a>';
+const phone='+62 896-7407-2020', tel='tel:+6289674072020', desk='Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia';
+const email='hello@retreatpartners.id', mail='mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry';
+const waText='[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I\'m interested in planning a villa retreat in Bali. Date: not sure yet. Guests: not sure yet. Area: not sure yet. I\'d like help choosing the right setup and getting pricing.';
+const wa='https://wa.me/6289674072020?text='+encodeURIComponent(waText);
+const waIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.33 4.94L2 22l5.38-1.4a10 10 0 0 0 4.66 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.99c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.93-4.37-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.55c.17 0 .41-.07.64.49.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.19-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.28.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.14.26.1 1.67.79 1.96.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>';
+const phoneIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7.2 3.8h2.1l1.2 3.4-1.7 1.1a12.2 12.2 0 0 0 6.9 6.9l1.1-1.7 3.4 1.2v2.1c0 .9-.7 1.6-1.6 1.7A16 16 0 0 1 3.5 5.4c.1-.9.8-1.6 1.7-1.6z"/></svg>';
+const waAttrs='href="'+wa+'" target="_blank" rel="noopener noreferrer"';
+const direct='<a '+waAttrs+'>Chat on WhatsApp <span class="out">'+arrow+'</span></a>';
+const reach=`<aside class="reach" aria-label="Call or WhatsApp Retreat Partners"><a class="reach-wa" ${waAttrs} aria-label="Write to Retreat Partners on WhatsApp">${waIcon}<span>WhatsApp us</span></a><a class="reach-call" href="${tel}" aria-label="Call Retreat Partners at ${phone}">${phoneIcon}<span class="reach-full">${phone}</span><span class="reach-short">Call</span></a></aside>`;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const plain=s=>s.replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-const links=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/[a-z-]*\/?(?:#[a-z-]+)?)\)/g,'<a href="$2">$1</a>');
+const links=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/[a-z0-9./?#-]*|tel:\+?[0-9]+|mailto:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const label=t=>'<span class="label">'+t+'</span>';
 const urlFor=i=>i===6?'#brief':'/contact/'+(i>0&&i<4?'#'+pages[i].slug:'');
 const button=(i,cls='')=>'<a class="button '+cls+'" href="'+urlFor(i)+'">'+esc(pages[i].cta)+arrow+'</a>';
@@ -35,7 +41,7 @@ function shot(i,j,cls=''){
 }
 function metadata(i,base,v,live){
  const p=pages[i], url=base+routes[i], image=base+'/assets/'+images[i][0].file;
- const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',telephone:phone,image,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'}};
+ const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',telephone:phone,email,image,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'},contactPoint:{'@type':'ContactPoint',telephone:phone,email,contactType:'customer service',areaServed:'ID',availableLanguage:'English'}};
  const identity={'@id':org['@id']};
  const page={'@type':i===6?'ContactPage':i===5?'AboutPage':'WebPage','@id':url+'#page',name:p.title,description:p.description,url,inLanguage:'en',publisher:identity};
  const graph=[org,page];
@@ -75,17 +81,20 @@ function contents(i){
  return `<div class="guide" id="overview"><div class="wrap"><div class="crumb">${i?'<a href="/">Home</a> &nbsp; / &nbsp; '+names[i]:'Retreat Partners'}</div><nav aria-label="On this page">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+jumps[i][j]+'</a>').join('')}<a href="#questions">FAQ</a></nav></div></div>`;
 }
 function form(){
- return `<div class="formbox"><form hidden>
- <label>What are you planning?<select id="type"><option>General enquiry</option><option>Villa partnership</option><option>Corporate offsite</option><option>Private villa retreat</option></select></label>
- <label>Your name<input id="name" autocomplete="name" maxlength="75" required pattern=".*\\S.*"></label>
- <label><span id="area-label">Villa name or area in Bali</span><input id="place" required maxlength="140" pattern=".*\\S.*" placeholder="e.g. Ubud or still deciding"></label>
- <div class="fields"><label>Preferred dates<input id="dates" maxlength="80" placeholder="Dates or month"></label>
- <label>Expected guests<input type="number" inputmode="numeric" min="1" id="guests" placeholder="If known"></label></div>
- <label>What matters most to you?<textarea id="notes" rows="3" maxlength="500" placeholder="Tell us about the space and your plans"></textarea></label>
- <small>Your draft stays in this browser until you open WhatsApp. You choose when to send it. Please keep health information and sensitive details out of the brief.</small>
- <button class="button dark" type="submit">Prepare my message ${arrow}</button></form>
- <div id="draft" hidden><strong>Review your message</strong><p id="message"></p><a id="send" class="button dark" rel="noreferrer">Open WhatsApp ${arrow}</a></div>
- <div class="direct">${direct} <a href="tel:+6282237565997">${phone}</a></div></div>`;
+ return `<div class="formbox"><form id="enquiry" method="post" action="/api/contact" novalidate>
+ <label>What are you planning?<select id="type" name="type"><option>General enquiry</option><option>Villa partnership</option><option>Corporate offsite</option><option>Private villa retreat</option></select></label>
+ <label>Your name<input id="name" name="name" autocomplete="name" maxlength="75" required></label>
+ <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
+ <label>Phone / WhatsApp <span class="optional">optional</span><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="+62 or your country code"></label>
+ <label><span id="area-label">Villa name or area in Bali</span><input id="place" name="area" maxlength="140" placeholder="e.g. Ubud or still deciding"></label>
+ <div class="fields"><label>Preferred dates<input id="dates" name="dates" maxlength="80" placeholder="Dates or month"></label>
+ <label>Expected guests<input id="guests" name="groupSize" type="number" inputmode="numeric" min="1" placeholder="If known"></label></div>
+ <label>What matters most to you?<textarea id="notes" name="message" rows="4" maxlength="2000" required placeholder="Tell us about the space and your plans"></textarea></label>
+ <div class="hp" aria-hidden="true"><label>Website<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+ <small>We’ll email the Retreat Partners desk with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call <a href="${tel}">${phone}</a>.</small>
+ <button class="button dark" type="submit">Send inquiry ${arrow}</button>
+ <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></p></form>
+ <div class="direct">${direct} <a href="${tel}">${phone}</a> <a href="${mail}">${email}</a></div></div>`;
 }
 function block(b,id=''){
  if (b.type==='p')return '<p>'+links(b.text)+'</p>';
@@ -142,11 +151,11 @@ function main(i){
 function footer(i){
  return `<footer><div class="wrap">
  <div class="foot"><div>${logo}<p>The team behind your retreat.</p></div>
- <nav aria-label="Footer">${nav(i)}</nav><div>${label('Bali office')}<address>${desk}</address><a href="tel:+6282237565997">${phone}</a>${direct}</div></div>
- <div class="fine"><span>© Retreat Partners</span><details><summary>Privacy &amp; imagery</summary><p>Our enquiry tool prepares a draft on this device. Opening WhatsApp shares the draft with WhatsApp under its <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. Only messages you send reach us. We use them to discuss your retreat. Call the office for access or deletion requests. Images are AI-generated illustrations of villa settings and activities. Guests arrange their own accommodation.</p></details><a href="#top">Back to top <span class="up">${arrow}</span></a></div></div></footer>`;
+ <nav aria-label="Footer">${nav(i)}</nav><div>${label('Bali office')}<address>${desk}</address><a href="${tel}">${phone}</a>${direct}<a href="${mail}">${email}</a></div></div>
+ <div class="fine"><span>© Retreat Partners</span><details><summary>Privacy &amp; imagery</summary><p>The enquiry form sends your name, email, phone, villa details and message to the Retreat Partners desk so we can reply. WhatsApp messages you choose to send reach us under WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. We use these details to discuss your retreat. Call or email the office for access or deletion requests. Images are AI-generated illustrations of villa settings and activities. Guests arrange their own accommodation.</p></details><a href="#top">Back to top <span class="up">${arrow}</span></a></div></div></footer>`;
 }
 export function render(i,origin,versions,live){
  return `<!doctype html>
 <html lang="en"><head>${metadata(i,origin,versions,live)}</head>
-<body id="top" class="page-${i}">${header(i)}<main id="main">${main(i).replaceAll('href="/contact/"','href="'+urlFor(i)+'"')}</main>${footer(i)}<a class="float" href="${urlFor(i)}" hidden>${i===6?'Prepare brief':'Enquire'} ${arrow}</a></body></html>`;
+<body id="top" class="page-${i}">${header(i)}<main id="main">${main(i).replaceAll('href="/contact/"','href="'+urlFor(i)+'"')}</main>${footer(i)}${reach}</body></html>`;
 }

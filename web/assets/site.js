@@ -20,20 +20,6 @@ if(clock){
  function tick(){clock.textContent=local.format(new Date())+' WITA'}
  tick();setInterval(tick,15000);
 }
-const floating=$('.float');
-if('IntersectionObserver' in window){
- const header=$('.hero')||$('.enquiry');
- let atTop=true,atEnd=false;
- const update = () => { floating.hidden = atTop || atEnd };
- new IntersectionObserver(([entry])=>{
-  atTop=entry.isIntersecting;
-  update();
- }).observe(header);
- new IntersectionObserver(([entry])=>{
-  atEnd=entry.isIntersecting || entry.boundingClientRect.top<0;
-  update();
- },{rootMargin:'0px 0px 120px'}).observe($('.closing'));
-}
 const tabs=$('.switch');
 if(tabs){
  const days=Array.from(tabs.children);
@@ -60,28 +46,65 @@ if(tabs){
 }
 const form=$('form');
 if(form){
- const type=$('#type'), panel=$('#draft'), send=$('#send'), message=$('#message');
- function clearDraft(){panel.hidden=true;send.removeAttribute('href');message.textContent=''}
+ const type=$('#type'), status=$('#form-status'), submit=form.querySelector('button[type="submit"]');
+ const submitLabel=submit.innerHTML;
  function update(){
   $('#area-label').textContent=type.selectedIndex===1?'Villa portfolio or area in Bali':'Villa name or area in Bali';
   $('#notes').placeholder=['What would make this work for you?','How many villas? Tell us about the pilot property.','Workshop goals, timing and activity preferences','Yoga, movement, privacy or time to rest'][type.selectedIndex];
-  clearDraft();
  }
  function pick(){
   const selected={'#villa-partners':1,'#corporate-retreats':2,'#private-wellness-retreats':3}[location.hash];
   if(selected){type.selectedIndex=selected;update()}
  }
- form.hidden=false;update();pick();window.addEventListener('hashchange',pick);
- form.oninput=clearDraft;type.onchange=update;
- form.onsubmit=e=>{
+ function setStatus(text,kind){
+  status.textContent=text;
+  status.dataset.state=kind||'';
+  if(text)status.scrollIntoView({block:'center',behavior:'smooth'});
+ }
+ update();pick();window.addEventListener('hashchange',pick);
+ type.onchange=update;
+ form.onsubmit=async e=>{
   e.preventDefault();
   const val=id=>$('#'+id).value.trim();
-  const lines=['Hello Retreat Partners, I’m '+val('name')+'.','Enquiry — '+type.value,'Villa or area — '+val('place')];
-  if(val('dates'))lines.push('Dates — '+val('dates'));
-  if(val('guests'))lines.push('Guests — '+val('guests'));
-  if(val('notes'))lines.push('Priorities — '+val('notes'));
-  message.textContent=lines.join('\n');
-  send.href='https://wa.me/6282237565997?text='+encodeURIComponent(message.textContent);
-  panel.hidden=false;send.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});
+  if(!val('name')||!val('email')||!val('notes')){
+   const missing=!val('name')?$('#name'):!val('email')?$('#email'):$('#notes');
+   missing.setAttribute('aria-invalid','true');
+   missing.focus();
+   setStatus('Please add your name, email and a short message.','error');
+   return;
+  }
+  form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+  submit.disabled=true;
+  submit.textContent='Sending…';
+  setStatus('Sending your Retreat Partners inquiry…','pending');
+  try{
+   const response=await fetch('/api/contact',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+     name:val('name'),
+     email:val('email'),
+     phone:val('phone'),
+     area:val('place'),
+     dates:val('dates'),
+     groupSize:val('guests'),
+     message:'Enquiry type: '+type.value+'\n\n'+val('notes'),
+     website:val('website'),
+     pageUrl:location.href
+    })
+   });
+   const payload=await response.json().catch(()=>({}));
+   if(!response.ok||payload.ok===false){
+    throw Error(payload.error||'We could not send your inquiry.');
+   }
+   form.reset();
+   update();
+   setStatus('Thank you. Your Retreat Partners inquiry is with the Denpasar desk, and we’ll reply by email.','sent');
+  }catch(error){
+   setStatus(error.message||'We could not send your inquiry. Please try again, or write on WhatsApp.','error');
+  }finally{
+   submit.disabled=false;
+   submit.innerHTML=submitLabel;
+  }
  };
 }
