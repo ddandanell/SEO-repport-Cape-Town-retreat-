@@ -842,21 +842,21 @@
   {
     "slug": "contact",
     "title": "Plan a Retreat or Villa Partnership | Retreat Partners Bali",
-    "description": "Contact Retreat Partners in Denpasar to plan a Bali villa partnership, corporate offsite or private retreat. Prepare your WhatsApp brief in minutes.",
+    "description": "Contact Retreat Partners in Denpasar to plan a Bali villa partnership, corporate offsite or private retreat. Send an inquiry or write on WhatsApp.",
     "h1": "Tell us about your plans.",
-    "cta": "Prepare my message",
+    "cta": "Send an inquiry",
     "intro": [
       "Send the Denpasar team a few details about your villa and the people joining you.",
       "Your Retreat Partners contact can help you compare a shortlist, choose a programme for an existing booking or explore a partnership across several properties. An approximate month, area and guest count are enough for a first conversation.",
-      "Prepare a short message here and review it before opening WhatsApp. If your company needs a written proposal or a formal procurement conversation by email, mention that in the notes."
+      "Use the form to send your inquiry to the Retreat Partners desk. If your company needs a written proposal or a formal procurement conversation by email, write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry) or mention that in the notes."
     ],
     "sections": [
       {
-        "title": "What to include in your WhatsApp brief",
+        "title": "What to include in your inquiry",
         "blocks": [
           {
             "type": "p",
-            "text": "Our Retreat Partners Bali WhatsApp number is +62 822-3756-5997. We work on Bali time, WITA or UTC+8. That’s the same time as Singapore and Perth. Sydney and Melbourne are two or three hours ahead, depending on daylight saving."
+            "text": "Our Retreat Partners Bali phone and WhatsApp number is [+62 896-7407-2020](tel:+6289674072020). You can also email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). We work on Bali time, WITA or UTC+8. That’s the same time as Singapore and Perth. Sydney and Melbourne are two or three hours ahead, depending on daylight saving."
           },
           {
             "type": "p",
@@ -925,11 +925,11 @@
         ]
       },
       {
-        "title": "What happens after you send your brief?",
+        "title": "What happens after you send your inquiry?",
         "blocks": [
           {
             "type": "p",
-            "text": "You choose whether to send the message in WhatsApp. Preparing the draft here won’t reserve a date or create a payment obligation. Once the message reaches us, we can start checking the details."
+            "text": "Sending the form or a WhatsApp message won’t reserve a date or create a payment obligation. Once your note reaches us, we can start checking the details."
           },
           {
             "type": "ol",
@@ -980,7 +980,7 @@
       },
       {
         "q": "Can we continue by email for invoices or NDAs?",
-        "a": "Yes. Tell us in your message that your finance or legal team needs an email thread. We can agree a contact for the proposal, discuss invoicing and review confidentiality requirements before booking."
+        "a": "Yes. Write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry) with a subject starting [Retreat Partners], or tell us in your message that your finance or legal team needs an email thread. We can agree a contact for the proposal, discuss invoicing and review confidentiality requirements before booking."
       },
       {
         "q": "Who handles a request for standalone catering?",
@@ -989,7 +989,7 @@
     ],
     "closing": {
       "title": "Start with what you know",
-      "text": "Choose your enquiry type and prepare your message. You can review the wording before opening WhatsApp and sending it to our team."
+      "text": "Choose your enquiry type and send a short note. We’ll reply by email, or you can continue the conversation on WhatsApp."
     }
   }
 ]
