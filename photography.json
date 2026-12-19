@@ -5,31 +5,36 @@
       "alt": "Open-air teak pavilion and lap pool at a private Bali villa prepared for a morning retreat session",
       "width": 1152,
       "height": 648,
-      "mobile": "bali-luxury-retreat-villa-open-pavilion-hero-mobile.webp"
+      "mobile": "bali-luxury-retreat-villa-open-pavilion-hero-mobile.webp",
+      "altId": "Paviliun jati terbuka dan kolam renang di vila pribadi Bali yang disiapkan untuk sesi retreat pagi"
     },
     {
       "file": "bali-private-villa-courtyard-architecture.webp",
       "alt": "Quiet limestone courtyard and shaded walkways inside a managed luxury Bali villa estate",
       "width": 544,
-      "height": 680
+      "height": 680,
+      "altId": "Halaman batu kapur yang tenang dan jalur teduh di dalam estate vila mewah Bali yang dikelola"
     },
     {
       "file": "bali-villa-boardroom-pavilion-team-offsite.webp",
       "alt": "Airy glass-enclosed villa living pavilion arranged for a focused executive offsite in Bali",
       "width": 544,
-      "height": 680
+      "height": 680,
+      "altId": "Paviliun tinggal vila berkaca yang lapang, ditata untuk offsite eksekutif yang fokus di Bali"
     },
     {
       "file": "bali-cliffside-villa-terrace-morning-rest.webp",
       "alt": "Private ocean-facing villa sundeck and shaded bale designed for unhurried rest in Bali",
       "width": 544,
-      "height": 680
+      "height": 680,
+      "altId": "Dek vila pribadi menghadap laut dan balé teduh yang dirancang untuk istirahat tanpa tergesa di Bali"
     },
     {
       "file": "bali-retreat-villa-lawn-shaded-bale-setup.webp",
       "alt": "Manicured tropical villa garden and timber bale arranged seamlessly before guests wake",
       "width": 750,
-      "height": 500
+      "height": 500,
+      "altId": "Taman vila tropis yang rapi dan balé kayu yang ditata sebelum tamu bangun"
     }
   ],
   [
@@ -38,19 +43,22 @@
       "alt": "Architectural Bali luxury villa terrace and infinity pool prepared for white-label guest wellness",
       "width": 1152,
       "height": 648,
-      "mobile": "bali-luxury-villa-portfolio-wellness-terrace-hero-mobile.webp"
+      "mobile": "bali-luxury-villa-portfolio-wellness-terrace-hero-mobile.webp",
+      "altId": "Teras vila mewah Bali dan kolam infinity yang disiapkan untuk wellness tamu white-label"
     },
     {
       "file": "white-label-in-villa-yoga-pavilion-bali.webp",
       "alt": "Shaded open-air villa living pavilion arranged with clean linen yoga mats for private villa guests",
       "width": 704,
-      "height": 528
+      "height": 528,
+      "altId": "Paviliun tinggal vila terbuka yang teduh, ditata dengan matras yoga linen bersih untuk tamu vila pribadi"
     },
     {
       "file": "bali-villa-covered-veranda-wet-weather-space.webp",
       "alt": "Deep covered stone veranda and timber ceiling inside a Bali estate suitable for all-weather wellness",
       "width": 750,
-      "height": 500
+      "height": 500,
+      "altId": "Beranda batu tertutup yang dalam dan langit-langit kayu di estate Bali untuk wellness segala cuaca"
     }
   ],
   [
@@ -59,19 +67,22 @@
       "alt": "Spacious architectural Bali villa pavilion arranged for an executive team offsite overlooking tropical gardens",
       "width": 1152,
       "height": 648,
-      "mobile": "corporate-retreat-bali-private-villa-pavilion-hero-mobile.webp"
+      "mobile": "corporate-retreat-bali-private-villa-pavilion-hero-mobile.webp",
+      "altId": "Paviliun vila arsitektural Bali yang luas, ditata untuk offsite tim eksekutif menghadap taman tropis"
     },
     {
       "file": "bali-team-offsite-villa-terrace-morning-session.webp",
       "alt": "Shaded stone terrace at a private Bali estate set for a morning corporate wellness session",
       "width": 750,
-      "height": 500
+      "height": 500,
+      "altId": "Teras batu teduh di estate pribadi Bali yang disiapkan untuk sesi wellness korporat pagi"
     },
     {
       "file": "executive-retreat-bali-villa-sunken-lounge-dusk.webp",
       "alt": "Warmly lit sunken architectural lounge beside a private villa pool in Bali for evening leadership conversations",
       "width": 704,
-      "height": 528
+      "height": 528,
+      "altId": "Lounge arsitektural cekung yang hangat di samping kolam vila pribadi Bali untuk percakapan kepemimpinan malam"
     }
   ],
   [
@@ -80,19 +91,22 @@
       "alt": "Sunlit private Bali villa terrace and tranquil lap pool surrounded by walled tropical gardens",
       "width": 1152,
       "height": 648,
-      "mobile": "private-wellness-retreat-bali-villa-terrace-hero-mobile.webp"
+      "mobile": "private-wellness-retreat-bali-villa-terrace-hero-mobile.webp",
+      "altId": "Teras vila pribadi Bali yang cerah dan kolam renang tenang dikelilingi taman tropis berdinding"
     },
     {
       "file": "private-villa-retreat-bali-shaded-timber-bale.webp",
       "alt": "Two linen yoga mats placed neatly inside a shaded timber garden bale at a private Bali villa",
       "width": 488,
-      "height": 610
+      "height": 610,
+      "altId": "Dua matras yoga linen yang ditata rapi di dalam balé taman kayu yang teduh di vila pribadi Bali"
     },
     {
       "file": "luxury-private-retreat-bali-open-living-sala.webp",
       "alt": "Airy open-sided Bali villa living room with natural stone floors and deep linen sofas overlooking trees",
       "width": 750,
-      "height": 500
+      "height": 500,
+      "altId": "Ruang tamu vila Bali terbuka dengan lantai batu alam dan sofa linen dalam menghadap pepohonan"
     }
   ],
   [
@@ -101,19 +115,22 @@
       "alt": "Private Bali villa garden lawn and open teak pavilion prepared for a full-day in-villa wellness programme",
       "width": 1024,
       "height": 576,
-      "mobile": "in-villa-wellness-day-bali-garden-pavilion-hero-mobile.webp"
+      "mobile": "in-villa-wellness-day-bali-garden-pavilion-hero-mobile.webp",
+      "altId": "Halaman taman vila pribadi Bali dan paviliun jati terbuka yang disiapkan untuk program wellness sehari penuh"
     },
     {
       "file": "private-yoga-bali-villa-shaded-stone-terrace.webp",
       "alt": "Shaded stone veranda overlooking tropical greenery arranged for private yoga at a Bali villa",
       "width": 488,
-      "height": 610
+      "height": 610,
+      "altId": "Beranda batu teduh menghadap hijau tropis, ditata untuk yoga pribadi di vila Bali"
     },
     {
       "file": "group-fitness-bali-private-estate-lawn.webp",
       "alt": "Spacious manicured villa lawn in Bali prepared with portable functional training gear in morning shade",
       "width": 708,
-      "height": 472
+      "height": 472,
+      "altId": "Halaman vila Bali yang luas dan rapi, disiapkan dengan perlengkapan latihan fungsional portabel di teduh pagi"
     }
   ],
   [
@@ -122,19 +139,22 @@
       "alt": "Retreat Partners project coordinator inspecting morning mat setup on a private Bali villa veranda",
       "width": 1024,
       "height": 576,
-      "mobile": "retreat-partners-team-bali-villa-setup-hero-mobile.webp"
+      "mobile": "retreat-partners-team-bali-villa-setup-hero-mobile.webp",
+      "altId": "Koordinator proyek Retreat Partners memeriksa penataan matras pagi di beranda vila pribadi Bali"
     },
     {
       "file": "bali-villa-yoga-and-fitness-coach-preparation.webp",
       "alt": "Calm sunlit Bali villa timber pavilion prepared by movement instructors prior to guest arrival",
       "width": 704,
-      "height": 528
+      "height": 528,
+      "altId": "Paviliun kayu vila Bali yang tenang dan cerah, disiapkan instruktur gerak sebelum tamu tiba"
     },
     {
       "file": "discreet-villa-retreat-operations-courtyard-bali.webp",
       "alt": "Quiet tropical stone walkway and shaded courtyard inside a privately managed Bali estate",
       "width": 612,
-      "height": 408
+      "height": 408,
+      "altId": "Jalur batu tropis yang tenang dan halaman teduh di dalam estate Bali yang dikelola secara pribadi"
     }
   ],
   [
@@ -143,13 +163,15 @@
       "alt": "Sunlit limestone courtyard entrance and timber doorway at a tranquil private villa in Bali",
       "width": 544,
       "height": 680,
-      "mobile": "contact-retreat-partners-bali-villa-courtyard-entrance-mobile.webp"
+      "mobile": "contact-retreat-partners-bali-villa-courtyard-entrance-mobile.webp",
+      "altId": "Pintu masuk halaman batu kapur yang cerah dan pintu kayu di vila pribadi yang tenang di Bali"
     },
     {
       "file": "bali-villa-shaded-veranda-planning-space.webp",
       "alt": "Quiet shaded timber veranda and natural stone table overlooking a private Bali villa garden",
       "width": 612,
-      "height": 408
+      "height": 408,
+      "altId": "Beranda kayu teduh yang tenang dan meja batu alam menghadap taman vila pribadi Bali"
     }
   ]
 ]
