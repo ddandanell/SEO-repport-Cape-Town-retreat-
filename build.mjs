@@ -36,7 +36,7 @@ for(const lang of ['en','id']){
  const paths=lang==='id'?routesId:routes;
  for(const [i,path] of paths.entries()){
   const html=render(i,base,versions,live,lang);
-  if(html.includes('undefined')||html.includes('INSERT VERIFIED')||html.match(/<h1[ >]/g)?.length!==1)throw Error(path);
+  if(html.includes('undefined')||html.includes('INSERT VERIFIED')||/REPLACE WITH|TODO|PLACEHOLDER/.test(html)||html.match(/<h1[ >]/g)?.length!==1)throw Error(path);
   if(!html.includes('<html lang="'+lang+'">'))throw Error('Missing html lang '+path);
   if(!html.includes('<link rel="canonical" href="'+base+path+'">'))throw Error('Canonical '+path);
   for(const [code,href] of [['en',base+routes[i]],['id',base+routesId[i]],['x-default',base+routes[i]]]){

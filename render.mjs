@@ -26,7 +26,7 @@ const locales={
    faqTitle:'Good to <em>know.</em>', days:'Itinerary days', day:'Day',
    footerLine:'The team behind your retreat.', office:'Bali office', footerNav:'Footer',
    privacy:'Privacy &amp; imagery',
-   privacyText:'The enquiry form sends your name, email, phone, villa details and message to the Retreat Partners desk so we can reply. WhatsApp messages you choose to send reach us under WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. We use these details to discuss your retreat. Call or email the office for access or deletion requests. Images are AI-generated illustrations of villa settings and activities. Guests arrange their own accommodation.',
+   privacyText:'When you send the enquiry form, your name, email, phone number, villa details and message reach our Denpasar office at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, so we can reply. We use those details only to discuss your retreat. WhatsApp messages you choose to send are covered by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. To ask for a copy of your details, or to have them deleted, call or WhatsApp +62 896-7407-2020, or write to hello@retreatpartners.id. Photographs on this site are AI-generated editorial visualisations of villa settings and activities in Bali. They show the kind of space a programme can occupy, and they are not pictures of a confirmed guest property. Guests arrange their own accommodation.',
    top:'Back to top', waChat:'Chat on WhatsApp', waUs:'WhatsApp us', call:'Call',
    reach:'Call or WhatsApp Retreat Partners', waAria:'Write to Retreat Partners on WhatsApp',
    callAria:'Call Retreat Partners at ',
@@ -62,7 +62,7 @@ const locales={
    faqTitle:'Perlu <em>diketahui.</em>', days:'Hari itinerary', day:'Hari',
    footerLine:'Tim di balik retreat Anda.', office:'Kantor Bali', footerNav:'Footer',
    privacy:'Privasi &amp; gambar',
-   privacyText:'Formulir pertanyaan mengirim nama, email, telepon, detail vila, dan pesan Anda ke meja Retreat Partners agar kami dapat membalas. Pesan WhatsApp yang Anda pilih untuk dikirim sampai kepada kami sesuai <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Kami memakai detail ini untuk membahas retreat Anda. Hubungi kantor melalui telepon atau email untuk permintaan akses atau penghapusan. Gambar adalah ilustrasi buatan AI tentang suasana vila dan aktivitas. Tamu mengatur akomodasi sendiri.',
+   privacyText:'Jika Anda mengirim formulir, nama, email, nomor telepon, detail vila, dan pesan Anda sampai di kantor kami di Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, agar kami dapat membalas. Kami memakai detail itu hanya untuk membahas retreat Anda. Pesan WhatsApp yang Anda pilih untuk dikirim mengikuti <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Untuk meminta salinan data Anda, atau meminta penghapusan, telepon atau WhatsApp +62 896-7407-2020, atau tulis ke hello@retreatpartners.id. Foto di situs ini adalah visualisasi editorial buatan AI tentang suasana vila dan aktivitas di Bali. Gambar itu menunjukkan jenis ruang yang dapat dipakai sebuah program, dan bukan foto properti tamu yang sudah dikonfirmasi. Tamu mengatur akomodasi sendiri.',
    top:'Kembali ke atas', waChat:'Chat di WhatsApp', waUs:'WhatsApp kami', call:'Telepon',
    reach:'Telepon atau WhatsApp Retreat Partners', waAria:'Tulis kepada Retreat Partners di WhatsApp',
    callAria:'Telepon Retreat Partners di ',
@@ -105,7 +105,7 @@ function shot(i,j,cls='',lang='en'){
  const {file,alt,altId,width,height,mobile}=images[i][j];
  const text=lang==='id'&&altId?altId:alt;
  const attr=j?'loading="lazy" decoding="async"':'loading="eager" fetchpriority="high"';
- return `<!-- REPLACE WITH VERIFIED PROPERTY PHOTO --><picture class="${cls}">${mobile?'<source media="(max-width:650px) and (orientation:portrait)" srcset="/assets/'+mobile+'">':''}<img src="/assets/${file}" alt="${esc(text)}" width="${width}" height="${height}" ${attr}></picture>`;
+ return `<picture class="${cls}">${mobile?'<source media="(max-width:650px) and (orientation:portrait)" srcset="/assets/'+mobile+'">':''}<img src="/assets/${file}" alt="${esc(text)}" width="${width}" height="${height}" ${attr}></picture>`;
 }
 function hreflang(i,base){
  const en=base+routes[i], id=base+routesId[i];
