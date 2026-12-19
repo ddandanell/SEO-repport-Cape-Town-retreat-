@@ -22,7 +22,8 @@ for(const [i,shots] of images.entries()){
  for (const [j,shot] of shots.entries()){
   for (const file of [shot.file,shot.mobile].filter(Boolean)){
    const source='web/assets/'+file;
-   if((await stat(source)).size>(j===0?180000:95000))throw Error('Oversize '+file);
+   if(j===0&&!shot.mobile)throw Error('Missing mobile '+shot.file);
+   if((await stat(source)).size>(j===0?100000:95000))throw Error('Oversize '+file);
    await copyFile(source,folder+'/assets/'+file);
   }
  }

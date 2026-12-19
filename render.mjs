@@ -75,13 +75,17 @@ function banner(i){
  const p=pages[i], [a,b]=titles[i];
  if(a+' '+b!==p.h1)throw Error('Unexpected H1 on '+p.slug);
  const title=`<h1>${a} <em>${b}</em></h1>`;
- if(i===6)return `<div class="wrap enquiry" id="brief"><div class="welcome">${label(tags[i])}${title}<p>${links(p.intro[0])}</p>${shot(6,0)}</div>${form()}</div>`;
+ if(i===6)return `<div class="wrap trail">${crumbs(i)}</div><div class="wrap enquiry" id="brief"><div class="welcome">${label(tags[i])}${title}<p>${links(p.intro[0])}</p>${shot(6,0)}</div>${form()}</div>`;
  return `<div class="hero">${shot(i,0,'cover')}<div class="wrap first">
  ${label(tags[i])}${title}<p>${links(p.intro[0])}</p><div class="actions">${button(i)}${!i?'<a class="secondary" href="/villa-partners/">For villa managers</a>':''}</div>
  </div><div class="wrap edge"><a href="#overview">${arrow} <span>Explore ${i?'this guide':'retreats'}</span></a><span>Bali, Indonesia &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
 }
+function crumbs(i){
+ if(!i)return '<p class="crumb">Retreat Partners</p>';
+ return `<nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${esc(names[i])}</li></ol></nav>`;
+}
 function contents(i){
- return `<div class="guide" id="overview"><div class="wrap"><div class="crumb">${i?'<a href="/">Home</a> &nbsp; / &nbsp; '+names[i]:'Retreat Partners'}</div><nav aria-label="On this page">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+jumps[i][j]+'</a>').join('')}<a href="#questions">FAQ</a></nav></div></div>`;
+ return `<div class="guide" id="overview"><div class="wrap">${i===6?'':crumbs(i)}<nav class="page-nav" aria-label="On this page">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+jumps[i][j]+'</a>').join('')}<a href="#questions">FAQ</a></nav></div></div>`;
 }
 function form(){
  return `<div class="formbox"><form id="enquiry" name="contact_enquiry" method="post" action="/api/contact" novalidate>
