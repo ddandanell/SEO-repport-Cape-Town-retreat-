@@ -29,7 +29,7 @@ a:hover{text-decoration-thickness:2px}
 .wrap,.bar{width:min(100%,1680px);padding-inline:var(--edge);margin-inline:auto}
 .label,.crumb,.edge,.tilelink{font-size:11px;font-weight:650;line-height:1.45;letter-spacing:.16em;text-transform:uppercase}
 .label{display:block;margin-bottom:20px}
-.brand,.bar,.bar nav,.button,.actions,.edge,.edge a,.tilelink,.guide>.wrap,.guide nav,.btn,.fine,.direct,.reach,.reach a{display:flex;align-items:center}
+.brand,.bar,.bar nav,.button,.actions,.edge,.edge a,.tilelink,.guide>.wrap,.guide .page-nav,.crumb,.crumb ol,.btn,.fine,.direct,.reach,.reach a{display:flex;align-items:center}
 .brand{gap:10px;font-size:clamp(26px,2.22vw,41px);white-space:nowrap;letter-spacing:-.05em;width:fit-content}
 .brand svg{width:46px;margin-top:-4px}
 .button,.btn{width:fit-content;gap:22px;justify-content:center;min-height:52px;font-size:15px;font-weight:650;line-height:1.35;border-radius:40px;background:var(--lime);color:var(--deep);padding:14px 24px;transition:background .2s}
@@ -63,10 +63,17 @@ nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6
 .edge time{font-variant-numeric:tabular-nums}
 .guide{border-block:1px solid var(--line)}
 .guide>.wrap{justify-content:space-between;gap:18px}
-.guide nav{gap:clamp(22px,3.4vw,60px);font-size:14px;font-weight:550}
-.guide nav a{padding:24px 0}
-.guide nav a:hover{text-decoration:underline}
-.crumb{letter-spacing:.09em;font-size:10px}
+.guide .page-nav{gap:clamp(22px,3.4vw,60px);font-size:14px;font-weight:550}
+.guide .page-nav a{padding:24px 0}
+.guide .page-nav a:hover{text-decoration:underline}
+.crumb{letter-spacing:.09em;font-size:10px;color:inherit}
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;list-style:none;padding:0;margin:0}
+.crumb li{display:flex;align-items:center;gap:8px}
+.crumb li+li:before{content:"/";opacity:.5;font-weight:450}
+.crumb a{text-decoration:none}
+.crumb a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumb [aria-current=page]{opacity:.72}
+h3[id],section[id]{scroll-margin-top:28px}
 .split,.lede,.enquiry,.pathhead{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);align-items:start;gap:clamp(42px,8vw,160px)}
 .lede,.story .wrap,.paths,.faq .wrap,.closing .wrap,.enquiry{padding-block:var(--space)}
 .lede{grid-template-columns:1fr 2fr;align-items:center}
@@ -148,7 +155,9 @@ footer .wrap{padding-block:60px 28px}
 footer .wrap{padding-bottom:108px}
 .edge{bottom:86px}
 .page-6 .mast{position:relative}
-.enquiry{padding-block:65px 120px}
+.trail{padding-top:22px}
+.trail .crumb{padding:0}
+.enquiry{padding-block:28px 120px}
 .welcome h1{font-size:clamp(54px,5.3vw,96px)}
 .welcome p{margin:22px 0 30px;max-width:45ch}
 .welcome img{max-height:530px}
@@ -180,7 +189,9 @@ button[disabled]{opacity:.7;cursor:wait}
  .bar nav.open{display:grid;gap:0}
  .bar nav a,.bar nav a:last-child{display:block;font-size:20px;border-bottom:1px solid var(--line)}
  .bar nav a:first-child{display:none}
- .guide .crumb{display:none}.guide nav{width:100%;justify-content:space-between;gap:12px}
+ .guide>.wrap{flex-wrap:wrap;align-items:flex-start}
+ .guide .crumb{width:100%;padding-top:14px}
+ .guide .page-nav{width:100%;justify-content:space-between;gap:12px}
  .split,.pathhead,.enquiry,.lede{gap:5vw}
  .foot{grid-template-columns:1.15fr .7fr 1fr}
  .hero p{max-width:470px}
@@ -205,10 +216,11 @@ button[disabled]{opacity:.7;cursor:wait}
  .hero,.page-0 .hero{min-height:max(590px,88svh);padding-block:120px 112px}
  h1{font-size:clamp(48px,9.8vw,75px)}
  .hero p{font-size:17px}
- .guide nav{justify-content:center;flex-wrap:wrap;gap:0 21px;padding:9px 0}
- .guide nav a{padding:11px 0;font-size:14px}
+ .guide .page-nav{justify-content:center;flex-wrap:wrap;gap:0 21px;padding:9px 0}
+ .guide .page-nav a{padding:11px 0;font-size:14px}
  .foot,.fine{gap:20px}.fine{flex-direction:column;gap:2px}.fine details{max-width:100%}.fine summary{justify-content:start}
- .enquiry{padding-block:44px 120px}
+ .trail{padding-top:16px}
+ .enquiry{padding-block:24px 120px}
  .welcome{display:grid;grid-template-columns:1fr 28%;column-gap:16px}
  .welcome picture{grid-column:2;grid-row:1/3}.welcome img{height:100%}.welcome h1{font-size:clamp(42px,7vw,62px)}.welcome p{grid-column:1/-1;margin:18px 0 0}
 }
