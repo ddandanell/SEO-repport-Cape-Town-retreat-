@@ -30,7 +30,7 @@ const direct='<a '+waAttrs+'>Chat on WhatsApp <span class="out">'+arrow+'</span>
 const reach=`<aside class="reach" aria-label="Call or WhatsApp Retreat Partners"><a class="reach-wa" ${waAttrs} aria-label="Write to Retreat Partners on WhatsApp">${waIcon}<span>WhatsApp us</span></a><a class="reach-call" href="${tel}" aria-label="Call Retreat Partners at ${phone}">${phoneIcon}<span class="reach-full">${phone}</span><span class="reach-short">Call</span></a></aside>`;
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const plain=s=>s.replace(/\*\*/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
-const links=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((\/[a-z0-9./?#-]*|tel:\+?[0-9]+|mailto:[^)\s]+)\)/g,'<a href="$2">$1</a>');
+const links=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\[([^\]]+)\]\((\/[a-z0-9./?#-]*|tel:\+?[0-9]+|mailto:[^)\s]+)\)/g,'<a href="$2">$1</a>');
 const label=t=>'<span class="label">'+t+'</span>';
 const urlFor=i=>i===6?'#brief':'/contact/'+(i>0&&i<4?'#'+pages[i].slug:'');
 const button=(i,cls='')=>'<a class="button '+cls+'" href="'+urlFor(i)+'">'+esc(pages[i].cta)+arrow+'</a>';
