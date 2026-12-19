@@ -58,6 +58,7 @@ nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6
 .first .label:before{content:"";width:44px;border-top:1px solid var(--lime)}
 .hero em{color:#f4f5d9}
 .hero p{max-width:min(48ch,54%);margin:20px 0 29px;font-size:clamp(18px,1.36vw,23px);line-height:1.46;text-wrap:balance}
+.page-0 .hero p{max-width:min(62ch,68%);font-size:clamp(16px,1.18vw,20px);line-height:1.5}
 .actions{gap:12px 25px;flex-wrap:wrap}
 .secondary{display:grid;align-items:center;font-weight:600;font-size:15px;min-height:46px;text-underline-offset:6px}
 .edge{position:absolute;inset:auto 0 23px;justify-content:space-between;font-size:10px}
@@ -133,6 +134,24 @@ details[open]>summary:after{content:'−'}
 .faq details:last-child{border-block-end:1px solid var(--line)}
 .faq summary{font-weight:550;padding:19px 0;font-size:18px}
 .faq p{padding-bottom:25px}
+.compare,.sample,.scope{padding-block:var(--space)}
+.compare h2,.scope h2{max-width:22ch;margin-bottom:28px}
+.sample .label{margin-bottom:28px}
+.compare-table{display:grid;border-top:1px solid var(--line)}
+.compare-head,.compare-row{display:grid;grid-template-columns:minmax(120px,.7fr) repeat(3,minmax(0,1fr));gap:18px 22px;padding:18px 0;border-bottom:1px solid var(--line)}
+.compare-head{font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;align-items:end}
+.compare-row [role=rowheader]{font-weight:650}
+.compare-row [role=cell] span,.compare-label{display:none}
+.compare-note,.scope-outro{margin-top:24px;max-width:62ch}
+.sample-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0 0 24px}
+.sample-strip li{min-width:0;padding:16px 14px;border-top:1px solid var(--line);background:#0d2a22}
+.sample-strip span{display:block;font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--lime);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.sample-strip strong{display:block;font:400 20px/1.2 var(--serif);letter-spacing:-.03em}
+.sample p a{color:var(--lime)}
+.scope-head p{max-width:62ch;margin-bottom:28px}
+.scope-list{list-style:none;padding:0;display:grid;gap:0}
+.scope-list li{padding:18px 0 18px 25px;position:relative;border-top:1px solid var(--line)}
+.scope-list li:before{content:'';width:6px;height:6px;position:absolute;top:28px;left:1px;transform:rotate(45deg);background:currentColor}
 .closing{text-align:center}
 .closing>.wrap>svg{width:68px;margin-bottom:21px;color:var(--lime)}
 .closing h2{max-width:21ch;margin:auto}
@@ -203,6 +222,8 @@ button[disabled]{opacity:.7;cursor:wait}
  .split,.pathhead,.enquiry,.lede{gap:5vw}
  .foot{grid-template-columns:1.15fr .7fr 1fr}
  .hero p{max-width:470px}
+ .page-0 .hero p{max-width:min(58ch,72%)}
+ .sample-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(max-width:800px){
  body{font-size:16px}
@@ -224,6 +245,11 @@ button[disabled]{opacity:.7;cursor:wait}
  .hero,.page-0 .hero{min-height:max(590px,88svh);padding-block:120px 112px}
  h1{font-size:clamp(48px,9.8vw,75px)}
  .hero p{font-size:17px}
+ .page-0 .hero p{max-width:42ch;font-size:16px}
+ .compare-head{display:none}
+ .compare-row{grid-template-columns:1fr;gap:10px;padding:20px 0}
+ .compare-row [role=cell] span{display:block;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px;opacity:.72}
+ .sample-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
  .guide .page-nav{justify-content:center;flex-wrap:wrap;gap:0 21px;padding:9px 0}
  .guide .page-nav a{padding:11px 0;font-size:14px}
  .foot,.fine{gap:20px}.fine{flex-direction:column;gap:2px}.fine details{max-width:100%}.fine summary{justify-content:start}
@@ -237,6 +263,9 @@ button[disabled]{opacity:.7;cursor:wait}
  .bar>.lang{margin-left:auto}
  .hero,.page-0 .hero{min-height:100svh;padding-block:110px 104px}
  .hero p{margin:15px 0 24px;font-size:17px;max-width:34ch}
+ .page-0 .hero p{max-width:36ch;font-size:16px}
+ .sample-strip{grid-template-columns:1fr}
+ .compare,.sample,.scope{padding-block:55px}
  .hero h1{font-size:clamp(45px,11.9vw,68px)}
  .page-0 h1{font-size:clamp(45px,12.7vw,74px)}
  .edge{bottom:16px}.edge a span{display:none}
