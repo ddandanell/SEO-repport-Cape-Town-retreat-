@@ -24,6 +24,7 @@ const locales={
    home:'Home', crumb:'Breadcrumb', onThisPage:'On this page', faq:'FAQ',
    find:'Find your retreat', gather:'A different way to gather', faqLabel:'Frequently asked questions',
    faqTitle:'Good to <em>know.</em>', days:'Itinerary days', day:'Day',
+   place:'Denpasar, Bali', pricing:'Pricing', compare:'How retreats run',
    footerLine:'The team behind your retreat.', office:'Bali office', footerNav:'Footer',
    privacy:'Privacy &amp; imagery',
    privacyText:'When you send the enquiry form, your name, email, phone number, villa details and message reach our Denpasar office at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, so we can reply. We use those details only to discuss your retreat. WhatsApp messages you choose to send are covered by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. To ask for a copy of your details, or to have them deleted, call or WhatsApp +62 896-7407-2020, or write to hello@retreatpartners.id. Photographs on this site are AI-generated editorial visualisations of villa settings and activities in Bali. They show the kind of space a programme can occupy, and they are not pictures of a confirmed guest property. Guests arrange their own accommodation.',
@@ -60,6 +61,7 @@ const locales={
    home:'Beranda', crumb:'Jejak navigasi', onThisPage:'Di halaman ini', faq:'Tanya jawab',
    find:'Temukan retreat Anda', gather:'Cara lain untuk berkumpul', faqLabel:'Pertanyaan yang sering diajukan',
    faqTitle:'Perlu <em>diketahui.</em>', days:'Hari itinerary', day:'Hari',
+   place:'Denpasar, Bali', pricing:'Harga', compare:'Cara retreat berjalan',
    footerLine:'Tim di balik retreat Anda.', office:'Kantor Bali', footerNav:'Footer',
    privacy:'Privasi &amp; gambar',
    privacyText:'Jika Anda mengirim formulir, nama, email, nomor telepon, detail vila, dan pesan Anda sampai di kantor kami di Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, agar kami dapat membalas. Kami memakai detail itu hanya untuk membahas retreat Anda. Pesan WhatsApp yang Anda pilih untuk dikirim mengikuti <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Untuk meminta salinan data Anda, atau meminta penghapusan, telepon atau WhatsApp +62 896-7407-2020, atau tulis ke hello@retreatpartners.id. Foto di situs ini adalah visualisasi editorial buatan AI tentang suasana vila dan aktivitas di Bali. Gambar itu menunjukkan jenis ruang yang dapat dipakai sebuah program, dan bukan foto properti tamu yang sudah dikonfirmasi. Tamu mengatur akomodasi sendiri.',
@@ -120,12 +122,28 @@ function metadata(i,base,v,live,lang){
  const {L}=ctx(lang);
  const p=L.pages[i], url=base+L.routes[i], image=base+'/assets/'+images[i][0].file;
  const heroAlt=lang==='id'&&images[i][0].altId?images[i][0].altId:images[i][0].alt;
- const languages=lang==='id'?['English','Indonesian']:'English';
- const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',telephone:phone,email,image,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'},contactPoint:{'@type':'ContactPoint',telephone:phone,email,contactType:'customer service',areaServed:'ID',availableLanguage:languages}};
+ const languages=['English','Indonesian'];
+ const orgDescription=lang==='id'
+  ?'Retreat Partners adalah perencana retreat Bali yang berbasis di Denpasar. Kami merencanakan dan menjalankan retreat vila pribadi untuk pengelola vila, perusahaan, dan kelompok pribadi. Satu project manager mengoordinasikan pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien.'
+  :'Retreat Partners is a Denpasar-based Bali retreat planner that plans and runs private-villa retreats for villa managers, companies and private groups. One project manager coordinates PersonalFitness.id trainers, private chefs, yoga and team activities at the client\'s villa.';
+ const disambiguating=lang==='id'
+  ?'Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com).'
+  :'Retreat Partners (retreatpartners.id), based in Denpasar, plans private-villa retreats. It is not affiliated with Bali Retreat Partners (baliretreatpartners.com).';
+ const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',description:orgDescription,disambiguatingDescription:disambiguating,telephone:phone,email,image,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'},contactPoint:{'@type':'ContactPoint',telephone:phone,email,contactType:'customer service',areaServed:'ID',availableLanguage:languages}};
  const identity={'@id':org['@id']};
  const page={'@type':i===6?'ContactPage':i===5?'AboutPage':'WebPage','@id':url+'#page',name:p.title,description:p.description,url,inLanguage:L.lang,publisher:identity};
  const graph=[org,page];
- if(!i)graph.push({'@type':'WebSite','@id':base+'/#website',name:org.name,url,...(lang==='id'?{inLanguage:L.lang}:{}),publisher:identity});
+ if(!i){
+  page.about={'@id':base+'/#retreat-planning'};
+  graph.push({'@type':'Service','@id':base+'/#retreat-planning',name:lang==='id'?'Perencanaan dan operasional retreat vila pribadi di Bali':'Bali private-villa retreat planning and operations',serviceType:lang==='id'?'Perencanaan retreat dan operasional retreat di lokasi':'Retreat planning and on-site retreat operations',provider:identity,areaServed:{'@type':'Place',name:'Bali, Indonesia'},url,description:p.description,audience:lang==='id'?[{'@type':'BusinessAudience',name:'Pengelola vila dan pemilik estate'},{'@type':'BusinessAudience',name:'Perusahaan dan tim kepemimpinan'},{'@type':'Audience',name:'Keluarga, sahabat, dan kelompok pribadi'}]:[{'@type':'BusinessAudience',name:'Villa managers and estate owners'},{'@type':'BusinessAudience',name:'Companies and leadership teams'},{'@type':'Audience',name:'Families, friends and private groups'}],hasOfferCatalog:{'@type':'OfferCatalog',name:lang==='id'?'Program Retreat Partners':'Retreat Partners programmes',itemListElement:[
+   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Paket wellness vila white-label':'White-label villa wellness packages',url:base+L.routes[1]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Corporate retreat di vila pribadi':'Corporate retreats at a private villa',url:base+L.routes[2]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Wellness retreat pribadi di vila Bali':'Private wellness retreats in Bali villas',url:base+L.routes[3]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Hari wellness di dalam vila':'In-villa wellness days',url:base+L.routes[4]}}
+  ]},...(lang==='id'?{inLanguage:L.lang}:{})});
+  graph.push({'@type':'WebSite','@id':base+'/#website',name:org.name,url,...(lang==='id'?{inLanguage:L.lang}:{}),publisher:identity});
+  graph.push({'@type':'FAQPage','@id':url+'#questions',...(lang==='id'?{inLanguage:L.lang}:{}),mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
+ }
  if(i){
   page.breadcrumb={'@id':url+'#trail'};
   graph.push({'@type':'BreadcrumbList',...page.breadcrumb,...(lang==='id'?{inLanguage:L.lang}:{}),itemListElement:[0,i].map((n,j)=>({'@type':'ListItem',position:j+1,name:L.names[n],item:base+L.routes[n]}))});
@@ -160,7 +178,7 @@ function banner(i,lang){
  if(i===6)return `<div class="wrap trail">${crumbs(i,lang)}</div><div class="wrap enquiry" id="brief"><div class="welcome">${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p>${shot(6,0,'',lang)}</div>${form(lang)}</div>`;
  return `<div class="hero">${shot(i,0,'cover',lang)}<div class="wrap first">
  ${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p><div class="actions">${button(i,lang)}${!i?'<a class="secondary" href="'+(L.prefix||'')+'/villa-partners/">'+L.ui.villaManagers+'</a>':''}</div>
- </div><div class="wrap edge"><a href="#overview">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span>Bali, Indonesia &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
+ </div><div class="wrap edge"><a href="#overview">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span>${L.ui.place} &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
 }
 function crumbs(i,lang){
  const {L,home}=ctx(lang);
@@ -169,7 +187,7 @@ function crumbs(i,lang){
 }
 function contents(i,lang){
  const {L}=ctx(lang);
- return `<div class="guide" id="overview"><div class="wrap">${i===6?'':crumbs(i,lang)}<nav class="page-nav" aria-label="${L.ui.onThisPage}">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+L.jumps[i][j]+'</a>').join('')}<a href="#questions">${L.ui.faq}</a></nav></div></div>`;
+ return `<div class="guide" id="overview"><div class="wrap">${i===6?'':crumbs(i,lang)}<nav class="page-nav" aria-label="${L.ui.onThisPage}">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+L.jumps[i][j]+'</a>').join('')}${!i?'<a href="#scope">'+L.ui.pricing+'</a>':''}<a href="#questions">${L.ui.faq}</a></nav></div></div>`;
 }
 function form(lang){
  const {L,direct}=ctx(lang);
@@ -238,13 +256,42 @@ function button(i,lang,cls=''){
  const {L,urlFor}=ctx(lang);
  return '<a class="button '+cls+'" href="'+urlFor(i)+'">'+esc(L.pages[i].cta)+arrow+'</a>';
 }
+function compare(p,lang){
+ const {L}=ctx(lang);
+ const c=p.compare;
+ const heads=c.headers;
+ return `<section id="compare" class="compare"><div class="wrap">${label(L.ui.compare)}<h2>${esc(c.title)}</h2>
+ <div class="compare-table" role="table" aria-label="${esc(c.title)}"><div class="compare-head" role="row">${heads.map((h,n)=>'<div role="columnheader"'+(n?'':' class="compare-label"')+'>'+esc(h)+'</div>').join('')}</div>
+ ${c.rows.map(row=>'<div class="compare-row" role="row">'+row.map((cell,n)=>n?'<div role="cell"><span>'+esc(heads[n])+'</span>'+esc(cell)+'</div>':'<div role="rowheader">'+esc(cell)+'</div>').join('')+'</div>').join('')}</div>
+ <p class="compare-note">${links(c.note)}</p></div></section>`;
+}
+function sampleDay(p){
+ const s=p.sampleDay;
+ return `<section id="sample-day" class="sample fern"><div class="wrap">${label(s.label)}<ol class="sample-strip">${s.items.map(item=>'<li><span>'+esc(item.time)+'</span><strong>'+esc(item.title)+'</strong></li>').join('')}</ol>
+ <p><a href="${s.href}">${esc(s.link)}</a></p></div></section>`;
+}
+function scope(p){
+ const s=p.scope;
+ return `<section id="scope" class="scope linen"><div class="wrap"><div class="scope-head">${label(s.title)}<h2>${esc(s.title)}</h2><p>${esc(s.intro)}</p></div>
+ <ul class="scope-list">${s.items.map(item=>'<li>'+links(item)+'</li>').join('')}</ul>
+ <p class="scope-outro">${esc(s.outro)}</p></div></section>`;
+}
 function main(i,lang){
  const {L}=ctx(lang);
  const p=L.pages[i];
  const intro=`<div class="wrap lede"><div>${mark}${label(i?'Retreat Partners':L.ui.gather)}</div><div>${p.intro.slice(1).map(t=>'<p>'+links(t)+'</p>').join('')}</div></div>`;
- const faq=`<section id="questions" class="faq"><div class="wrap split"><div class="side">${label(L.ui.faqLabel)}<h2>${L.ui.faqTitle}</h2></div><div>${p.faq.map(f=>'<details><summary>'+links(f.q)+'</summary><p>'+links(f.a)+'</p></details>').join('')}</div></div></section>`;
+ const faqTitle=p.faqTitle?esc(p.faqTitle):L.ui.faqTitle;
+ const faq=`<section id="questions" class="faq"><div class="wrap split"><div class="side">${label(L.ui.faqLabel)}<h2>${faqTitle}</h2></div><div>${p.faq.map(f=>'<details><summary>'+links(f.q)+'</summary><p>'+links(f.a)+'</p></details>').join('')}</div></div></section>`;
  const content=order(i).map(j=>story(i,j,lang));
- return banner(i,lang)+contents(i,lang)+(i===0?content.shift()+intro:intro)+content.join('')+faq+
+ if(!i){
+  const paths=content.shift();
+  const villa=content.shift();
+  const operations=content.shift();
+  const locations=content.shift();
+  return banner(i,lang)+contents(i,lang)+paths+intro+villa+compare(p,lang)+operations+sampleDay(p)+scope(p)+locations+faq+
+  `<section class="closing fern"><div class="wrap">${mark}<h2>${esc(p.closing.title)}</h2><p>${links(p.closing.text)}</p>${button(i,lang)}</div></section>`;
+ }
+ return banner(i,lang)+contents(i,lang)+intro+content.join('')+faq+
  `<section class="closing fern"><div class="wrap">${mark}<h2>${esc(p.closing.title)}</h2><p>${links(p.closing.text)}</p>${button(i,lang)}</div></section>`;
 }
 function footer(i,lang){
