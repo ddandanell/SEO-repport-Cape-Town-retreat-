@@ -1,59 +1,87 @@
-const $=s=>document.querySelector(s);
-const menu=$('.menu'), nav=$('nav');
-menu.hidden=false;
-const narrow=matchMedia('(max-width:1100px)');
-narrow.addEventListener('change',()=>toggleMenu(false));
-document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggleMenu(false)});
+const $ = selector => document.querySelector(selector);
+const nav = $('#menu'), menu = $('.menu');
 function toggleMenu(on){
  nav.classList.toggle('open',on);
  menu.setAttribute('aria-expanded',String(on));
  menu.setAttribute('aria-label',on?'Close menu':'Open menu');
 }
+menu.hidden=false;
 menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggleMenu(false);menu.focus()}});
-document.addEventListener('click',e=>{if(!e.target.closest('header'))toggleMenu(false)});
-if($('.hero')){
- $('.controls').hidden=false;
- let i=0;
- const portrait=$('.hero source'), villaPhone=portrait.srcset;
- const photos=[...document.querySelectorAll('.tiles img')];
- const lead=$('.hero img'), originals=[lead,...photos].map((img,k)=>{
-    if(!k)return [img.src,img.srcset,img.alt];
-    const large=img.src.replace('-sm.webp','.webp');
-    return [large,img.src+' 800w, '+large+' 1536w',img.alt];
- });
- function slide(n){
-   i=(i+n+originals.length)%originals.length;
-   portrait.srcset=i ? originals[i][1] : villaPhone;
-   [lead.src,lead.srcset,lead.alt]=originals[i];
-   $('.controls span').textContent='0'+(i+1)+'   /   04';
+matchMedia('(max-width:1100px)').addEventListener('change',()=>toggleMenu(false));
+for(const type of ['focusin','click']){
+ document.addEventListener(type,e=>{if(!e.target.closest('header'))toggleMenu(false)});
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&nav.classList.contains('open')){toggleMenu(false);menu.focus()}
+});
+const clock=$('#clock');
+if(clock){
+ const local=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit'});
+ function tick(){clock.textContent=local.format(new Date())+' WITA'}
+ tick();setInterval(tick,15000);
+}
+const floating=$('.float');
+if('IntersectionObserver' in window){
+ const header=$('.hero')||$('.enquiry');
+ let atTop=true,atEnd=false;
+ const update = () => { floating.hidden = atTop || atEnd };
+ new IntersectionObserver(([entry])=>{
+  atTop=entry.isIntersecting;
+  update();
+ }).observe(header);
+ new IntersectionObserver(([entry])=>{
+  atEnd=entry.isIntersecting || entry.boundingClientRect.top<0;
+  update();
+ },{rootMargin:'0px 0px 120px'}).observe($('.closing'));
+}
+const tabs=$('.switch');
+if(tabs){
+ const days=Array.from(tabs.children);
+ function show(n){
+  days.forEach((tab,i)=>{
+   tab.setAttribute('aria-selected',n===i?'true':'false');
+   tab.tabIndex=n===i?0:-1;
+   const day=document.getElementById(tab.getAttribute('aria-controls'));
+   day.hidden=n!==i;
+   day.setAttribute('role','tabpanel');
+   day.setAttribute('aria-labelledby',tab.id);
+   day.tabIndex=0;
+  });
  }
- $('.back').onclick=()=>slide(-1);
- $('.forward').onclick=()=>slide(1);
+ tabs.hidden=false;
+ days.forEach((button,i)=>{
+  button.onclick=()=>show(i);
+  button.onkeydown=e=>{
+   const to={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+   if(to!==undefined){e.preventDefault();show(to);days[to].focus()}
+  };
+ });
+ show(0);
 }
 const form=$('form');
 if(form){
- form.hidden=false;
- const type=$('#type'), panel=$('#draft'), brief=$('#brief');
- const choose=()=>{
-   let p=type.value==='Villa partnership';
-   $('#locationLabel').textContent=p?'Villa area and number of properties':'Villa area or venue status';
-   $('#timingLabel').textContent=p?'Preferred pilot month (optional)':'Dates and group size (optional)';
-   panel.hidden=true;
- };
- const select=()=>{
-   const targets={'#villa-partners':1,'#corporate-retreats':2,'#private-wellness-retreats':3};
-   type.selectedIndex=targets[location.hash]||0;
-   choose();
- };
- select();window.addEventListener('hashchange',select);
- type.onchange=choose;
- form.oninput=()=>{panel.hidden=true;$('#send').removeAttribute('href');brief.textContent=''};
+ const type=$('#type'), panel=$('#draft'), send=$('#send'), message=$('#message');
+ function clearDraft(){panel.hidden=true;send.removeAttribute('href');message.textContent=''}
+ function update(){
+  $('#area-label').textContent=type.selectedIndex===1?'Villa portfolio or area in Bali':'Villa name or area in Bali';
+  $('#notes').placeholder=['What would make this work for you?','How many villas? Tell us about the pilot property.','Workshop goals, timing and activity preferences','Yoga, movement, privacy or time to rest'][type.selectedIndex];
+  clearDraft();
+ }
+ function pick(){
+  const selected={'#villa-partners':1,'#corporate-retreats':2,'#private-wellness-retreats':3}[location.hash];
+  if(selected){type.selectedIndex=selected;update()}
+ }
+ form.hidden=false;update();pick();window.addEventListener('hashchange',pick);
+ form.oninput=clearDraft;type.onchange=update;
  form.onsubmit=e=>{
   e.preventDefault();
-  let lines=['Hello Retreat Partners, I’m '+$('#name').value.trim()+'.','Enquiry — '+type.value,$('#locationLabel').textContent+' — '+$('#place').value.trim(),$('#timing').value.trim(),$('#notes').value.trim()];
-  brief.textContent=lines.filter(Boolean).join('\n');
-  $('#send').href='https://wa.me/6282237565997?text='+encodeURIComponent(brief.textContent);
-  panel.hidden=false; $('#send').focus({preventScroll:true}); panel.scrollIntoView({block:'nearest'});
+  const val=id=>$('#'+id).value.trim();
+  const lines=['Hello Retreat Partners, I’m '+val('name')+'.','Enquiry — '+type.value,'Villa or area — '+val('place')];
+  if(val('dates'))lines.push('Dates — '+val('dates'));
+  if(val('guests'))lines.push('Guests — '+val('guests'));
+  if(val('notes'))lines.push('Priorities — '+val('notes'));
+  message.textContent=lines.join('\n');
+  send.href='https://wa.me/6282237565997?text='+encodeURIComponent(message.textContent);
+  panel.hidden=false;send.focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});
  };
 }
