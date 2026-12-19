@@ -1,0 +1,11 @@
+.codex
+.env*
+*.py
+*.md
+*.zip
+*.pdf
+*.xlsx
+requirements.txt
+__pycache__
+dist
+.site-build-*
