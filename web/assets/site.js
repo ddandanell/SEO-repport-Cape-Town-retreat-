@@ -3,7 +3,7 @@ const nav = $('#menu'), menu = $('.menu');
 function toggleMenu(on){
  nav.classList.toggle('open',on);
  menu.setAttribute('aria-expanded',String(on));
- menu.setAttribute('aria-label',on?'Close menu':'Open menu');
+ menu.setAttribute('aria-label',on?(menu.dataset.close||'Close menu'):(menu.dataset.open||'Open menu'));
 }
 menu.hidden=false;
 menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
@@ -48,9 +48,29 @@ const form=$('form');
 if(form){
  const type=$('#type'), status=$('#form-status'), submit=form.querySelector('button[type="submit"]');
  const submitLabel=submit.innerHTML;
+ const id=document.documentElement.lang==='id';
+ const copy=id?{
+  area:['Nama vila atau area di Bali','Portofolio vila atau area di Bali'],
+  notes:['Apa yang akan membuat ini berhasil bagi Anda?','Berapa vila? Ceritakan properti uji coba.','Tujuan lokakarya, waktu, dan preferensi aktivitas','Yoga, gerak, privasi, atau waktu untuk beristirahat'],
+  missing:'Mohon isi nama, email, dan pesan singkat.',
+  sending:'Mengirim…',
+  pending:'Mengirim pertanyaan Retreat Partners Anda…',
+  fail:'Kami tidak dapat mengirim pertanyaan Anda.',
+  sent:'Terima kasih. Pertanyaan Retreat Partners Anda sudah sampai di meja Denpasar, dan kami akan membalas melalui email.',
+  retry:'Kami tidak dapat mengirim pertanyaan Anda. Silakan coba lagi, atau tulis di WhatsApp.'
+ }:{
+  area:['Villa name or area in Bali','Villa portfolio or area in Bali'],
+  notes:['What would make this work for you?','How many villas? Tell us about the pilot property.','Workshop goals, timing and activity preferences','Yoga, movement, privacy or time to rest'],
+  missing:'Please add your name, email and a short message.',
+  sending:'Sending…',
+  pending:'Sending your Retreat Partners inquiry…',
+  fail:'We could not send your inquiry.',
+  sent:'Thank you. Your Retreat Partners inquiry is with the Denpasar desk, and we’ll reply by email.',
+  retry:'We could not send your inquiry. Please try again, or write on WhatsApp.'
+ };
  function update(){
-  $('#area-label').textContent=type.selectedIndex===1?'Villa portfolio or area in Bali':'Villa name or area in Bali';
-  $('#notes').placeholder=['What would make this work for you?','How many villas? Tell us about the pilot property.','Workshop goals, timing and activity preferences','Yoga, movement, privacy or time to rest'][type.selectedIndex];
+  $('#area-label').textContent=copy.area[type.selectedIndex===1?1:0];
+  $('#notes').placeholder=copy.notes[type.selectedIndex];
  }
  function pick(){
   const selected={'#villa-partners':1,'#corporate-retreats':2,'#private-wellness-retreats':3}[location.hash];
@@ -70,14 +90,14 @@ if(form){
    const missing=!val('name')?$('#name'):!val('email')?$('#email'):$('#notes');
    missing.setAttribute('aria-invalid','true');
    missing.focus();
-   setStatus('Please add your name, email and a short message.','error');
+   setStatus(copy.missing,'error');
    form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'validation'}}));
    return;
   }
   form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
   submit.disabled=true;
-  submit.textContent='Sending…';
-  setStatus('Sending your Retreat Partners inquiry…','pending');
+  submit.textContent=copy.sending;
+  setStatus(copy.pending,'pending');
   try{
    const response=await fetch('/api/contact',{
     method:'POST',
@@ -96,14 +116,14 @@ if(form){
    });
    const payload=await response.json().catch(()=>({}));
    if(!response.ok||payload.ok===false){
-    throw Error(payload.error||'We could not send your inquiry.');
+    throw Error(payload.error||copy.fail);
    }
    form.reset();
    update();
-   setStatus('Thank you. Your Retreat Partners inquiry is with the Denpasar desk, and we’ll reply by email.','sent');
+   setStatus(copy.sent,'sent');
    form.dispatchEvent(new CustomEvent('rp-form-success'));
   }catch(error){
-   setStatus(error.message||'We could not send your inquiry. Please try again, or write on WhatsApp.','error');
+   setStatus(error.message||copy.retry,'error');
    form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'api'}}));
   }finally{
    submit.disabled=false;
