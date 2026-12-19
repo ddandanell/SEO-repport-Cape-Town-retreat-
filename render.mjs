@@ -157,7 +157,7 @@ function metadata(i,base,v,live,lang){
  return `<!-- Google Tag Manager -->
 <script src="/assets/gtm.js?v=${v['gtm.js']}"></script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12392f">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#12392f">
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}"><link rel="canonical" href="${url}">${hreflang(i,base)}${live?'':'<meta name="robots" content="noindex,nofollow">'}
 <meta property="og:site_name" content="Retreat Partners"><meta property="og:type" content="website"><meta property="og:locale" content="${L.og}"><meta property="og:locale:alternate" content="${L.ogAlt}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${esc(heroAlt)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${structured}</script><link rel="icon" href="/assets/mark.svg">
@@ -168,7 +168,7 @@ ${['newsreader','italic','dm-sans'].map(f=>'<link rel="preload" href="/assets/'+
 const nav=(i,L)=>L.names.map((n,k)=>'<a href="'+L.routes[k]+'" '+(k===i?'aria-current="page"':'')+'>'+n+'</a>').join('');
 function header(i,lang){
  const {L,urlFor,logo}=ctx(lang);
- return `<a class="skip" href="#main">${L.ui.skip}</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" aria-expanded="false" aria-controls="menu" aria-label="${L.ui.open}" data-open="${L.ui.open}" data-close="${L.ui.close}"><span></span><span></span></button><nav aria-label="${L.ui.menu}" id="menu">${nav(i,L)}<div class="lang-menu">${switcher(i,L)}</div></nav>${switcher(i,L)}<a class="button small" href="${urlFor(i)}">${L.ui.touch} ${arrow}</a></div></header>`;
+ return `<a class="skip" href="#main">${L.ui.skip}</a><header class="mast"><div class="bar">${logo}<button hidden class="menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="${L.ui.open}" data-open="${L.ui.open}" data-close="${L.ui.close}"><span></span><span></span></button><nav aria-label="${L.ui.menu}" id="menu">${nav(i,L)}<div class="lang-menu">${switcher(i,L)}</div></nav>${switcher(i,L)}<a class="button small" href="${urlFor(i)}">${L.ui.touch} ${arrow}</a></div><button class="menu-scrim" type="button" tabindex="-1" aria-hidden="true" hidden></button></header>`;
 }
 function banner(i,lang){
  const {L,urlFor}=ctx(lang);
