@@ -12,7 +12,7 @@ const base='https://'+host;
 const folder='dist';
 const versions={};
 await mkdir(folder+'/assets',{recursive:true});
-for(const name of ['style.css','site.js','mark.svg','dm-sans.woff2','newsreader.woff2','italic.woff2','dm-sans-OFL.txt','newsreader-OFL.txt']){
+for(const name of ['style.css','site.js','gtm.js','analytics.js','mark.svg','dm-sans.woff2','newsreader.woff2','italic.woff2','dm-sans-OFL.txt','newsreader-OFL.txt']){
  const data=await readFile('web/assets/'+name);
  await writeFile(folder+'/assets/'+name,data);
  versions[name]=createHash('sha256').update(data).digest('hex').slice(0,10);
@@ -34,5 +34,5 @@ for(const [i,shots] of images.entries()){
 await writeFile(folder+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
 await writeFile(folder+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(path=>'<url><loc>'+base+path+'</loc></url>').join('')+'</urlset>');
 const errorPage=await readFile('web/404.html','utf8');
-await writeFile(folder+'/404.html',errorPage.replace('style.css','style.css?v='+versions['style.css']));
+await writeFile(folder+'/404.html',errorPage.replace('style.css','style.css?v='+versions['style.css']).replace('gtm.js','gtm.js?v='+versions['gtm.js']).replace('analytics.js','analytics.js?v='+versions['analytics.js']));
 console.log('Built 7 static pages for',base,live?'(production)':'(noindex)');

@@ -56,12 +56,15 @@ function metadata(i,base,v,live){
   graph.push({'@type':'FAQPage','@id':url+'#questions',mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
  }
  const structured=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
- return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12392f">
+ return `<!-- Google Tag Manager -->
+<script src="/assets/gtm.js?v=${v['gtm.js']}"></script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12392f">
 <title>${esc(p.title)}</title><meta name="description" content="${esc(p.description)}"><link rel="canonical" href="${url}">${live?'':'<meta name="robots" content="noindex,nofollow">'}
 <meta property="og:site_name" content="Retreat Partners"><meta property="og:type" content="website"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${esc(images[i][0].alt)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${structured}</script><link rel="icon" href="/assets/mark.svg">
 ${['newsreader','italic','dm-sans'].map(f=>'<link rel="preload" href="/assets/'+f+'.woff2" as="font" type="font/woff2" crossorigin>').join('')}
-<link rel="stylesheet" href="/assets/style.css?v=${v['style.css']}"><script src="/assets/site.js?v=${v['site.js']}" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=${v['style.css']}"><script src="/assets/site.js?v=${v['site.js']}" defer></script><script src="/assets/analytics.js?v=${v['analytics.js']}" defer></script>
 <noscript><style>.mast{position:relative;background:var(--ink)}.bar{flex-wrap:wrap}.bar nav{display:flex;position:static;flex-wrap:wrap;gap:0 18px;background:transparent;color:inherit;padding:0;width:100%}.bar nav a{font-size:15px}.bar>.button{display:none}</style></noscript>`;
 }
 const nav=i=>names.map((n,k)=>'<a href="'+routes[k]+'" '+(k===i?'aria-current="page"':'')+'>'+n+'</a>').join('');
@@ -81,7 +84,7 @@ function contents(i){
  return `<div class="guide" id="overview"><div class="wrap"><div class="crumb">${i?'<a href="/">Home</a> &nbsp; / &nbsp; '+names[i]:'Retreat Partners'}</div><nav aria-label="On this page">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+jumps[i][j]+'</a>').join('')}<a href="#questions">FAQ</a></nav></div></div>`;
 }
 function form(){
- return `<div class="formbox"><form id="enquiry" method="post" action="/api/contact" novalidate>
+ return `<div class="formbox"><form id="enquiry" name="contact_enquiry" method="post" action="/api/contact" novalidate>
  <label>What are you planning?<select id="type" name="type"><option>General enquiry</option><option>Villa partnership</option><option>Corporate offsite</option><option>Private villa retreat</option></select></label>
  <label>Your name<input id="name" name="name" autocomplete="name" maxlength="75" required></label>
  <label>Email<input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></label>
@@ -157,5 +160,8 @@ function footer(i){
 export function render(i,origin,versions,live){
  return `<!doctype html>
 <html lang="en"><head>${metadata(i,origin,versions,live)}</head>
-<body id="top" class="page-${i}">${header(i)}<main id="main">${main(i).replaceAll('href="/contact/"','href="'+urlFor(i)+'"')}</main>${footer(i)}${reach}</body></html>`;
+<body id="top" class="page-${i}"><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6JQRMCF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+${header(i)}<main id="main">${main(i).replaceAll('href="/contact/"','href="'+urlFor(i)+'"')}</main>${footer(i)}${reach}</body></html>`;
 }

@@ -71,6 +71,7 @@ if(form){
    missing.setAttribute('aria-invalid','true');
    missing.focus();
    setStatus('Please add your name, email and a short message.','error');
+   form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'validation'}}));
    return;
   }
   form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
@@ -100,8 +101,10 @@ if(form){
    form.reset();
    update();
    setStatus('Thank you. Your Retreat Partners inquiry is with the Denpasar desk, and we’ll reply by email.','sent');
+   form.dispatchEvent(new CustomEvent('rp-form-success'));
   }catch(error){
    setStatus(error.message||'We could not send your inquiry. Please try again, or write on WhatsApp.','error');
+   form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'api'}}));
   }finally{
    submit.disabled=false;
    submit.innerHTML=submitLabel;
