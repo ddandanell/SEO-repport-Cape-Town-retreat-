@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ANCHORS,
   DESK_ADDRESS,
@@ -188,6 +187,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
   const ord = sectionOrder(pageIndex);
 
   const jumps = [
+    ...(pageIndex === 6 ? [{ href: "#brief", label: L.ui.send }] : []),
     ...ord.map((j) => ({ href: `#${ANCHORS[pageIndex][j]}`, label: L.jumps[pageIndex][j] })),
     ...(pageIndex === 0 || pageIndex === 4 ? [{ href: "#blueprint", label: L.ui.bpJump }] : []),
     ...(pageIndex === 0 ? [{ href: "#scope", label: L.ui.pricing }] : []),
@@ -359,83 +359,50 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
         }}
       />
 
-      <main id="main" className={pageIndex === 6 ? "pt-[var(--header-h)]" : undefined}>
-        {pageIndex === 6 ? (
-          <>
-            <div className="rp-wrap pt-6">
-              <nav aria-label={L.ui.crumb} className="text-[10.5px] font-semibold tracking-[0.12em] uppercase">
-                <ol className="flex flex-wrap items-center gap-2">
-                  <li>
-                    <Link
-                      href={homeHref}
-                      className="inline-flex min-h-[44px] items-center text-[#11241d] no-underline hover:underline"
-                    >
-                      {L.ui.home}
-                    </Link>
-                  </li>
-                  <li aria-hidden="true" className="text-[#11241d]/40">
-                    /
-                  </li>
-                  <li aria-current="page" className="text-[#42554c]">
-                    {L.names[6]}
-                  </li>
-                </ol>
-              </nav>
+      <main id="main">
+        <HeroCinematic
+          pageIndex={pageIndex}
+          lang={lang}
+          tag={L.tags[pageIndex]}
+          titleLineA={titleA}
+          titleLineB={titleB}
+          introHtml={formatInlineHtml(p.intro[0], pageIndex, lang)}
+          ctaLabel={p.cta}
+          ctaHref={ctaHref}
+          secondaryLabel={pageIndex === 0 ? L.ui.villaManagers : undefined}
+          secondaryHref={pageIndex === 0 ? `${L.prefix || ""}/villa-partners/` : undefined}
+          exploreLabel={`${L.ui.explore} ${pageIndex ? L.ui.exploreGuide : L.ui.exploreRetreats}`}
+          exploreHref={pageIndex === 6 ? "#brief" : "#overview"}
+          coords={L.ui.coords}
+          place={L.ui.place}
+          shot={images[pageIndex][0]}
+        />
+
+        {pageIndex === 6 && (
+          <section id="brief" className="bg-[#f6f2ea] rp-wrap grid items-start gap-9 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-20">
+            <div>
+              <SectionEyebrow ruled>{L.tags[6]}</SectionEyebrow>
+              <h2 className="font-serif text-[clamp(32px,4.4vw,56px)] leading-[1.02] font-[360] tracking-[-0.035em] text-[#11241d]">
+                {L.ui.send}
+              </h2>
+              <InlineHtml
+                as="p"
+                html={formatInlineHtml(p.intro[1] || p.intro[0], pageIndex, lang)}
+                className="rp-prose mt-5 max-w-[44ch] text-[16.5px] leading-[1.6] text-[#2c3f37]"
+              />
             </div>
 
-            <section id="brief" className="rp-wrap grid items-start gap-9 pt-4 pb-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:pb-24">
-              <div>
-                <SectionEyebrow ruled>{L.tags[6]}</SectionEyebrow>
-                <h1 className="font-serif text-[clamp(40px,5.2vw,84px)] leading-[0.96] font-[360] tracking-[-0.04em] text-[#11241d]">
-                  {titleA} <em className="block italic">{titleB}</em>
-                </h1>
-                <InlineHtml
-                  as="p"
-                  html={formatInlineHtml(p.intro[0], pageIndex, lang)}
-                  className="rp-prose mt-5 mb-7 max-w-[44ch] text-[16.5px] leading-[1.6] text-[#2c3f37]"
-                />
-                <div className="overflow-hidden rounded-2xl border border-[#11241d]/10 shadow-[var(--shadow-md)]">
-                  <VillaPicture
-                    shot={images[6][0]}
-                    pageIndex={6}
-                    shotIndex={0}
-                    lang={lang}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    imgClassName="max-h-[240px] sm:max-h-[460px] object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              <ContactForm
-                lang={lang}
-                telHref={TEL_HREF}
-                phone={PHONE}
-                mailHref={MAIL_HREF}
-                email={EMAIL}
-                waHref={waHref}
-                waChat={L.ui.waChat}
-                ui={L.ui}
-              />
-            </section>
-          </>
-        ) : (
-          <HeroCinematic
-            pageIndex={pageIndex}
-            lang={lang}
-            tag={L.tags[pageIndex]}
-            titleLineA={titleA}
-            titleLineB={titleB}
-            introHtml={formatInlineHtml(p.intro[0], pageIndex, lang)}
-            ctaLabel={p.cta}
-            ctaHref={ctaHref}
-            secondaryLabel={pageIndex === 0 ? L.ui.villaManagers : undefined}
-            secondaryHref={pageIndex === 0 ? `${L.prefix || ""}/villa-partners/` : undefined}
-            exploreLabel={`${L.ui.explore} ${pageIndex ? L.ui.exploreGuide : L.ui.exploreRetreats}`}
-            coords={L.ui.coords}
-            place={L.ui.place}
-            shot={images[pageIndex][0]}
-          />
+            <ContactForm
+              lang={lang}
+              telHref={TEL_HREF}
+              phone={PHONE}
+              mailHref={MAIL_HREF}
+              email={EMAIL}
+              waHref={waHref}
+              waChat={L.ui.waChat}
+              ui={L.ui}
+            />
+          </section>
         )}
 
         <JumpGuideAndMarquee

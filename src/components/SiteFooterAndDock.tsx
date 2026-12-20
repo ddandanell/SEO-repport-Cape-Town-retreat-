@@ -156,11 +156,7 @@ export function QuickReachDock({
   return (
     <aside
       aria-label={reachAria}
-      className={
-        pageIndex === 6
-          ? "reach fixed bottom-[max(16px,env(safe-area-inset-bottom,0px))] left-[max(16px,env(safe-area-inset-left,0px))] z-35 hidden items-center gap-1 rounded-full border border-[#f2ede4]/20 bg-[#0b1511]/94 p-1.5 text-[#f2ede4] shadow-[0_12px_32px_rgba(5,27,22,0.34)] backdrop-blur-md md:flex"
-          : "reach fixed inset-x-0 bottom-0 z-35 grid grid-cols-2 gap-2.5 border-t border-[#f2ede4]/16 bg-[#0b1511]/96 px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom,0px))] text-[#f2ede4] shadow-[0_-8px_28px_rgba(5,27,22,0.3)] backdrop-blur-md transition-[opacity,transform] duration-250 [body:not(.has-scrolled)_&]:pointer-events-none [body:not(.has-scrolled)_&]:translate-y-[120%] [body:not(.has-scrolled)_&]:opacity-0 [.menu-open_&]:pointer-events-none [.menu-open_&]:translate-y-full [.menu-open_&]:opacity-0 md:inset-x-auto md:right-[max(16px,env(safe-area-inset-right,0px))] md:bottom-[max(16px,env(safe-area-inset-bottom,0px))] md:flex md:items-center md:gap-1 md:rounded-full md:border md:border-[#f2ede4]/22 md:p-1.5 md:shadow-[0_12px_32px_rgba(5,27,22,0.34)]"
-      }
+      className="reach fixed inset-x-0 bottom-0 z-35 grid grid-cols-2 gap-2.5 border-t border-[#f2ede4]/16 bg-[#0b1511]/96 px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom,0px))] text-[#f2ede4] shadow-[0_-8px_28px_rgba(5,27,22,0.3)] backdrop-blur-md transition-[opacity,transform] duration-250 [body:not(.has-scrolled)_&]:pointer-events-none [body:not(.has-scrolled)_&]:translate-y-[120%] [body:not(.has-scrolled)_&]:opacity-0 [.menu-open_&]:pointer-events-none [.menu-open_&]:translate-y-full [.menu-open_&]:opacity-0 md:inset-x-auto md:right-[max(16px,env(safe-area-inset-right,0px))] md:bottom-[max(16px,env(safe-area-inset-bottom,0px))] md:flex md:items-center md:gap-1 md:rounded-full md:border md:border-[#f2ede4]/22 md:p-1.5 md:shadow-[0_12px_32px_rgba(5,27,22,0.34)]"
     >
       <a
         href={waHref}
