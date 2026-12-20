@@ -24,7 +24,7 @@ const locales={
    home:'Home', crumb:'Breadcrumb', onThisPage:'On this page', faq:'FAQ',
    find:'Find your retreat', gather:'A different way to gather', faqLabel:'Frequently asked questions',
    faqTitle:'Good to <em>know.</em>', days:'Itinerary days', day:'Day',
-   place:'Denpasar, Bali', pricing:'Pricing', compare:'How retreats run',
+   place:'Denpasar, Bali', pricing:'Pricing', compare:'How retreats run', bpJump:'Blueprint', coords:'8.68° S, 115.23° E',
    footerLine:'The team behind your retreat.', office:'Bali office', footerNav:'Footer',
    privacy:'Privacy &amp; imagery',
    privacyText:'When you send the enquiry form, your name, email, phone number, villa details and message reach our Denpasar office at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, so we can reply. We use those details only to discuss your retreat. WhatsApp messages you choose to send are covered by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. To ask for a copy of your details, or to have them deleted, call or WhatsApp +62 896-7407-2020, or write to hello@retreatpartners.id. Photographs on this site are AI-generated editorial visualisations of villa settings and activities in Bali. They show the kind of space a programme can occupy, and they are not pictures of a confirmed guest property. Guests arrange their own accommodation.',
@@ -61,7 +61,7 @@ const locales={
    home:'Beranda', crumb:'Jejak navigasi', onThisPage:'Di halaman ini', faq:'Tanya jawab',
    find:'Temukan retreat Anda', gather:'Cara lain untuk berkumpul', faqLabel:'Pertanyaan yang sering diajukan',
    faqTitle:'Perlu <em>diketahui.</em>', days:'Hari itinerary', day:'Hari',
-   place:'Denpasar, Bali', pricing:'Harga', compare:'Cara retreat berjalan',
+   place:'Denpasar, Bali', pricing:'Harga', compare:'Cara retreat berjalan', bpJump:'Rancangan', coords:'8.68° S, 115.23° E',
    footerLine:'Tim di balik retreat Anda.', office:'Kantor Bali', footerNav:'Footer',
    privacy:'Privasi &amp; gambar',
    privacyText:'Jika Anda mengirim formulir, nama, email, nomor telepon, detail vila, dan pesan Anda sampai di kantor kami di Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, agar kami dapat membalas. Kami memakai detail itu hanya untuk membahas retreat Anda. Pesan WhatsApp yang Anda pilih untuk dikirim mengikuti <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Untuk meminta salinan data Anda, atau meminta penghapusan, telepon atau WhatsApp +62 896-7407-2020, atau tulis ke hello@retreatpartners.id. Foto di situs ini adalah visualisasi editorial buatan AI tentang suasana vila dan aktivitas di Bali. Gambar itu menunjukkan jenis ruang yang dapat dipakai sebuah program, dan bukan foto properti tamu yang sudah dikonfirmasi. Tamu mengatur akomodasi sendiri.',
@@ -179,9 +179,9 @@ function banner(i,lang){
  if(a+' '+b!==p.h1)throw Error('Unexpected H1 on '+p.slug);
  const title=`<h1>${a} <em>${b}</em></h1>`;
  if(i===6)return `<div class="wrap trail">${crumbs(i,lang)}</div><div class="wrap enquiry" id="brief"><div class="welcome">${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p>${shot(6,0,'',lang)}</div>${form(lang)}</div>`;
- return `<div class="hero">${shot(i,0,'cover',lang)}<div class="wrap first">
- ${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p><div class="actions">${button(i,lang)}${!i?'<a class="secondary" href="'+(L.prefix||'')+'/villa-partners/">'+L.ui.villaManagers+'</a>':''}</div>
- </div><div class="wrap edge"><a href="#overview" aria-label="${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span>${L.ui.place} &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
+ return `<div class="hero">${shot(i,0,'cover',lang)}<div class="hero-frame" aria-hidden="true"></div><div class="wrap first">
+ ${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p><div class="actions">${button(i,lang,'magnetic')}${!i?'<a class="secondary" href="'+(L.prefix||'')+'/villa-partners/">'+L.ui.villaManagers+'</a>':''}</div>
+ </div><div class="wrap edge"><a href="#overview" aria-label="${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span class="coords"><span class="coord-geo">${L.ui.coords}</span><span class="coord-sep" aria-hidden="true">·</span><span>${L.ui.place}</span><span aria-hidden="true">·</span><time id="clock">WITA</time></span></div></div>`;
 }
 function crumbs(i,lang){
  const {L,home}=ctx(lang);
@@ -190,7 +190,7 @@ function crumbs(i,lang){
 }
 function contents(i,lang){
  const {L}=ctx(lang);
- return `<div class="guide" id="overview"><div class="wrap">${i===6?'':crumbs(i,lang)}<nav class="page-nav" aria-label="${L.ui.onThisPage}">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+L.jumps[i][j]+'</a>').join('')}${!i?'<a href="#scope">'+L.ui.pricing+'</a>':''}<a href="#questions">${L.ui.faq}</a></nav></div></div>`;
+ return `<div class="guide" id="overview"><div class="wrap">${i===6?'':crumbs(i,lang)}<nav class="page-nav" aria-label="${L.ui.onThisPage}">${order(i).map(j=>'<a href="#'+anchors[i][j]+'">'+L.jumps[i][j]+'</a>').join('')}${(!i||i===4)?'<a href="#blueprint">'+L.ui.bpJump+'</a>':''}${!i?'<a href="#scope">'+L.ui.pricing+'</a>':''}<a href="#questions">${L.ui.faq}</a></nav></div></div>`;
 }
 function form(lang){
  const {L,direct}=ctx(lang);
@@ -236,7 +236,7 @@ function paths(s,lang){
  const {L}=ctx(lang);
  const [lead,...choices]=groups(s.blocks);
  return `<section id="experiences" class="wrap paths"><div class="pathhead"><div>${label(L.ui.find)}<h2>${s.title}</h2></div>${lead.map(b=>block(b)).join('')}</div>
- <div class="tiles">${choices.map(([title,...bs],k)=>`<article><a href="${L.routes[k+1]}" class="tile">${shot(0,k+1,'',lang)}<span class="tilelink">0${k+1} &nbsp; / &nbsp; ${L.names[k+1]}${arrow}</span></a>${block(title)}${bs.map(b=>block(b)).join('')}</article>`).join('')}</div></section>`;
+ <div class="tiles">${choices.map(([title,...bs],k)=>`<article class="path-card"><div class="path-meta"><span class="tile-num" aria-hidden="true">0${k+1}</span><span class="label">${esc(L.tags[k+1])}</span></div><a href="${L.routes[k+1]}" class="tile">${shot(0,k+1,'',lang)}<span class="tilelink">0${k+1} &nbsp; / &nbsp; ${L.names[k+1]}${arrow}</span></a><div class="path-copy">${block(title)}${bs.map(b=>block(b)).join('')}</div></article>`).join('')}</div></section>`;
 }
 function story(i,j,lang){
  const {L}=ctx(lang);
@@ -279,6 +279,89 @@ function scope(p){
  <ul class="scope-list">${s.items.map(item=>'<li>'+links(item)+'</li>').join('')}</ul>
  <p class="scope-outro">${esc(s.outro)}</p></div></section>`;
 }
+function blueprint(lang){
+ const {L,contact}=ctx(lang);
+ const isId=lang==='id';
+ const cfg=isId?{
+  eyebrow:'Studio Rancangan Retreat Vila',
+  title:'Rancang urutan hari <em>vila Anda.</em>',
+  intro:'Pilih ukuran grup, fokus, dan durasi. Lihat susunan tim di lokasi, pemetaan ruang vila, dan jadwal harian yang langsung siap dikirim ke meja Denpasar kami.',
+  groupLabel:'Jumlah tamu',
+  focusLabel:'Fokus program',
+  cadenceLabel:'Durasi',
+  groups:[{k:'small',t:'6 hingga 10 tamu'},{k:'mid',t:'11 hingga 18 tamu'},{k:'large',t:'19 hingga 25 tamu'}],
+  focuses:[{k:'exec',t:'Offsite Eksekutif'},{k:'perf',t:'Performa & Latihan'},{k:'rest',t:'Restoratif & Kuliner'}],
+  cadences:[{k:'day',t:'Satu Hari'},{k:'three',t:'Retreat 3 Hari'},{k:'five',t:'Imersi 5 Hari'}],
+  specLabels:['Tim di lokasi','Tata ruang vila','Ritme operasional'],
+  defaultSpecs:['1 PM Denpasar + 3 hingga 4 spesialis','Halaman utama, dek teduh & ruang kerja tertutup','Survei vila, run sheet harian & reset sore'],
+  timelineTitle:'Contoh urutan harian',
+  defaultFlow:[
+   ['07:00','Latihan mobilitas & napas','Sesi privat di dek teduh sebelum matahari tinggi.'],
+   ['08:30','Sarapan chef pribadi','Hidangan segar tersaji tepat waktu di meja utama.'],
+   ['10:00','Sesi strategi kepemimpinan','Ruang tenang berpendingin dengan jeda kopi dan air kelapa.'],
+   ['13:00','Makan siang meja panjang','Menu ringan dan waktu lapang di sekitar kolam.'],
+   ['17:30','Pemulihan & makan malam senja','Peregangan sore diikuti santapan chef pribadi di taman.']
+  ],
+  waBtn:'Kirim brief ini di WhatsApp',
+  contactLink:'Atau lengkapi formulir kontak',
+  waDefault:'[Retreat Partners] Halo Retreat Partners (retreatpartners.id), saya ingin merancang retreat vila: 11 hingga 18 tamu, fokus Offsite Eksekutif, durasi Retreat 3 Hari. Mohon bantu langkah perencanaan berikutnya.'
+ }:{
+  eyebrow:'Live Villa Retreat Blueprint',
+  title:'Design your villa <em>running order.</em>',
+  intro:'Select your group size, focus, and cadence. Preview your on-site specialist team, villa footprint, and daily flow, then send the exact brief straight to our Denpasar desk.',
+  groupLabel:'Group size',
+  focusLabel:'Retreat focus',
+  cadenceLabel:'Cadence',
+  groups:[{k:'small',t:'6 to 10 guests'},{k:'mid',t:'11 to 18 guests'},{k:'large',t:'19 to 25 guests'}],
+  focuses:[{k:'exec',t:'Executive Offsite'},{k:'perf',t:'Performance & Training'},{k:'rest',t:'Restorative & Culinary'}],
+  cadences:[{k:'day',t:'Single Day'},{k:'three',t:'3-Day Retreat'},{k:'five',t:'5-Day Immersion'}],
+  specLabels:['On-site team','Villa footprint','Planning cadence'],
+  defaultSpecs:['1 Denpasar PM + 3 to 4 specialists','Main lawn, shaded deck & breakout lounge','Site walkthrough, daily call sheet & evening reset'],
+  timelineTitle:'Sample day running order',
+  defaultFlow:[
+   ['07:00','Breathwork & guided movement','Private session on the shaded deck before peak sun.'],
+   ['08:30','Private chef breakfast','Fresh table service timed to the exact end of morning movement.'],
+   ['10:00','Leadership strategy block','Quiet enclosed salon set up with refreshments and zero transfers.'],
+   ['13:00','Long-table villa lunch','Unhurried mid-day service with open pool and garden time.'],
+   ['17:30','Recovery & dusk dinner','Guided mobility reset followed by a private chef dinner on the terrace.']
+  ],
+  waBtn:'Send this brief on WhatsApp',
+  contactLink:'Or send via the contact form',
+  waDefault:'[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I would like to plan a Bali villa retreat: 11 to 18 guests, focus Executive Offsite, cadence 3-Day Retreat. Please share the next planning step.'
+ };
+ const pills=(name,items,active)=>items.map(it=>`<button type="button" class="bp-pill" role="radio" aria-checked="${it.k===active?'true':'false'}" data-bp-group="${name}" data-bp-val="${it.k}">${esc(it.t)}</button>`).join('');
+ const waHref='https://wa.me/6289674072020?text='+encodeURIComponent(cfg.waDefault);
+ return `<section id="blueprint" class="blueprint obsidian" data-bp-lang="${lang}">
+ <div class="wrap">
+  <div class="bp-head">
+   <div>${label(cfg.eyebrow)}<h2>${cfg.title}</h2></div>
+   <p class="bp-intro">${esc(cfg.intro)}</p>
+  </div>
+  <div class="bp-console">
+   <div class="bp-controls">
+    <div class="bp-field"><span class="bp-field-label">${esc(cfg.groupLabel)}</span><div class="bp-pills" role="radiogroup" aria-label="${esc(cfg.groupLabel)}">${pills('group',cfg.groups,'mid')}</div></div>
+    <div class="bp-field"><span class="bp-field-label">${esc(cfg.focusLabel)}</span><div class="bp-pills" role="radiogroup" aria-label="${esc(cfg.focusLabel)}">${pills('focus',cfg.focuses,'exec')}</div></div>
+    <div class="bp-field"><span class="bp-field-label">${esc(cfg.cadenceLabel)}</span><div class="bp-pills" role="radiogroup" aria-label="${esc(cfg.cadenceLabel)}">${pills('cadence',cfg.cadences,'three')}</div></div>
+   </div>
+   <div class="bp-output" id="bp-output" aria-live="polite">
+    <div class="bp-specs">
+     <div class="bp-spec"><span class="label">${esc(cfg.specLabels[0])}</span><strong id="bp-spec-team">${esc(cfg.defaultSpecs[0])}</strong></div>
+     <div class="bp-spec"><span class="label">${esc(cfg.specLabels[1])}</span><strong id="bp-spec-space">${esc(cfg.defaultSpecs[1])}</strong></div>
+     <div class="bp-spec"><span class="label">${esc(cfg.specLabels[2])}</span><strong id="bp-spec-cadence">${esc(cfg.defaultSpecs[2])}</strong></div>
+    </div>
+    <div class="bp-flow-wrap">
+     <span class="label">${esc(cfg.timelineTitle)}</span>
+     <ol class="bp-timeline" id="bp-timeline">${cfg.defaultFlow.map(([tm,tt,ds])=>`<li><span class="bp-time">${esc(tm)}</span><div><strong>${esc(tt)}</strong><p>${esc(ds)}</p></div></li>`).join('')}</ol>
+    </div>
+    <div class="bp-actions">
+     <a id="bp-wa" class="button magnetic" href="${waHref}" target="_blank" rel="noopener noreferrer">${waIcon}<span>${esc(cfg.waBtn)}</span>${arrow}</a>
+     <a class="bp-secondary" href="${contact}">${esc(cfg.contactLink)} ${arrow}</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>`;
+}
 function main(i,lang){
  const {L}=ctx(lang);
  const p=L.pages[i];
@@ -286,16 +369,18 @@ function main(i,lang){
  const faqTitle=p.faqTitle?esc(p.faqTitle):L.ui.faqTitle;
  const faq=`<section id="questions" class="faq"><div class="wrap split"><div class="side">${label(L.ui.faqLabel)}<h2>${faqTitle}</h2></div><div>${p.faq.map(f=>'<details><summary>'+links(f.q)+'</summary><p>'+links(f.a)+'</p></details>').join('')}</div></div></section>`;
  const content=order(i).map(j=>story(i,j,lang));
+ const closing=`<section class="closing obsidian"><div class="wrap">${mark}<span class="label">${L.ui.coords} &nbsp; · &nbsp; ${L.ui.place}</span><h2>${esc(p.closing.title)}</h2><p>${links(p.closing.text)}</p>${button(i,lang,'magnetic')}</div></section>`;
  if(!i){
   const paths=content.shift();
   const villa=content.shift();
   const operations=content.shift();
   const locations=content.shift();
-  return banner(i,lang)+contents(i,lang)+paths+intro+villa+compare(p,lang)+operations+sampleDay(p)+scope(p)+locations+faq+
-  `<section class="closing fern"><div class="wrap">${mark}<h2>${esc(p.closing.title)}</h2><p>${links(p.closing.text)}</p>${button(i,lang)}</div></section>`;
+  return banner(i,lang)+contents(i,lang)+paths+blueprint(lang)+intro+villa+compare(p,lang)+operations+sampleDay(p)+scope(p)+locations+faq+closing;
  }
- return banner(i,lang)+contents(i,lang)+intro+content.join('')+faq+
- `<section class="closing fern"><div class="wrap">${mark}<h2>${esc(p.closing.title)}</h2><p>${links(p.closing.text)}</p>${button(i,lang)}</div></section>`;
+ if(i===4){
+  return banner(i,lang)+contents(i,lang)+intro+blueprint(lang)+content.join('')+faq+closing;
+ }
+ return banner(i,lang)+contents(i,lang)+intro+content.join('')+faq+closing;
 }
 function footer(i,lang){
  const {L,logo,direct}=ctx(lang);
@@ -309,7 +394,7 @@ export function render(i,origin,versions,live,lang='en'){
  const contactHref=L.prefix+'/contact/';
  return `<!doctype html>
 <html lang="${L.lang}"><head>${metadata(i,origin,versions,live,lang)}</head>
-<body id="top" class="page-${i}"><!-- Google Tag Manager (noscript) -->
+<body id="top" class="page-${i}"><div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div><!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6JQRMCF" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ${header(i,lang)}<main id="main">${main(i,lang).replaceAll('href="'+contactHref+'"','href="'+urlFor(i)+'"')}</main>${footer(i,lang)}${reach}</body></html>`;
