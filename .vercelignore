@@ -8,4 +8,7 @@
 requirements.txt
 __pycache__
 dist
+.next
+out
+node_modules
 .site-build-*
