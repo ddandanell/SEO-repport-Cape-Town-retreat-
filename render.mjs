@@ -107,7 +107,8 @@ function shot(i,j,cls='',lang='en'){
  const {file,alt,altId,width,height,mobile}=images[i][j];
  const text=lang==='id'&&altId?altId:alt;
  const attr=j?'loading="lazy" decoding="async"':'loading="eager" fetchpriority="high"';
- return `<picture class="${cls}">${mobile?'<source media="(max-width:650px) and (orientation:portrait)" srcset="/assets/'+mobile+'">':''}<img src="/assets/${file}" alt="${esc(text)}" width="${width}" height="${height}" ${attr}></picture>`;
+ const strip=i===6&&mobile?'<source media="(max-width:590px) and (orientation:portrait)" srcset="/assets/contact-retreat-partners-bali-villa-courtyard-entrance-mobile-strip.webp">':'';
+ return `<picture class="${cls}">${strip}${mobile?'<source media="(max-width:650px) and (orientation:portrait)" srcset="/assets/'+mobile+'">':''}<img src="/assets/${file}" alt="${esc(text)}" width="${width}" height="${height}" ${attr}></picture>`;
 }
 function hreflang(i,base){
  const en=base+routes[i], id=base+routesId[i];
@@ -129,29 +130,31 @@ function metadata(i,base,v,live,lang){
  const disambiguating=lang==='id'
   ?'Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com).'
   :'Retreat Partners (retreatpartners.id), based in Denpasar, plans private-villa retreats. It is not affiliated with Bali Retreat Partners (baliretreatpartners.com).';
- const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',description:orgDescription,disambiguatingDescription:disambiguating,telephone:phone,email,image,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'},contactPoint:{'@type':'ContactPoint',telephone:phone,email,contactType:'customer service',areaServed:'ID',availableLanguage:languages}};
+ const org={'@type':['Organization','LocalBusiness'],'@id':base+'/#company',name:'Retreat Partners',url:base+'/',description:orgDescription,disambiguatingDescription:disambiguating,telephone:phone,email,image:base+'/assets/'+images[0][0].file,logo:base+'/assets/mark.svg',areaServed:['Canggu','Pererenan','Seminyak','Ubud','Uluwatu','Sanur','Nusa Dua'],address:{'@type':'PostalAddress',streetAddress:'Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan',addressLocality:'Denpasar',addressRegion:'Bali',postalCode:'80226',addressCountry:'ID'},contactPoint:{'@type':'ContactPoint',telephone:phone,email,contactType:'customer service',areaServed:'ID',availableLanguage:languages}};
  const identity={'@id':org['@id']};
- const page={'@type':i===6?'ContactPage':i===5?'AboutPage':'WebPage','@id':url+'#page',name:p.title,description:p.description,url,inLanguage:L.lang,publisher:identity};
+ const page={'@type':i===6?'ContactPage':i===5?'AboutPage':'WebPage','@id':url+'#page',name:p.title,description:p.description,url,inLanguage:L.lang,isPartOf:{'@id':base+'/#website'},primaryImageOfPage:{'@type':'ImageObject',url:image},publisher:identity};
  const graph=[org,page];
  if(!i){
-  page.about={'@id':base+'/#retreat-planning'};
-  graph.push({'@type':'Service','@id':base+'/#retreat-planning',name:lang==='id'?'Perencanaan dan operasional retreat vila pribadi di Bali':'Bali private-villa retreat planning and operations',serviceType:lang==='id'?'Perencanaan retreat dan operasional retreat di lokasi':'Retreat planning and on-site retreat operations',provider:identity,areaServed:{'@type':'Place',name:'Bali, Indonesia'},url,description:p.description,audience:lang==='id'?[{'@type':'BusinessAudience',name:'Pengelola vila dan pemilik estate'},{'@type':'BusinessAudience',name:'Perusahaan dan tim kepemimpinan'},{'@type':'Audience',name:'Keluarga, sahabat, dan kelompok pribadi'}]:[{'@type':'BusinessAudience',name:'Villa managers and estate owners'},{'@type':'BusinessAudience',name:'Companies and leadership teams'},{'@type':'Audience',name:'Families, friends and private groups'}],hasOfferCatalog:{'@type':'OfferCatalog',name:lang==='id'?'Program Retreat Partners':'Retreat Partners programmes',itemListElement:[
-   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Paket wellness vila white-label':'White-label villa wellness packages',url:base+L.routes[1]}},
-   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Corporate retreat di vila pribadi':'Corporate retreats at a private villa',url:base+L.routes[2]}},
-   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Wellness retreat pribadi di vila Bali':'Private wellness retreats in Bali villas',url:base+L.routes[3]}},
-   {'@type':'Offer',itemOffered:{'@type':'Service',name:lang==='id'?'Hari wellness di dalam vila':'In-villa wellness days',url:base+L.routes[4]}}
-  ]},...(lang==='id'?{inLanguage:L.lang}:{})});
-  graph.push({'@type':'WebSite','@id':base+'/#website',name:org.name,url,...(lang==='id'?{inLanguage:L.lang}:{}),publisher:identity});
-  graph.push({'@type':'FAQPage','@id':url+'#questions',...(lang==='id'?{inLanguage:L.lang}:{}),mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
+  const planningId=base+(lang==='id'?'/id/':'/')+'#retreat-planning';
+  page.about={'@id':planningId};
+  graph.push({'@type':'Service','@id':planningId,name:lang==='id'?'Perencanaan dan operasional retreat vila pribadi di Bali':'Bali private-villa retreat planning and operations',serviceType:lang==='id'?'Perencanaan retreat dan operasional retreat di lokasi':'Retreat planning and on-site retreat operations',provider:identity,areaServed:{'@type':'Place',name:'Bali, Indonesia'},url,description:p.description,audience:lang==='id'?[{'@type':'BusinessAudience',name:'Pengelola vila dan pemilik estate'},{'@type':'BusinessAudience',name:'Perusahaan dan tim kepemimpinan'},{'@type':'Audience',name:'Keluarga, sahabat, dan kelompok pribadi'}]:[{'@type':'BusinessAudience',name:'Villa managers and estate owners'},{'@type':'BusinessAudience',name:'Companies and leadership teams'},{'@type':'Audience',name:'Families, friends and private groups'}],hasOfferCatalog:{'@type':'OfferCatalog',name:lang==='id'?'Program Retreat Partners':'Retreat Partners programmes',itemListElement:[
+   {'@type':'Offer',itemOffered:{'@type':'Service',provider:identity,areaServed:'Bali, Indonesia',serviceType:lang==='id'?'Paket wellness vila white-label':'White-label villa wellness packages',description:L.pages[1].description,name:lang==='id'?'Paket wellness vila white-label':'White-label villa wellness packages',url:base+L.routes[1]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',provider:identity,areaServed:'Bali, Indonesia',serviceType:lang==='id'?'Corporate retreat di vila pribadi':'Corporate retreats at a private villa',description:L.pages[2].description,name:lang==='id'?'Corporate retreat di vila pribadi':'Corporate retreats at a private villa',url:base+L.routes[2]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',provider:identity,areaServed:'Bali, Indonesia',serviceType:lang==='id'?'Wellness retreat pribadi di vila Bali':'Private wellness retreats in Bali villas',description:L.pages[3].description,name:lang==='id'?'Wellness retreat pribadi di vila Bali':'Private wellness retreats in Bali villas',url:base+L.routes[3]}},
+   {'@type':'Offer',itemOffered:{'@type':'Service',provider:identity,areaServed:'Bali, Indonesia',serviceType:lang==='id'?'Hari wellness di dalam vila':'In-villa wellness days',description:L.pages[4].description,name:lang==='id'?'Hari wellness di dalam vila':'In-villa wellness days',url:base+L.routes[4]}}
+  ]},inLanguage:L.lang});
+  graph.push({'@type':'WebSite','@id':base+'/#website',name:org.name,url:base+'/',inLanguage:languages,publisher:identity});
+  graph.push({'@type':'FAQPage','@id':url+'#questions',inLanguage:L.lang,mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
  }
  if(i){
   page.breadcrumb={'@id':url+'#trail'};
-  graph.push({'@type':'BreadcrumbList',...page.breadcrumb,...(lang==='id'?{inLanguage:L.lang}:{}),itemListElement:[0,i].map((n,j)=>({'@type':'ListItem',position:j+1,name:L.names[n],item:base+L.routes[n]}))});
+  graph.push({'@type':'BreadcrumbList',...page.breadcrumb,inLanguage:L.lang,itemListElement:[0,i].map((n,j)=>({'@type':'ListItem',position:j+1,name:L.names[n],item:base+L.routes[n]}))});
  }
  if(i>0&&i<5){
   page.mainEntity={'@id':url+'#service'};
-  graph.push({'@type':'Service',...page.mainEntity,name:p.title.split(' |')[0],provider:identity,areaServed:'Bali, Indonesia',url,description:p.description,...(lang==='id'?{inLanguage:L.lang}:{})});
-  graph.push({'@type':'FAQPage','@id':url+'#questions',...(lang==='id'?{inLanguage:L.lang}:{}),mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
+  const serviceTypes=lang==='id'?['Paket wellness vila white-label','Corporate retreat di vila pribadi','Wellness retreat pribadi di vila Bali','Hari wellness di dalam vila']:['White-label villa wellness packages','Corporate retreats at a private villa','Private wellness retreats in Bali villas','In-villa wellness days'];
+  graph.push({'@type':'Service',...page.mainEntity,name:p.title.split(' |')[0],serviceType:serviceTypes[i-1],provider:identity,areaServed:'Bali, Indonesia',url,description:p.description,inLanguage:L.lang});
+  graph.push({'@type':'FAQPage','@id':url+'#questions',inLanguage:L.lang,mainEntity:p.faq.map(({q,a})=>({'@type':'Question',name:plain(q),acceptedAnswer:{'@type':'Answer',text:plain(a)}}))});
  }
  const structured=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c');
  return `<!-- Google Tag Manager -->
@@ -162,7 +165,7 @@ function metadata(i,base,v,live,lang){
 <meta property="og:site_name" content="Retreat Partners"><meta property="og:type" content="website"><meta property="og:locale" content="${L.og}"><meta property="og:locale:alternate" content="${L.ogAlt}"><meta property="og:title" content="${esc(p.title)}"><meta property="og:description" content="${esc(p.description)}"><meta property="og:image" content="${image}"><meta property="og:image:alt" content="${esc(heroAlt)}"><meta property="og:url" content="${url}"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${structured}</script><link rel="icon" href="/assets/mark.svg">
 ${['newsreader','italic','dm-sans'].map(f=>'<link rel="preload" href="/assets/'+f+'.woff2" as="font" type="font/woff2" crossorigin>').join('')}
-<link rel="stylesheet" href="/assets/style.css?v=${v['style.css']}"><script src="/assets/site.js?v=${v['site.js']}" defer></script><script src="/assets/analytics.js?v=${v['analytics.js']}" defer></script>
+${i===6?'<link rel="preload" as="image" href="/assets/contact-retreat-partners-bali-villa-courtyard-entrance-mobile-strip.webp" media="(max-width:590px) and (orientation:portrait)" fetchpriority="high">':''}<link rel="stylesheet" href="/assets/style.css?v=${v['style.css']}"><script src="/assets/site.js?v=${v['site.js']}" defer></script><script src="/assets/analytics.js?v=${v['analytics.js']}" defer></script>
 <noscript><style>.mast{position:relative;background:var(--ink)}.bar{flex-wrap:wrap}.bar nav{display:flex;position:static;flex-wrap:wrap;gap:0 18px;background:transparent;color:inherit;padding:0;width:100%}.bar nav a{font-size:15px}.bar>.button{display:none}</style></noscript>`;
 }
 const nav=(i,L)=>L.names.map((n,k)=>'<a href="'+L.routes[k]+'" '+(k===i?'aria-current="page"':'')+'>'+n+'</a>').join('');
@@ -178,7 +181,7 @@ function banner(i,lang){
  if(i===6)return `<div class="wrap trail">${crumbs(i,lang)}</div><div class="wrap enquiry" id="brief"><div class="welcome">${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p>${shot(6,0,'',lang)}</div>${form(lang)}</div>`;
  return `<div class="hero">${shot(i,0,'cover',lang)}<div class="wrap first">
  ${label(L.tags[i])}${title}<p>${links(p.intro[0])}</p><div class="actions">${button(i,lang)}${!i?'<a class="secondary" href="'+(L.prefix||'')+'/villa-partners/">'+L.ui.villaManagers+'</a>':''}</div>
- </div><div class="wrap edge"><a href="#overview">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span>${L.ui.place} &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
+ </div><div class="wrap edge"><a href="#overview" aria-label="${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}">${arrow} <span>${L.ui.explore} ${i?L.ui.exploreGuide:L.ui.exploreRetreats}</span></a><span>${L.ui.place} &nbsp; · &nbsp; <time id="clock">WITA</time></span></div></div>`;
 }
 function crumbs(i,lang){
  const {L,home}=ctx(lang);
