@@ -234,9 +234,9 @@ if(bpSection){
  const state={group:'mid',focus:'exec',cadence:'three'};
  const data=isId?{
   groups:{
-   small:{label:'6 hingga 10 tamu',team:'1 PM Denpasar + 2 hingga 3 spesialis',space:'Satu bale teduh & teras makan utama'},
-   mid:{label:'11 hingga 18 tamu',team:'1 PM Denpasar + 3 hingga 4 spesialis',space:'Halaman utama, dek teduh & ruang kerja tertutup'},
-   large:{label:'19 hingga 25 tamu',team:'1 PM Denpasar + 5 hingga 6 spesialis',space:'Halaman estate penuh, dua dek & dapur layanan'}
+   small:{label:'6 hingga 10 tamu',team:'Koordinator utama didukung kru operasional Bali, pelatih & dukungan dapur',space:'Satu bale teduh & teras makan utama'},
+   mid:{label:'11 hingga 18 tamu',team:'Koordinator utama didukung kru operasional Bali, pelatih & tim dapur pribadi',space:'Halaman utama, dek teduh & ruang kerja tertutup'},
+   large:{label:'19 hingga 25 tamu',team:'Koordinator utama didukung kru lengkap di lokasi, pelatih, fasilitator & tim dapur',space:'Halaman estate penuh, dua dek & dapur layanan'}
   },
   cadences:{
    day:{label:'Satu Hari',ops:'Survei vila pra-acara + run sheet hari penuh'},
@@ -279,9 +279,9 @@ if(bpSection){
   waSuffix:'. Mohon bantu langkah perencanaan berikutnya.'
  }:{
   groups:{
-   small:{label:'6 to 10 guests',team:'1 Denpasar PM + 2 to 3 specialists',space:'Single shaded bale & main dining terrace'},
-   mid:{label:'11 to 18 guests',team:'1 Denpasar PM + 3 to 4 specialists',space:'Main lawn, shaded deck & breakout lounge'},
-   large:{label:'19 to 25 guests',team:'1 Denpasar PM + 5 to 6 specialists',space:'Full estate lawn, dual decks & service kitchen'}
+   small:{label:'6 to 10 guests',team:'Lead coordinator backed by our Bali operations crew, trainers & kitchen support',space:'Single shaded bale & main dining terrace'},
+   mid:{label:'11 to 18 guests',team:'Dedicated lead coordinator backed by our Bali operations crew, trainers & private kitchen team',space:'Main lawn, shaded deck & breakout lounge'},
+   large:{label:'19 to 25 guests',team:'Lead coordinator backed by our full on-site crew, trainers, facilitators & kitchen team',space:'Full estate lawn, dual decks & service kitchen'}
   },
   cadences:{
    day:{label:'Single Day',ops:'Pre-arrival villa walkthrough + live day sheet'},
