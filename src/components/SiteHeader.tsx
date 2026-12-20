@@ -56,20 +56,16 @@ export function SiteHeader({
   routes,
   ui,
 }: SiteHeaderProps) {
-  const isContactPage = pageIndex === 6;
-  const [stuck, setStuck] = useState(isContactPage);
+  const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const sync = () => {
       const y = window.scrollY;
-      document.body.classList.toggle("has-scrolled", y > 220);
-      if (isContactPage) {
-        setStuck(true);
-        return;
-      }
       const hero = document.querySelector(".rp-hero") as HTMLElement | null;
-      const threshold = hero ? Math.max(36, hero.offsetHeight - 92) : 64;
+      const heroH = hero?.offsetHeight || window.innerHeight;
+      document.body.classList.toggle("has-scrolled", y > Math.max(120, heroH * 0.62));
+      const threshold = hero ? Math.max(36, heroH - 92) : 64;
       setStuck(y > threshold);
     };
     sync();
@@ -79,7 +75,7 @@ export function SiteHeader({
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
-  }, [isContactPage]);
+  }, []);
 
   const desktopNavIndices = [1, 2, 3, 4, 5];
 
@@ -214,7 +210,7 @@ export function SiteHeader({
               >
                 <SheetTitle className="sr-only">{ui.menu}</SheetTitle>
                 <SheetDescription className="sr-only">
-                  {ui.office} — {ui.place}
+                  {ui.office} · {ui.place}
                 </SheetDescription>
 
                 {/* Sheet Top Bar */}
