@@ -3,6 +3,7 @@ const nav = $('#menu'), menu = $('.menu'), mast = $('.mast'), scrim = $('.menu-s
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const compactNav = matchMedia('(max-width:1100px)');
 let lockedY = 0;
+
 function toggleMenu(on){
  if(!nav||!menu)return;
  const open=Boolean(on)&&compactNav.matches;
@@ -24,6 +25,7 @@ function toggleMenu(on){
  }
  syncStuck();
 }
+
 if(menu){
  menu.hidden=false;
  menu.onclick=()=>toggleMenu(!nav.classList.contains('open'));
@@ -42,23 +44,63 @@ for(const type of ['focusin','click']){
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav?.classList.contains('open')){toggleMenu(false);menu.focus({preventScroll:true})}
 });
+
 function syncStuck(){
+ const y=document.body.classList.contains('menu-open')?lockedY:window.scrollY;
+ document.body.classList.toggle('has-scrolled',y>220);
  if(!mast)return;
  document.documentElement.style.setProperty('--mast-h',mast.offsetHeight+'px');
  const hero=$('.hero');
  if(!hero){mast.classList.add('is-stuck');return}
- const y=document.body.classList.contains('menu-open')?lockedY:window.scrollY;
- mast.classList.toggle('is-stuck',y>Math.max(24,hero.offsetHeight-mast.offsetHeight-8));
+ mast.classList.toggle('is-stuck',y>Math.max(24,hero.offsetHeight-mast.offsetHeight-16));
 }
 syncStuck();
 addEventListener('scroll',syncStuck,{passive:true});
-addEventListener('resize',syncStuck);
+addEventListener('resize',syncStuck,{passive:true});
+
+/* Live WITA clock */
 const clock=$('#clock');
 if(clock){
  const local=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Makassar',hour:'2-digit',minute:'2-digit'});
  function tick(){clock.textContent=local.format(new Date())+' WITA'}
  tick();setInterval(tick,15000);
 }
+
+/* Scroll-reveal choreography (compositor-only, once-only, hero untouched for LCP) */
+if(!reduceMotion() && 'IntersectionObserver' in window){
+ const revealTargets=[
+  ...document.querySelectorAll('.lede, .pathhead, .tiles article, .story .side, .story .prose, .compare-row, .scope-head, .scope-list li, .closing .wrap')
+ ];
+ if(revealTargets.length){
+  document.documentElement.classList.add('js-motion');
+  revealTargets.forEach((el,idx)=>{
+   el.setAttribute('data-reveal','');
+   if(el.matches('.tiles article, .compare-row, .scope-list li')){
+    const siblings=Array.from(el.parentElement?.children||[]);
+    const pos=Math.max(0,siblings.indexOf(el));
+    el.style.setProperty('--stagger',Math.min(pos*50,180)+'ms');
+   }
+  });
+  const io=new IntersectionObserver(entries=>{
+   for(const entry of entries){
+    if(entry.isIntersecting){
+     entry.target.setAttribute('data-reveal','in');
+     io.unobserve(entry.target);
+    }
+   }
+  },{rootMargin:'0px 0px -4% 0px',threshold:0.04});
+  revealTargets.forEach(el=>io.observe(el));
+  /* Safety net: ensure already-visible or missed elements never stay hidden */
+  setTimeout(()=>{
+   revealTargets.forEach(el=>{
+    const r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight*1.05)el.setAttribute('data-reveal','in');
+   });
+  },350);
+ }
+}
+
+/* Corporate itinerary day tabs */
 const tabs=$('.switch');
 if(tabs){
  const days=Array.from(tabs.children);
@@ -83,6 +125,8 @@ if(tabs){
  });
  show(0);
 }
+
+/* Contact form */
 const form=$('form');
 if(form){
  const type=$('#type'), status=$('#form-status'), submit=form.querySelector('button[type="submit"]');
@@ -154,22 +198,23 @@ if(form){
      area:val('place'),
      dates:val('dates'),
      groupSize:val('guests'),
-     message:'Enquiry type: '+type.value+'\n\n'+val('notes'),
-     website:val('website'),
-     pageUrl:location.href
+     type:type.value,
+     message:val('notes'),
+     website:val('website')
     })
    });
-   const payload=await response.json().catch(()=>({}));
-   if(!response.ok||payload.ok===false){
-    throw Error(payload.error||copy.fail);
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok){
+    setStatus(result.error||copy.fail,'error');
+    form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'server'}}));
+   }else{
+    form.reset();update();
+    setStatus(copy.sent,'sent');
+    form.dispatchEvent(new CustomEvent('rp-form-sent',{detail:{enquiry_type:type.value}}));
    }
-   form.reset();
-   update();
-   setStatus(copy.sent,'sent');
-   form.dispatchEvent(new CustomEvent('rp-form-success'));
-  }catch(error){
-   setStatus(error.message||copy.retry,'error');
-   form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'api'}}));
+  }catch{
+   setStatus(copy.retry,'error');
+   form.dispatchEvent(new CustomEvent('rp-form-error',{detail:{error_type:'network'}}));
   }finally{
    submit.disabled=false;
    submit.innerHTML=submitLabel;
