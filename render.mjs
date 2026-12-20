@@ -125,8 +125,8 @@ function metadata(i,base,v,live,lang){
  const heroAlt=lang==='id'&&images[i][0].altId?images[i][0].altId:images[i][0].alt;
  const languages=['English','Indonesian'];
  const orgDescription=lang==='id'
-  ?'Retreat Partners adalah perencana retreat Bali yang berbasis di Denpasar. Kami merencanakan dan menjalankan retreat vila pribadi untuk pengelola vila, perusahaan, dan kelompok pribadi. Satu project manager mengoordinasikan pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien.'
-  :'Retreat Partners is a Denpasar-based Bali retreat planner that plans and runs private-villa retreats for villa managers, companies and private groups. One project manager coordinates PersonalFitness.id trainers, private chefs, yoga and team activities at the client\'s villa.';
+  ?'Retreat Partners adalah perencana retreat Bali yang berbasis di Denpasar. Kami merencanakan dan menjalankan retreat vila pribadi untuk pengelola vila, perusahaan, dan kelompok pribadi. Satu kontak meja Denpasar memegang brief, didukung tim operasional Bali yang besar dan mapan serta jaringan mitra, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien.'
+  :'Retreat Partners is a Denpasar-based Bali retreat planner that plans and runs private-villa retreats for villa managers, companies and private groups. One Denpasar desk contact holds the brief, backed by a large, established Bali operations team and partner network covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client\'s villa.';
  const disambiguating=lang==='id'
   ?'Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com).'
   :'Retreat Partners (retreatpartners.id), based in Denpasar, plans private-villa retreats. It is not affiliated with Bali Retreat Partners (baliretreatpartners.com).';
@@ -285,15 +285,15 @@ function blueprint(lang){
  const cfg=isId?{
   eyebrow:'Studio Rancangan Retreat Vila',
   title:'Rancang urutan hari <em>vila Anda.</em>',
-  intro:'Pilih ukuran grup, fokus, dan durasi. Lihat susunan tim di lokasi, pemetaan ruang vila, dan jadwal harian yang langsung siap dikirim ke meja Denpasar kami.',
+  intro:'Pilih ukuran grup, fokus, dan durasi. Lihat kru operasional di lokasi, pemetaan ruang vila, dan jadwal harian yang langsung siap dikirim ke meja Denpasar kami.',
   groupLabel:'Jumlah tamu',
   focusLabel:'Fokus program',
   cadenceLabel:'Durasi',
   groups:[{k:'small',t:'6 hingga 10 tamu'},{k:'mid',t:'11 hingga 18 tamu'},{k:'large',t:'19 hingga 25 tamu'}],
   focuses:[{k:'exec',t:'Offsite Eksekutif'},{k:'perf',t:'Performa & Latihan'},{k:'rest',t:'Restoratif & Kuliner'}],
   cadences:[{k:'day',t:'Satu Hari'},{k:'three',t:'Retreat 3 Hari'},{k:'five',t:'Imersi 5 Hari'}],
-  specLabels:['Tim di lokasi','Tata ruang vila','Ritme operasional'],
-  defaultSpecs:['1 PM Denpasar + 3 hingga 4 spesialis','Halaman utama, dek teduh & ruang kerja tertutup','Survei vila, run sheet harian & reset sore'],
+  specLabels:['Kru di lokasi','Tata ruang vila','Ritme operasional'],
+  defaultSpecs:['Koordinator utama didukung kru operasional Bali, pelatih & tim dapur pribadi','Halaman utama, dek teduh & ruang kerja tertutup','Survei vila, run sheet harian & reset sore'],
   timelineTitle:'Contoh urutan harian',
   defaultFlow:[
    ['07:00','Latihan mobilitas & napas','Sesi privat di dek teduh sebelum matahari tinggi.'],
@@ -308,15 +308,15 @@ function blueprint(lang){
  }:{
   eyebrow:'Live Villa Retreat Blueprint',
   title:'Design your villa <em>running order.</em>',
-  intro:'Select your group size, focus, and cadence. Preview your on-site specialist team, villa footprint, and daily flow, then send the exact brief straight to our Denpasar desk.',
+  intro:'Select your group size, focus, and cadence. Preview your on-site operations crew, villa footprint, and daily flow, then send the exact brief straight to our Denpasar desk.',
   groupLabel:'Group size',
   focusLabel:'Retreat focus',
   cadenceLabel:'Cadence',
   groups:[{k:'small',t:'6 to 10 guests'},{k:'mid',t:'11 to 18 guests'},{k:'large',t:'19 to 25 guests'}],
   focuses:[{k:'exec',t:'Executive Offsite'},{k:'perf',t:'Performance & Training'},{k:'rest',t:'Restorative & Culinary'}],
   cadences:[{k:'day',t:'Single Day'},{k:'three',t:'3-Day Retreat'},{k:'five',t:'5-Day Immersion'}],
-  specLabels:['On-site team','Villa footprint','Planning cadence'],
-  defaultSpecs:['1 Denpasar PM + 3 to 4 specialists','Main lawn, shaded deck & breakout lounge','Site walkthrough, daily call sheet & evening reset'],
+  specLabels:['On-site crew','Villa footprint','Planning cadence'],
+  defaultSpecs:['Dedicated lead coordinator backed by our Bali operations crew, trainers & private kitchen team','Main lawn, shaded deck & breakout lounge','Site walkthrough, daily call sheet & evening reset'],
   timelineTitle:'Sample day running order',
   defaultFlow:[
    ['07:00','Breathwork & guided movement','Private session on the shaded deck before peak sun.'],
