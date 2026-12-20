@@ -23,7 +23,7 @@ for(const [i,page] of pages.entries()){
 }
 for(const [i,shots] of images.entries()){
  for (const [j,shot] of shots.entries()){
-  for (const file of [shot.file,shot.mobile].filter(Boolean)){
+  for (const file of [shot.file,shot.mobile,i===6&&j===0?'contact-retreat-partners-bali-villa-courtyard-entrance-mobile-strip.webp':null].filter(Boolean)){
    const source='web/assets/'+file;
    if(j===0&&!shot.mobile)throw Error('Missing mobile '+shot.file);
    if((await stat(source)).size>(j===0?100000:95000))throw Error('Oversize '+file);
@@ -54,6 +54,10 @@ for(const lang of ['en','id']){
 }
 if(built.length!==14)throw Error('Expected 14 pages');
 await writeFile(folder+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
+const llms=await readFile('web/llms.txt','utf8');
+if(!llms.startsWith('# Retreat Partners\n')||!llms.includes('\n> ')||/\u2014|TODO|PLACEHOLDER/.test(llms))throw Error('Invalid llms.txt');
+for(const path of [...routes,...routesId]) if(!llms.includes('(https://www.retreatpartners.id'+path+')'))throw Error('llms.txt missing '+path);
+await writeFile(folder+'/llms.txt',llms.replaceAll('https://www.retreatpartners.id',base));
 const sitemapEntry=path=>{
  const i=routes.indexOf(path)!==-1?routes.indexOf(path):routesId.indexOf(path);
  const en=base+routes[i], id=base+routesId[i];
