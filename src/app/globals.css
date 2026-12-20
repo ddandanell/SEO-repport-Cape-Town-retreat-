@@ -364,7 +364,7 @@
     justify-content: space-between;
     overflow: hidden;
     min-height: 100vh;
-    height: 100vh;
+    height: auto;
     padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(14px, 3vh, 40px));
     padding-bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
     background: #0b1511;
@@ -374,14 +374,12 @@
   @supports (min-height: 100svh) {
     .rp-hero {
       min-height: 100svh;
-      height: 100svh;
     }
   }
 
   @supports (min-height: 100dvh) {
     .rp-hero {
       min-height: 100dvh;
-      height: 100dvh;
     }
   }
 
@@ -531,6 +529,39 @@
     .rp-hero-actions {
       flex-direction: column;
       align-items: flex-start;
+    }
+  }
+
+  /* Short landscape: keep CTA and cue reachable if copy needs more than one screen */
+  @media (orientation: landscape) and (max-height: 520px) {
+    .rp-hero {
+      position: relative;
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 6px);
+      padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .rp-hero h1 {
+      font-size: clamp(1.55rem, 5.4vw, 2.15rem);
+      line-height: 0.98;
+    }
+    .rp-hero .first .label,
+    .rp-hero-copy .rp-label {
+      margin-bottom: 8px;
+    }
+    .rp-hero-lead {
+      margin: 6px 0 10px;
+      font-size: 14px;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rp-hero-actions .group,
+    .rp-hero-actions a {
+      min-height: 44px;
+    }
+    .rp-hero-edge {
+      margin-top: 8px;
     }
   }
 
