@@ -7,9 +7,9 @@
     "cta": "Plan your retreat",
     "faqTitle": "Questions before you plan a villa retreat",
     "intro": [
-      "Retreat Partners is a Bali retreat planner that works inside a villa you or your host have already booked. One Denpasar-based project manager coordinates private yoga and training with PersonalFitness.id, private chef meals, and team sessions, then runs the day on site for villa managers, companies and private groups. You keep the house and the guest relationship. We handle the running order.",
-      "The first thing we ask about a villa is where you'll gather. It might be the long teak table beside the garden, a sheltered pool terrace, or a quiet room whose doors actually close. That answer tells us more about the day you want than a list of activities ever could.",
-      "Retreat Partners plans and runs private programmes inside villas across Canggu, Ubud, Uluwatu, Sanur and nearby areas, for villa managers, leadership teams, and groups of friends and family. One Bali-based project manager coordinates the instructors, equipment, kitchen timing and resident staff. You can stay in the conversation when afternoon rain starts, because someone else has already checked where the next session can go."
+      "Private Bali retreats planned and run inside your booked villa. One Denpasar project manager coordinates trainers, private chefs, and your daily running order on site.",
+      "We start with one question: where will your group gather? A shaded teak table, a pool terrace, or a quiet room with closing doors shapes the whole day.",
+      "We run in-villa retreats across Canggu, Ubud, Uluwatu, and Sanur for villa managers, leadership teams, and private groups. One Bali-based project manager handles instructors, kitchen timing, and resident staff."
     ],
     "sections": [
       {
@@ -17,11 +17,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Imagine waking in a villa above an Ubud river valley. A short path leads from your bedroom to the balé, a roofed garden pavilion open to the breeze. The mats are already out, the instructor knows who wants a gentler start, and the people still asleep have another hour before the group comes together."
+            "text": "Imagine waking in a villa above an Ubud river valley. A short path leads from your bedroom to the balé, a roofed garden pavilion open to the breeze."
           },
           {
             "type": "p",
-            "text": "That's the advantage of planning around a house. You can move from a shared session to a quiet veranda without a drive across town, which matters when Canggu traffic or a Bukit climb would eat the rest of the morning. A pair of colleagues can stay at the table to finish a difficult conversation. A family can give a late arrival time to settle in. Everyone still knows where and when to meet again."
+            "text": "That's the advantage of planning around a house. A pair of colleagues can stay at the table to finish a difficult conversation."
           },
           {
             "type": "p",
@@ -51,7 +51,7 @@
           },
           {
             "type": "p",
-            "text": "A guest wants to add two wellness mornings to a seven-night booking. Your concierge can quote our [white-label villa wellness packages in Bali](/villa-partners/) under your property name. We check the layout, agree timings with your villa manager and coordinate the people arriving at the gate. You keep the guest relationship and decide how the offer appears in your welcome material."
+            "text": "A guest wants to add two wellness mornings to a seven-night booking. Your concierge can quote our [white-label villa wellness packages in Bali](/villa-partners/) under your property name."
           },
           {
             "type": "h3",
@@ -59,7 +59,7 @@
           },
           {
             "type": "p",
-            "text": "Our [private-villa corporate retreats in Bali](/corporate-retreats/) give 6 to 25 colleagues a place to meet, depending on the property. Reserve a cool room for the morning workshop, a shaded lawn for a facilitated challenge, and a stretch of the afternoon when people can follow up in pairs. Your own organiser gets to take part."
+            "text": "Our [private-villa corporate retreats in Bali](/corporate-retreats/) give 6 to 25 colleagues a place to meet, depending on the property. Your own organiser gets to take part."
           },
           {
             "type": "h3",
@@ -67,7 +67,7 @@
           },
           {
             "type": "p",
-            "text": "Our [private wellness retreats at your villa](/private-wellness-retreats/) can be a single day in the middle of a holiday or a few mornings across a week. Pick a time that suits the early risers and another moment for the whole group. Private yoga, personal training and guided relaxation can each have a place without filling the entire calendar."
+            "text": "Our [private wellness retreats at your villa](/private-wellness-retreats/) can be a single day in the middle of a holiday or a few mornings across a week."
           }
         ]
       },
@@ -76,7 +76,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Your project manager turns the brief into one running order. It covers guest activities, staff movements and the spaces that need to be ready at each point. You review the plan with one person and know who to call if a flight changes or a guest wants to join later."
+            "text": "Your project manager turns the brief into one running order. It covers guest activities, staff movements and the spaces that need to be ready at each point."
           },
           {
             "type": "ol",
@@ -89,7 +89,7 @@
           },
           {
             "type": "p",
-            "text": "Take a simple request for yoga and a workshop on the same terrace. Your host needs to know where the furniture can go and how long it takes to put it back. We can test the changeover, schedule a pool break while the staff reset the space, and brief the facilitator on when the table will be ready."
+            "text": "Take a simple request for yoga and a workshop on the same terrace. Your host needs to know where the furniture can go and how long it takes to put it back."
           },
           {
             "type": "h3",
@@ -114,12 +114,12 @@
               "**Uluwatu and the Bukit.** Ocean-facing terraces suit evening gatherings. Look for a second, sheltered location when the wind picks up along the cliffs, because an open deck can empty a conversation faster than rain.",
               "**Canggu, Pererenan and Seminyak.** Walled courtyards can make excellent small studios. Confirm lane access and delivery windows for equipment, particularly during busy mornings when a scooter and a van cannot share the same gang.",
               "**Ubud and the central foothills.** A timber pavilion among trees suits a quieter programme. Check the steps between bedroom suites and the garden, especially for guests who prefer level access.",
-              "**Sanur and Nusa Dua.** A broad garden can hold a full team circle. For gated estates, ask about entry requirements for outside instructors before fixing a start time, because security checks can eat the first fifteen minutes."
+              "**Sanur and Nusa Dua.** A broad garden can hold a full team circle."
             ]
           },
           {
             "type": "p",
-            "text": "For a group flying in from different places, mark the earliest realistic session everyone could attend and the last one before the first departure. A villa that looks ideal for a two-day programme might give you only one clear morning once you account for arrivals and checkout. Share those times when you send your shortlist."
+            "text": "For a group flying in from different places, mark the earliest realistic session everyone could attend and the last one before the first departure. Share those times when you send your shortlist."
           }
         ]
       }
@@ -235,7 +235,7 @@
       },
       {
         "q": "How many guests can take part comfortably?",
-        "a": "Most programmes suit 6 to 25 guests. A smaller house may suit a couple. A larger estate may host more. We confirm by looking at actual mat spacing, workshop seating and the space available if everyone moves under cover."
+        "a": "Most programmes suit 6 to 25 guests. A smaller house may suit a couple."
       },
       {
         "q": "What happens if heavy rain arrives mid-session?",
@@ -259,8 +259,8 @@
     "cta": "Request a partner pack",
     "intro": [
       "Offer villa wellness packages in Bali under your own name, with a project manager behind every booking.",
-      "A guest asks your concierge for three mornings of yoga. The villa has a beautiful pool deck, but housekeeping starts at eight and the room below belongs to a family with young children. Your team needs to know who can teach, where to set up and what to charge before it can say yes.",
-      "Retreat Partners helps management companies, boutique collections and resident owners answer those questions. We turn the features of each property into a programme your reservations team can describe, price and deliver without taking on a permanent wellness department. One Bali-based project manager from our Denpasar office holds each booking. You can reach the desk on [+62 896-7407-2020](tel:+6289674072020) or [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry)."
+      "When a guest asks for three mornings of yoga, your concierge needs clear timings, space checks, and pricing fast. We provide the plan so your team can say yes with confidence.",
+      "Retreat Partners operates quietly behind your brand across Bali. One project manager handles scheduling, instructors, and villa staff coordination while you keep the guest relationship."
     ],
     "sections": [
       {
@@ -268,13 +268,13 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Your guest booked a particular house and chose to trust your team. We agree how we'll introduce ourselves before anyone comes through the gate. That can mean working entirely behind your brand, or appearing as a named specialist partner when you prefer a joint introduction."
+            "text": "Your guest booked a particular house and chose to trust your team. We agree how we'll introduce ourselves before anyone comes through the gate."
           },
           {
             "type": "ul",
             "items": [
-              "**Your identity.** Use your own property name, design and tone on digital welcome guides, printed villa cards and guest itineraries. We provide the practical details your team needs to describe each session accurately.",
-              "**Your guest relationship.** We agree who communicates with guests and how changes reach our desk. Practitioners follow your privacy rules: they don't share the villa address, guest names or photographs, they make no unsolicited follow-up offers, and they don't film for personal social channels.",
+              "**Your identity.** Use your own property name, design and tone on digital welcome guides, printed villa cards and guest itineraries.",
+              "**Your guest relationship.** We agree who communicates with guests and how changes reach our desk.",
               "**One concierge handover.** Your guest relations lead sends the dates, villa name, headcount and preferred intensity. We return a proposed schedule, specialist responsibilities and a net price for your review.",
               "**The house comes first.** Your head butler or supervisor helps us choose arrival and departure windows around cleaning, pool maintenance and security. We agree which entrances to use and where personal belongings stay undisturbed."
             ]
@@ -286,12 +286,12 @@
         "blocks": [
           {
             "type": "p",
-            "text": "A guest comparing two properties may find it easier to picture a stay when the offer describes an actual morning. Give them a start time, an idea of who can join, and a clear point when they'll have the house back to themselves."
+            "text": "A guest comparing two properties may find it easier to picture a stay when the offer describes an actual morning."
           },
           {
             "type": "ol",
             "items": [
-              "**Arrival morning.** Offer gentle mobility and guided breathing after a long flight. A later start can work well for guests arriving from Australia, Singapore or Europe who want to sleep in on their first day.",
+              "**Arrival morning.** Offer gentle mobility and guided breathing after a long flight.",
               "**A full day at the villa.** You can [see how an in-villa wellness day runs inside your property](/programmes/). Guests move between the terrace, pool and afternoon workshop, with optional myCHEF service timed around the sessions. For families, friends or couples booking the villa themselves, see our [private wellness retreats for villa guests](/private-wellness-retreats/).",
               "**Three or five mornings.** A longer stay allows a different focus each day. Alternate yoga and personal training, and leave afternoons open for excursions the concierge has already arranged.",
               "**Midweek team stays.** A three-night booking can make use of quieter dates. A covered meeting space, reliable internet and seating for the whole group are particularly useful for [hosting executive offsites and corporate retreats in Bali villas](/corporate-retreats/)."
@@ -299,15 +299,15 @@
           },
           {
             "type": "p",
-            "text": "Before you add any package to a booking page, we agree what the guest price includes. Your finance team can compare the net operating cost with the selling price and allow for its own staff time. After the pilot, review the actual margin, how often guests ask for the offer, and whether it influences direct rebookings."
+            "text": "Before you add any package to a booking page, we agree what the guest price includes. Your finance team can compare the net operating cost with the selling price and allow for its own staff time."
           },
           {
             "type": "p",
-            "text": "Consider two different uses of the same villa. A family of six asks for two early classes. A group of ten colleagues wants a working breakfast, a presenter and an afternoon activity. Charging one generic daily fee can hide the extra setup and staffing the second booking needs. A rate card with a stated group size, duration and optional additions helps the concierge explain the difference without improvising at the desk."
+            "text": "Consider two different uses of the same villa. A family of six asks for two early classes."
           },
           {
             "type": "p",
-            "text": "When a guest asks to add two more people, the first question is whether everyone still fits inside if it rains. Only then do we check the additional instructor time, equipment and revised price. Your team can answer with one written change for the guest to approve."
+            "text": "When a guest asks to add two more people, the first question is whether everyone still fits inside if it rains. Only then do we check the additional instructor time, equipment and revised price."
           }
         ]
       },
@@ -316,7 +316,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "A cliffside terrace in Uluwatu may have a long uninterrupted view and very little level floor. A garden estate in Ubud may have room for everyone outside but only a small covered lounge. We record a separate capacity and weather plan for each property so your reservations staff know which option to recommend. The same approach guides our [Bali retreat planning and on-site operations](/) for villa managers, companies and private groups."
+            "text": "A cliffside terrace in Uluwatu may have a long uninterrupted view and very little level floor. A garden estate in Ubud may have room for everyone outside but only a small covered lounge. The same approach guides our [Bali retreat planning and on-site operations](/) for villa managers, companies and private groups."
           },
           {
             "type": "ul",
@@ -324,7 +324,7 @@
               "**Usable area.** Measure the clear deck, lawn and indoor floor after allowing for fixed sofas, columns and access to the pool. Leave room for an instructor to move around the group.",
               "**Sun and rain.** Look at the same terrace at 7.30 am and 4.30 pm. Record fan clearance, sun angles, glare, and where water can reach the floor under the eaves.",
               "**Finishes and furniture.** Choose non-marking pads and equipment suited to limestone and teak. Your villa manager decides whether furniture can move and how to protect custom upholstery.",
-              "**On-site responsibility.** A [dedicated Bali-based project manager and Retreat Partners team](/our-team/) coordinate travel allowances, gate access, quiet hours and setup. Guests receive one clear point of contact through the channel you choose. Private addresses, photographs and guest conversations stay out of promotional material unless you authorise them."
+              "**On-site responsibility.** A [dedicated Bali-based project manager and Retreat Partners team](/our-team/) coordinate travel allowances, gate access, quiet hours and setup. Guests receive one clear point of contact through the channel you choose."
             ]
           }
         ]
@@ -334,7 +334,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "You can start with one stay and extend to two to five flagship properties once the team is comfortable. For a mixed portfolio, compare a compact courtyard villa with a larger garden residence, because those two houses won't share the same rain plan."
+            "text": "You can start with one stay and extend to two to five flagship properties once the team is comfortable."
           },
           {
             "type": "ol",
@@ -342,12 +342,12 @@
               "**Review the properties.** Send two or three representative layouts. We match each to a half-day, full-day or multi-morning format and identify questions for a walkthrough.",
               "**Build a rate card.** We draft guest-facing copy, recommend what to photograph and outline the net fee. Confirm taxes, deposits, cancellation dates, optional equipment and who collects payment before quoting.",
               "**Brief the concierge.** In a thirty-minute walkthrough, practise the questions guests actually ask: which villa and dates, how many people want to take part, and whether the group prefers a gentle morning, an active session or a day together.",
-              "**Run the first stay.** We check the room with your manager before and after the programme. Ask the guest what worked, compare actual staffing time with the plan, and update the handover notes before accepting the next booking."
+              "**Run the first stay.** We check the room with your manager before and after the programme."
             ]
           },
           {
             "type": "p",
-            "text": "At the end of a trial, look at enquiries as well as completed bookings. If guests regularly ask about a morning session but rarely confirm, find out whether the obstacle is the start time, the price, or uncertainty about what's included. Change one part of the offer at the next property and compare the response. A successful trial should make a second booking easier for your staff to handle. When you're ready to try a property, [request a partner pack](/contact/) with the number of homes you manage and the villa you'd like to start with. The Denpasar desk reviews the layouts, then your project manager returns a proposed format, privacy arrangements and a net fee. Sending the request doesn't reserve a date."
+            "text": "At the end of a trial, look at enquiries as well as completed bookings. Change one part of the offer at the next property and compare the response. When you're ready to try a property, [request a partner pack](/contact/) with the number of homes you manage and the villa you'd like to start with."
           }
         ]
       }
@@ -359,7 +359,7 @@
       },
       {
         "q": "How do you handle practitioner checks and liability?",
-        "a": "We review qualifications, practical delivery and conduct with the team. Ask for the responsibilities and applicable cover for the proposed activities in writing. Confirm the property's own insurance conditions before accepting bookings. Your project manager can walk through those points with you before a pilot stay."
+        "a": "We review qualifications, practical delivery and conduct with the team. Ask for the responsibilities and applicable cover for the proposed activities in writing."
       },
       {
         "q": "Can guests change a package after check-in?",
@@ -383,8 +383,8 @@
     "cta": "Request a team proposal",
     "intro": [
       "For your corporate retreat in Bali, we organise the villa around the work your team has come to do.",
-      "When colleagues fly in from Singapore, Sydney, Jakarta or Melbourne, the rare thing is having everyone at one table. A conversation that starts during a workshop can carry on down a garden path or in a pair of chairs on the veranda. Give it time to finish.",
-      "We work with a private estate or a cluster of neighbouring residences. One project manager handles the running order, arrival windows, equipment and activity leaders. Your chief of staff or executive assistant can take a seat alongside the rest of the group, which is usually the point of hiring us."
+      "Most corporate offsites lose hours to Bali traffic and rigid hotel ballrooms. Running your offsite inside a private villa keeps the team focused and relaxed.",
+      "Our Denpasar desk coordinates facilitators, private chefs, movement sessions, and villa staff around your leadership agenda for 6 to 25 colleagues."
     ],
     "sections": [
       {
@@ -392,7 +392,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Start with the decision you need to make. If the group is setting a budget, you may need a room with doors and a screen everyone can see. If designers are testing an idea together, a long table, movable chairs and space to display work might matter more than a view."
+            "text": "Start with the decision you need to make. If the group is setting a budget, you may need a room with doors and a screen everyone can see."
           },
           {
             "type": "ul",
@@ -405,11 +405,11 @@
           },
           {
             "type": "p",
-            "text": "For [partnered luxury estates and villa management portfolios](/villa-partners/), we can discuss checks with the manager before the booking is final. Ask about bedrooms, internet coverage in the meeting room, backup power and sheltered capacity. Compare those details alongside the location when considering Uluwatu, Canggu, Sanur or Ubud, because a strong view doesn't fix a weak connection in the pavilion."
+            "text": "For [partnered luxury estates and villa management portfolios](/villa-partners/), we can discuss checks with the manager before the booking is final. Ask about bedrooms, internet coverage in the meeting room, backup power and sheltered capacity."
           },
           {
             "type": "p",
-            "text": "For a distributed team, ask the person joining remotely to take part in a short connection test. A beautiful open pavilion can pick up everything from a pool pump to a passing scooter. Check whether the microphone reaches the far end of the table and whether the screen remains legible in afternoon light. Reserve another room for sensitive calls if needed."
+            "text": "For a distributed team, ask the person joining remotely to take part in a short connection test. A beautiful open pavilion can pick up everything from a pool pump to a passing scooter."
           }
         ]
       },
@@ -418,7 +418,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "This example assumes twelve people and one villa with a covered meeting space. All times are local. We'll move the agenda around flight arrivals and the property's access hours, including the time needed to clear the space at checkout."
+            "text": "This example assumes twelve people and one villa with a covered meeting space. All times are local."
           },
           {
             "type": "h3",
@@ -441,7 +441,7 @@
             "type": "ul",
             "items": [
               "**7.30 am · Movement by choice.** Offer terrace yoga or a low-impact conditioning session on the lawn. Colleagues can join the group later for the first work block.",
-              "**9.30 am · Strategy workshop.** Reserve two and a half hours in the cool main pavilion. Check the screen and flipcharts before the start. Include a short break and leave the last fifteen minutes for decisions.",
+              "**9.30 am · Strategy workshop.** Reserve two and a half hours in the cool main pavilion. Check the screen and flipcharts before the start.",
               "**12.30 pm · Lunch and time outside.** Our myCHEF colleagues can coordinate lunch before a ninety-minute break for swimming, reading or a quiet walk in pairs.",
               "**2.30 pm · Work in smaller groups.** Give each group a different constraint and ask them to solve the same problem. A facilitator brings everyone back to compare approaches. You can [review our full-day in-villa wellness programme structure](/programmes/#team-building) for additional options.",
               "**5.30 pm · Close the working day.** A guided stretch marks the end of the facilitated sessions. Keep the evening free for the team."
@@ -475,7 +475,7 @@
           },
           {
             "type": "p",
-            "text": "Prioritise single-occupancy suites, an enclosed meeting space and time between difficult decisions. A quiet room for one-to-one conversations may be worth more than a second workshop. Individual coaching or a short group mobility session can fit around the working day."
+            "text": "Prioritise single-occupancy suites, an enclosed meeting space and time between difficult decisions. A quiet room for one-to-one conversations may be worth more than a second workshop."
           },
           {
             "type": "h3",
@@ -483,15 +483,15 @@
           },
           {
             "type": "p",
-            "text": "Shift the emphasis towards optional yoga, posture and desk-mobility sessions, shared problem-solving, and screen-free afternoons. Ask people in advance which activities they'd enjoy. Plan a quieter way to take part for colleagues who prefer conversation to exercise."
+            "text": "Shift the emphasis towards optional yoga, posture and desk-mobility sessions, shared problem-solving, and screen-free afternoons. Ask people in advance which activities they'd enjoy."
           },
           {
             "type": "p",
-            "text": "Some teams need both formats. A leadership group might use the first afternoon to settle priorities before colleagues arrive the following morning. Hold back the session that needs the wider group's input. An agenda that separates decisions already made from questions still open gives everyone a fair chance to contribute."
+            "text": "Some teams need both formats. A leadership group might use the first afternoon to settle priorities before colleagues arrive the following morning."
           },
           {
             "type": "p",
-            "text": "If you appoint an external facilitator, tell us where their role ends. Your leadership team might want someone to guide the opening discussion, then leave the room while you set budgets. We can build that boundary into the schedule and agree who takes notes, what happens to the working materials, and who can re-enter the room."
+            "text": "If you appoint an external facilitator, tell us where their role ends. Your leadership team might want someone to guide the opening discussion, then leave the room while you set budgets."
           }
         ]
       },
@@ -545,8 +545,8 @@
     "cta": "Plan a private retreat",
     "intro": [
       "A private wellness retreat in Bali, planned around your villa, your favourite people and the time you want to keep free.",
-      "Someone in your group loves the idea of yoga at first light. Someone else is on holiday precisely because they want to sleep until nine. Both can enjoy the same retreat. We can set up a small class away from the bedrooms, then bring everyone together when the late risers are ready.",
-      "Choose one day in the middle of your trip or a few mornings over the course of a week. Your project manager coordinates the instructors and equipment with the property host. The only people joining the programme are the people you invite."
+      "A private villa retreat should move at your group’s pace, not a resort timetable. Start early on the deck, linger over lunch, and keep the afternoon open.",
+      "We plan and run one-day or multi-morning wellness stays for 6 to 25 friends or family members inside the Bali villa you already booked."
     ],
     "sections": [
       {
@@ -554,11 +554,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "There's a particular pleasure in walking out of a yoga class and finding your own book still open on the chair where you left it. The pool is a few steps away. Your room is near enough for a shower. You have time to sit with a friend you haven't seen in months."
+            "text": "There's a particular pleasure in walking out of a yoga class and finding your own book still open on the chair where you left it. The pool is a few steps away."
           },
           {
             "type": "p",
-            "text": "In a walled courtyard in Seminyak, a morning stretch might fit in the space between the lounge and the garden. At a villa above an Ubud valley, a covered timber platform could be the spot you use when it rains. We start with the places you actually want to spend time."
+            "text": "In a walled courtyard in Seminyak, a morning stretch might fit in the space between the lounge and the garden. We start with the places you actually want to spend time."
           },
           {
             "type": "ul",
@@ -576,20 +576,20 @@
         "blocks": [
           {
             "type": "p",
-            "text": "A birthday, a reunion, a family week and a few days as a couple call for different plans. Start by choosing the moment you want to share. We can build the rest of the day around that one thing."
+            "text": "A birthday, a reunion, a family week and a few days as a couple call for different plans. Start by choosing the moment you want to share."
           },
           {
             "type": "ul",
             "items": [
-              "**Birthdays and anniversaries.** At a villa in Uluwatu or Pererenan, begin with a Vinyasa class beside the garden. Offer an optional circuit on the lawn while the air is cool. Leave the late afternoon clear so nobody has to rush to get ready for evening plans.",
-              "**Several generations together.** Try a veranda session with standing and seated mobility options. A parent and an adult child can take part side by side. Those who want more time can stay for a private strength session while the rest of the family uses the terrace.",
-              "**Solo stays and couples.** Use three consecutive mornings in Ubud or Sanur to build a practice gradually. A yoga teacher can introduce a sequence on day one, revisit the parts you liked, and finish with a short routine to take home.",
+              "**Birthdays and anniversaries.** At a villa in Uluwatu or Pererenan, begin with a Vinyasa class beside the garden. Offer an optional circuit on the lawn while the air is cool.",
+              "**Several generations together.** Try a veranda session with standing and seated mobility options. A parent and an adult child can take part side by side.",
+              "**Solo stays and couples.** Use three consecutive mornings in Ubud or Sanur to build a practice gradually.",
               "**Friends staying in the same house.** Agree one shared morning and leave the rest of the day loose, so a late breakfast or a beach plan doesn't collide with the only session everyone meant to attend."
             ]
           },
           {
             "type": "p",
-            "text": "If some friends are staying elsewhere, ask the host about visitors and daytime limits before inviting them. A villa that sleeps eight may have different rules for outside guests. Knowing this early helps us plan a session everyone can actually attend."
+            "text": "If some friends are staying elsewhere, ask the host about visitors and daytime limits before inviting them. A villa that sleeps eight may have different rules for outside guests."
           }
         ]
       },
@@ -598,11 +598,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Privacy begins with small decisions. Does the teacher enter through the main courtyard or a side path? Can we lay out mats without moving a guest's belongings? Which room should stay quiet after a late flight? We'll ask the villa team before the first session."
+            "text": "Privacy begins with small decisions. Does the teacher enter through the main courtyard or a side path?"
           },
           {
             "type": "p",
-            "text": "Our [experienced coaches, yoga teachers and project managers](/our-team/) agree how you'd like to be guided. You can ask for a demonstration without hands-on adjustments, choose a less demanding variation, or spend the last few minutes resting. If you prefer to practise without music or cameras, tell us at the start."
+            "text": "Our [experienced coaches, yoga teachers and project managers](/our-team/) agree how you'd like to be guided. You can ask for a demonstration without hands-on adjustments, choose a less demanding variation, or spend the last few minutes resting."
           },
           {
             "type": "p",
@@ -610,11 +610,11 @@
           },
           {
             "type": "p",
-            "text": "Consider an anniversary shared with friends. A couple may want their first hour together before a group class at ten. We can discuss a private session in a separate garden, or simply hold back the arrival of the instructor. A small timing change can preserve the part of the morning you most wanted to share."
+            "text": "Consider an anniversary shared with friends. A couple may want their first hour together before a group class at ten."
           },
           {
             "type": "p",
-            "text": "The end of a session deserves the same care. If the terrace is also your favourite reading spot, tell us which chairs should go back where. If children are sleeping nearby, agree a quieter route for equipment. A short conversation with the host can make a house feel familiar again within minutes of the last guest leaving the mat."
+            "text": "The end of a session deserves the same care. If the terrace is also your favourite reading spot, tell us which chairs should go back where."
           }
         ]
       },
@@ -631,7 +631,7 @@
           },
           {
             "type": "p",
-            "text": "This works well during a five- or seven-night stay when everyone can protect one date. Begin with terrace yoga or guided breathing. Keep the middle of the morning for a swim and an unhurried break. Choose a sheltered space for an afternoon workshop, and wait for the heat to ease before a slower stretch."
+            "text": "This works well during a five- or seven-night stay when everyone can protect one date. Begin with terrace yoga or guided breathing."
           },
           {
             "type": "p",
@@ -651,7 +651,7 @@
           },
           {
             "type": "p",
-            "text": "For a simple way to decide, ask everyone to mark the hours they'd most like to spend together. If you have one date in common, use it for a full day. If the only overlap is before breakfast, a handful of shorter sessions may give you more time together than a longer event that people have to leave halfway through."
+            "text": "For a simple way to decide, ask everyone to mark the hours they'd most like to spend together. If you have one date in common, use it for a full day."
           }
         ]
       }
@@ -687,8 +687,8 @@
     "cta": "Get an itinerary",
     "intro": [
       "An in-villa wellness day in Bali can start on a shaded deck and finish with the late sun on the lawn.",
-      "A terrace that feels cool at breakfast can be in full sun by mid-morning. A garden balé might be perfect for a quiet conversation and too small for a training session. We plan around how the property changes through the day, moving the group as the shade moves.",
-      "Choose a single programme, or take the parts that suit your stay. We also adapt these sessions for [multi-day corporate retreats in Bali](/corporate-retreats/), [multi-morning private wellness retreats for villa guests](/private-wellness-retreats/) and [white-label villa wellness packages for property managers](/villa-partners/)."
+      "Every in-villa programme balances movement, recovery, and unhurried meals around your property’s layout. Nothing is forced onto a generic template.",
+      "One project manager coordinates yoga, strength training, guided recovery, and kitchen timing with your resident villa team from first arrival to final pack-down."
     ],
     "sections": [
       {
@@ -696,7 +696,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The running order below shows how a day could unfold at a villa with a pool terrace, a flat lawn and a covered living area. It includes time for the team to arrive and leave. Guests can join selected sessions, and the long midday break is part of the plan."
+            "text": "The running order below shows how a day could unfold at a villa with a pool terrace, a flat lawn and a covered living area. It includes time for the team to arrive and leave."
           },
           {
             "type": "ul",
@@ -718,7 +718,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Meet [the on-ground specialists running each session](/our-team/). Their advice helps us choose a suitable activity for the group, the surface underfoot and the time of day. You can give one discipline the full morning, or mix a few shorter sessions."
+            "text": "Meet [the on-ground specialists running each session](/our-team/). Their advice helps us choose a suitable activity for the group, the surface underfoot and the time of day."
           },
           {
             "type": "h3",
@@ -726,7 +726,7 @@
           },
           {
             "type": "p",
-            "text": "For a steady start, ask about Hatha, with time to explore each position and watch a demonstration. Vinyasa links movements into a more continuous sequence. Later in the day, a Yin class uses props and longer holds for guests who prefer to stay low to the ground. Guided breathing can be a short session of its own."
+            "text": "For a steady start, ask about Hatha, with time to explore each position and watch a demonstration. Vinyasa links movements into a more continuous sequence."
           },
           {
             "type": "p",
@@ -738,11 +738,11 @@
           },
           {
             "type": "p",
-            "text": "On a level lawn a coach can set up a small circuit with resistance bands, portable kettlebells and bodyweight exercises. One guest might practise a movement without any weight while a regular runner tries a more demanding variation. Planned pauses allow time for water and shade."
+            "text": "On a level lawn a coach can set up a small circuit with resistance bands, portable kettlebells and bodyweight exercises. Planned pauses allow time for water and shade."
           },
           {
             "type": "p",
-            "text": "Mat Pilates or a mobility workshop can work particularly well on a more compact terrace. Tell us if you'd like to learn a sequence to repeat at home, or if you'd rather keep the hour as a guided session with the group."
+            "text": "Mat Pilates or a mobility workshop can work particularly well on a more compact terrace."
           },
           {
             "type": "h3",
@@ -750,11 +750,11 @@
           },
           {
             "type": "p",
-            "text": "Imagine two groups each holding half the information needed to arrange a set of objects. One group can describe the pattern but cannot touch the pieces. The other can move them but cannot see the original. Switch roles, then compare the instructions that made the biggest difference."
+            "text": "Imagine two groups each holding half the information needed to arrange a set of objects. One group can describe the pattern but cannot touch the pieces."
           },
           {
             "type": "p",
-            "text": "This activity works across two garden tables or with a seated group under cover. A facilitator can connect the exercise to a team's actual handovers at work. Private groups may prefer to use the same hour for a walk or a swim."
+            "text": "This activity works across two garden tables or with a seated group under cover. A facilitator can connect the exercise to a team's actual handovers at work."
           },
           {
             "type": "h3",
@@ -766,7 +766,7 @@
           },
           {
             "type": "p",
-            "text": "We also check how the table will be used. If the same long table needs to hold workshop materials in the afternoon, the planner agrees a clear handover with the facilitator and villa supervisor. A separate shelf for papers and devices keeps your group's work together while the space is reset."
+            "text": "We also check how the table will be used. If the same long table needs to hold workshop materials in the afternoon, the planner agrees a clear handover with the facilitator and villa supervisor."
           }
         ]
       },
@@ -783,16 +783,16 @@
               "**Compact Canggu and Seminyak villas.** Split a larger group into shorter sessions or use the living area with the doors open. Bands and mat work need less room than a travelling circuit.",
               "**Garden estates in Uluwatu, Sanur and Nusa Dua.** A flat lawn can suit circles of twelve to twenty people or more. We check shade, ground conditions and distance from quiet rooms before setting the limit.",
               "**Ubud valley pavilions.** Timber can become slippery in humid weather. A dry indoor space gives us another option for a seated breathing session while showers pass.",
-              "**Cliff terraces on the Bukit.** The view is often the reason you booked, but wind and a narrow floor can rule out a full mat class. We look for a second indoor or courtyard space before we promise the terrace."
+              "**Cliff terraces on the Bukit.** The view is often the reason you booked, but wind and a narrow floor can rule out a full mat class."
             ]
           },
           {
             "type": "p",
-            "text": "Consider a group of twelve in a villa with a covered room that holds only six mats. We could divide the morning into two shorter practices and give the other six guests the choice of a quiet activity elsewhere. If the important thing is starting together, a seated session may suit the room better. We'll talk through the trade-off before confirming."
+            "text": "Consider a group of twelve in a villa with a covered room that holds only six mats. If the important thing is starting together, a seated session may suit the room better."
           },
           {
             "type": "p",
-            "text": "The same principle applies when the villa has more space than you need. A small group can feel lost on a wide lawn. Bringing people together on a sheltered veranda can make it easier to hear instructions and see the demonstration without raising voices across the garden. Tell us if there's a particular view or corner of the property you hope to use."
+            "text": "The same principle applies when the villa has more space than you need. A small group can feel lost on a wide lawn."
           }
         ]
       }
@@ -828,8 +828,8 @@
     "cta": "Talk to the team",
     "intro": [
       "The Retreat Partners team brings a planner, instructors and your villa staff together around one running order.",
-      "Take a morning class on a stone terrace. Someone needs to check where the pool team will be working, which gate the teacher should use, and where the mats can go if rain blows under the roof. Those decisions are best made while you're still looking forward to the trip.",
-      "Our Denpasar office puts one Bali-based project manager in charge of the answers. You'll know who is coming to the villa, who is responsible for each part of the day, and who to reach when something changes. The planning office is at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia. Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020), or write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry)."
+      "A smooth villa retreat depends on quiet coordination before anyone arrives. Our Denpasar project managers inspect spaces, brief instructors, and align with your villa staff.",
+      "Our desk works in English and Indonesian from Panjer, Denpasar, supporting private villas across Canggu, Ubud, Uluwatu, Seminyak, Sanur, and Nusa Dua."
     ],
     "sections": [
       {
@@ -841,7 +841,7 @@
           },
           {
             "type": "p",
-            "text": "The mix of specialists depends on what the group wants to do. A morning for two may need just one teacher at the property. A three-day team gathering might bring several people through the gate at different times. Here's how we divide the work."
+            "text": "The mix of specialists depends on what the group wants to do. A morning for two may need just one teacher at the property."
           },
           {
             "type": "h3",
@@ -849,7 +849,7 @@
           },
           {
             "type": "p",
-            "text": "Your project manager is accountable for the running order. They review the usable space on the lawn, deck and covered pavilion, check the route from the gate, and build in time for traffic. They agree arrival windows with the villa manager and confirm which staff members need to be there for each session. If a flight changes or a guest wants to join later, this is the person you call."
+            "text": "Your project manager is accountable for the running order. They review the usable space on the lawn, deck and covered pavilion, check the route from the gate, and build in time for traffic."
           },
           {
             "type": "p",
@@ -873,7 +873,7 @@
           },
           {
             "type": "p",
-            "text": "A coach looks at the ground before choosing an exercise. If there's a slope, a low ceiling or a patch of direct sun, a movement that works in a studio may need to change. Coaches plan portable equipment, water breaks and variations for guests with different experience levels."
+            "text": "A coach looks at the ground before choosing an exercise. If there's a slope, a low ceiling or a patch of direct sun, a movement that works in a studio may need to change."
           },
           {
             "type": "h3",
@@ -881,7 +881,7 @@
           },
           {
             "type": "p",
-            "text": "For a company gathering, the facilitator asks what the group wants to settle before leaving the villa. They can lead a collaborative exercise, organise smaller discussions, or help bring the ideas back to one table. We agree which parts your own leaders will run and which materials should stay with you."
+            "text": "For a company gathering, the facilitator asks what the group wants to settle before leaving the villa. They can lead a collaborative exercise, organise smaller discussions, or help bring the ideas back to one table."
           },
           {
             "type": "h3",
@@ -889,7 +889,7 @@
           },
           {
             "type": "p",
-            "text": "For programmes that include dining, the kitchen lead coordinates service and clearing times with the villa staff. They agree how to keep the route between kitchen and table clear during workshops and quiet sessions, because a plated lunch that arrives mid-workshop will stall both teams."
+            "text": "For programmes that include dining, the kitchen lead coordinates service and clearing times with the villa staff."
           }
         ]
       },
@@ -903,8 +903,8 @@
           {
             "type": "ul",
             "items": [
-              "**Qualifications and practice.** We review relevant training, practical teaching and English communication for guest-facing roles. Ask which qualifications apply to the activity you're considering and what an instructor will do if a guest needs an alternative.",
-              "**Travel and timing.** A drive leaving Denpasar for Canggu, Ubud or Uluwatu can vary considerably. We allow time to find the correct entrance, check in with security and prepare the space before the agreed guest start.",
+              "**Qualifications and practice.** We review relevant training, practical teaching and English communication for guest-facing roles.",
+              "**Travel and timing.** A drive leaving Denpasar for Canggu, Ubud or Uluwatu can vary considerably.",
               "**Care for the property.** The host sets footwear and furniture rules. We check equipment surfaces, protect timber and stone under training gear, and ask before moving anything that belongs to the household.",
               "**Discretion.** Private addresses, photographs and guest conversations stay out of promotional material unless specifically authorised. Practitioners don't solicit guests for personal bookings. Villa partners choose how we introduce the team.",
               "**Cover for unexpected changes.** The desk checks options for a replacement if a specialist becomes unavailable. If a comparable substitute cannot reach the property in time, your planner discusses the available alternatives with you."
@@ -917,19 +917,19 @@
         "blocks": [
           {
             "type": "p",
-            "text": "The head butler may know that the garden sprinkler reaches the lower deck. A housekeeper knows which route avoids the room where a guest is resting. The villa manager knows when equipment can come through security. We bring those details into the timetable while there's still time to adapt it."
+            "text": "The head butler may know that the garden sprinkler reaches the lower deck. A housekeeper knows which route avoids the room where a guest is resting."
           },
           {
             "type": "p",
-            "text": "Before arrival, we agree access to power, kitchen boundaries, pool treatment times and neighbourhood quiet hours. During the day, staff can raise a change with one designated lead. The lead tells the people affected, so there's no need to interrupt a class to find the organiser."
+            "text": "Before arrival, we agree access to power, kitchen boundaries, pool treatment times and neighbourhood quiet hours. During the day, staff can raise a change with one designated lead."
           },
           {
             "type": "p",
-            "text": "At the end of the visit, we walk the areas we used with the host, account for equipment and confirm what needs to be ready for the evening. For a repeat stay, we record practical notes about the property with the manager's agreement."
+            "text": "At the end of the visit, we walk the areas we used with the host, account for equipment and confirm what needs to be ready for the evening."
           },
           {
             "type": "p",
-            "text": "A small change can involve several people. Imagine the garden team needs the lawn until nine. The project manager checks the terrace with the instructor, asks the housekeeper which access route is clear, then sends your group a single updated meeting point. If staying on the lawn matters more, we can ask about a later start. You can decide on the experience while the planner works through the practical details."
+            "text": "A small change can involve several people. Imagine the garden team needs the lawn until nine."
           }
         ]
       }
@@ -941,7 +941,7 @@
       },
       {
         "q": "Will we know who is coming to our villa?",
-        "a": "Yes. Before the stay we share the name of your Bali-based project manager. The confirmed running order also names the planned session leads, arrival windows and the contact for the day. We'll let the host know if a change affects the gate list."
+        "a": "Yes. Before the stay we share the name of your Bali-based project manager."
       },
       {
         "q": "Can our group work in English?",
@@ -965,8 +965,8 @@
     "cta": "Send an inquiry",
     "intro": [
       "Send the Denpasar team a few details about your villa and the people joining you.",
-      "A Bali-based project manager at our Denpasar office can help you compare a shortlist, choose a programme for an existing booking, or explore a partnership across several properties. An approximate month, area and guest count are enough for a first conversation.",
-      "Use the form to send your inquiry to the Retreat Partners desk. If your company needs a written proposal or a formal procurement conversation by email, write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry) or mention that in the notes."
+      "Share your villa area, rough dates, and group size (6 to 25 guests). You do not need a final schedule or floor plan to start the conversation.",
+      "Our Denpasar planning desk replies in English or Indonesian with practical next steps, realistic timing, and a clear scope for your villa."
     ],
     "sections": [
       {
@@ -978,7 +978,7 @@
           },
           {
             "type": "p",
-            "text": "Start with the information you know. If the property is still under discussion, tell us the area and the sort of space you're considering. You don't need to find a floor plan before you reach out. The notes field is a good place to tell us which part of the day can't move."
+            "text": "Start with the information you know. If the property is still under discussion, tell us the area and the sort of space you're considering."
           },
           {
             "type": "h3",
@@ -1007,7 +1007,7 @@
           },
           {
             "type": "p",
-            "text": "To [explore corporate retreat planning in Bali](/corporate-retreats/), tell us what you need to get out of the time together. A team making sensitive decisions may need a private room for longer than a group meeting socially for the first time."
+            "text": "To [explore corporate retreat planning in Bali](/corporate-retreats/), tell us what you need to get out of the time together."
           },
           {
             "type": "ul",
@@ -1028,14 +1028,14 @@
           },
           {
             "type": "p",
-            "text": "You can [see how our private wellness retreats for villa guests work](/private-wellness-retreats/) before choosing a format. If the group has different ideas about what to do, send us the two or three things you'd most like to share."
+            "text": "You can [see how our private wellness retreats for villa guests work](/private-wellness-retreats/) before choosing a format."
           },
           {
             "type": "ul",
             "items": [
               "Which part of Bali are you staying in, and when do you check in and out? Include the villa name if you're happy to share it.",
               "How many adults would like to take part? Would you prefer one full day or a few mornings across your stay?",
-              "Tell us about interests such as Hatha, Yin, Vinyasa, personal training, Pilates or mobility. Leave medical details out of the initial message. Ask for a private follow-up if someone needs an adjustment.",
+              "Tell us about interests such as Hatha, Yin, Vinyasa, personal training, Pilates or mobility. Leave medical details out of the initial message.",
               "Note any house rules you already know, such as visitor limits, quiet hours, or a room that must stay unused."
             ]
           },
@@ -1055,10 +1055,10 @@
           {
             "type": "ol",
             "items": [
-              "**First review.** We aim to review new enquiries the same or next business day in Bali. We check the area, dates and specialist availability. A confirmed quote may take longer if several properties or teams are involved.",
-              "**Property and rain check.** With your permission, we speak to the villa manager about access, seating, usable outdoor areas and shelter. If a space is too small for the full group, we can discuss smaller sessions or another layout.",
+              "**First review.** We aim to review new enquiries the same or next business day in Bali. We check the area, dates and specialist availability.",
+              "**Property and rain check.** With your permission, we speak to the villa manager about access, seating, usable outdoor areas and shelter.",
               "**Written outline.** Review a draft running order or partner pack, including the proposed team, inclusions, fees and any extras. Ask about payment dates, cancellation and changes before you commit.",
-              "**Planning handover.** After approval, we name your Bali-based project manager. They coordinate with the resident team and share the next steps. You have one contact for adjustments before arrival and updates on the day."
+              "**Planning handover.** After approval, we name your Bali-based project manager. They coordinate with the resident team and share the next steps."
             ]
           }
         ]
@@ -1081,11 +1081,11 @@
           },
           {
             "type": "p",
-            "text": "For Tabanan, Sidemen or another part of East Bali, send the nearest village or a public location link. We'll check travel time and any extra costs before confirming. Please keep entry codes, private access instructions and guest lists out of this first message."
+            "text": "For Tabanan, Sidemen or another part of East Bali, send the nearest village or a public location link. We'll check travel time and any extra costs before confirming."
           },
           {
             "type": "p",
-            "text": "If you're travelling and don't yet know the name of your host, leave that detail for later. Once a booking is being discussed we'll agree who can contact the property, which information they may share, and if your concierge should remain the main point of contact."
+            "text": "If you're travelling and don't yet know the name of your host, leave that detail for later."
           }
         ]
       }
@@ -1110,7 +1110,7 @@
     ],
     "closing": {
       "title": "Start with what you know",
-      "text": "Choose your enquiry type and send a short note, or call or WhatsApp [+62 896-7407-2020](tel:+6289674072020). We'll reply by email from the Denpasar desk, or you can continue the conversation on WhatsApp. Sending a message doesn't reserve a date."
+      "text": "Choose your enquiry type and send a short note, or call or WhatsApp [+62 896-7407-2020](tel:+6289674072020). We'll reply by email from the Denpasar desk, or you can continue the conversation on WhatsApp."
     }
   }
 ]
