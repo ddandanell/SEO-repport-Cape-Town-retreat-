@@ -2,12 +2,19 @@
 @font-face{font-family:News;src:url(italic.woff2);font-style:italic;font-weight:200 800;font-display:swap}
 @font-face{font-family:DM;src:url(dm-sans.woff2);font-weight:100 1000;font-display:swap}
 :root{
- --ink:#143c30;
- --deep:#102f27;
- --ivory:#faf8f0;
- --mist:#efeee4;
- --lime:#e2edb3;
- --line:#193b302e;
+ --ink:#11241d;
+ --deep:#0d1814;
+ --obsidian:#0d1814;
+ --obsidian-2:#12221c;
+ --obsidian-elev:#172b24;
+ --ivory:#f6f2ea;
+ --bone:#f2ede4;
+ --bone-soft:#cfc7ba;
+ --mist:#ebe5d9;
+ --lime:#d6e69c;
+ --gilt:#e8f3bd;
+ --line:#11241d24;
+ --line-dark:#f2ede422;
  --edge:clamp(20px,5.5vw,100px);
  --space:clamp(56px,7vw,124px);
  --serif:News,Georgia,serif;
@@ -117,7 +124,7 @@ a:hover{text-decoration-thickness:2px}
 nav a:hover,nav [aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .small{font-size:14px;min-height:44px;gap:14px;padding:10px 20px}
 
-/* Hero — Flex Column Flow (Mathematically Impossible for .actions and .edge to Overlap) */
+/* Hero - Flex Column Flow (Mathematically Impossible for .actions and .edge to Overlap) */
 .hero{
  position:relative;
  isolation:isolate;
@@ -374,7 +381,7 @@ small,.direct{font-size:14px}
 button[disabled]{opacity:.7;cursor:wait}
 .big{padding-block:18vh}.big p,.big .btn{margin-block:24px}
 
-/* Scroll Reveal Choreography (Progressive Enhancement — Hero Never Hidden) */
+/* Scroll Reveal Choreography (Progressive Enhancement - Hero Never Hidden) */
 @keyframes rp-fade-up{
  from{opacity:0;transform:translateY(8px)}
  to{opacity:1;transform:none}
@@ -623,4 +630,325 @@ html.js-motion [data-reveal="in"]{
  }
  html.js-motion [data-reveal]{opacity:1!important;transform:none!important}
  .button svg,.tile svg,.tile img,.menu span,.reach,.bar #menu,.menu-scrim,summary:after{transform:none!important}
+}
+
+/* ==========================================================================
+   WORLD-CLASS ARCHITECTURAL LUXURY LAYER
+   Volcanic Obsidian + Sun-Washed Bali Travertine + Live Blueprint Studio
+   ========================================================================== */
+
+/* 2px Architectural Scroll Progress Hairline */
+.scroll-progress{
+ position:fixed;
+ top:0;left:0;right:0;
+ height:2px;
+ z-index:12;
+ background:linear-gradient(90deg,var(--lime),var(--gilt));
+ transform:scaleX(0);
+ transform-origin:0 50%;
+ pointer-events:none;
+ will-change:transform;
+}
+
+/* Monumental Display Typography Scale */
+h1{font-size:clamp(50px,7.4vw,132px);line-height:.93;letter-spacing:-.042em;font-weight:360}
+.hero em{color:var(--gilt);font-weight:340}
+
+/* Subtle Tactile Film-Grain Texture on Obsidian & Hero Surfaces (Inline SVG, 0 external requests) */
+.obsidian,.fern,.closing{position:relative;isolation:isolate}
+.obsidian{background:var(--obsidian);color:var(--bone)}
+.fern{background:var(--obsidian-2);color:var(--bone)}
+.obsidian:before,.fern:before,.hero:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ opacity:.032;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.obsidian>.wrap,.fern>.wrap,.closing>.wrap{position:relative;z-index:1}
+.obsidian .label,.fern .label,.closing .label{color:var(--lime)}
+.obsidian a:not(.button),.fern a:not(.button){text-decoration-color:color-mix(in srgb,var(--lime) 70%,transparent)}
+.obsidian a:not(.button):hover,.fern a:not(.button):hover{color:var(--gilt)}
+
+/* Cinematic Hero: Ambient Ken Burns Drift + Architectural Perimeter Frame */
+.hero{overflow:hidden}
+.hero .cover img{
+ will-change:transform;
+ animation:heroDrift 26s var(--ease-in-out) infinite alternate;
+}
+@keyframes heroDrift{
+ from{transform:scale(1.06) translate3d(0,0,0)}
+ to{transform:scale(1.005) translate3d(-0.6%,-0.4%,0)}
+}
+.hero:after{
+ background:
+  linear-gradient(180deg,#06110de0 0%,#06110d52 24%,#06110d3d 54%,#081410eb 100%),
+  linear-gradient(96deg,#07130fd6 0%,#07130f78 46%,#07130f1a 86%);
+}
+.hero-frame{
+ position:absolute;
+ inset:calc(var(--header-h) + 18px) clamp(16px,2.6vw,38px) clamp(16px,2.4vw,30px);
+ border:1px solid #f2ede424;
+ border-radius:4px;
+ pointer-events:none;
+ z-index:0;
+}
+.hero .first,.hero .edge{position:relative;z-index:1}
+.coords{display:inline-flex;align-items:center;gap:10px;letter-spacing:.15em;font-variant-numeric:tabular-nums;opacity:.92}
+.coord-geo{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:10px;letter-spacing:.08em;color:var(--gilt)}
+
+/* Monumental Numbered Editorial Showcases (01, 02, 03) */
+.path-card{
+ display:flex;
+ flex-direction:column;
+ padding-top:18px;
+ border-top:1px solid var(--line);
+}
+.path-meta{
+ display:flex;
+ align-items:baseline;
+ justify-content:space-between;
+ gap:12px;
+ margin-bottom:14px;
+}
+.path-meta .label{margin-bottom:0;color:var(--ink);opacity:.68}
+.tile-num{
+ font:italic 340 clamp(32px,3vw,46px)/1 var(--serif);
+ letter-spacing:-.04em;
+ color:var(--ink);
+ opacity:.88;
+}
+.tile{
+ border-radius:14px;
+ box-shadow:0 18px 40px -24px #08141066;
+}
+.path-copy h3{margin:20px 0 10px}
+.path-copy p{color:color-mix(in srgb,var(--ink) 86%,transparent)}
+
+/* ==========================================================================
+   LIVE VILLA RETREAT BLUEPRINT STUDIO (#blueprint)
+   ========================================================================== */
+.blueprint{
+ padding-block:clamp(68px,8.5vw,136px);
+ border-top:1px solid var(--line-dark);
+ border-bottom:1px solid var(--line-dark);
+ background:
+  radial-gradient(ellipse 70% 55% at 85% 15%,#21443652 0%,transparent 70%),
+  radial-gradient(ellipse 55% 45% at 10% 90%,#1c382c42 0%,transparent 70%),
+  var(--obsidian);
+}
+.bp-head{
+ display:grid;
+ grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);
+ gap:clamp(24px,5vw,90px);
+ align-items:end;
+ margin-bottom:clamp(36px,4.5vw,56px);
+ padding-bottom:clamp(26px,3.5vw,40px);
+ border-bottom:1px solid var(--line-dark);
+}
+.bp-head h2{color:var(--bone);font-size:clamp(36px,4.5vw,72px);line-height:1.02}
+.bp-head h2 em{color:var(--gilt)}
+.bp-intro{color:var(--bone-soft);font-size:clamp(16px,1.15vw,18px);line-height:1.6;max-width:48ch}
+
+.bp-console{
+ display:grid;
+ grid-template-columns:minmax(0,.92fr) minmax(0,1.18fr);
+ gap:clamp(28px,4.5vw,64px);
+ align-items:start;
+}
+.bp-controls{
+ display:flex;
+ flex-direction:column;
+ gap:26px;
+ padding:clamp(22px,2.8vw,34px);
+ border:1px solid var(--line-dark);
+ border-radius:16px;
+ background:linear-gradient(180deg,#162a22cc,#10201acc);
+}
+.bp-field{display:flex;flex-direction:column;gap:12px}
+.bp-field-label{
+ font-size:11px;
+ font-weight:650;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+ color:var(--lime);
+}
+.bp-pills{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+}
+.bp-pill{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:44px;
+ padding:10px 16px;
+ border-radius:999px;
+ border:1px solid #f2ede42e;
+ background:#0b151173;
+ color:var(--bone);
+ font-size:14px;
+ font-weight:550;
+ line-height:1.25;
+ transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out),transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-ui) var(--ease-out);
+}
+.bp-pill:hover{
+ border-color:#d6e69c88;
+ background:#193128;
+}
+.bp-pill:active{transform:scale(.97)}
+.bp-pill[aria-checked="true"]{
+ background:var(--lime);
+ color:var(--obsidian);
+ border-color:var(--lime);
+ font-weight:650;
+ box-shadow:0 8px 22px -6px #d6e69c4d;
+}
+
+.bp-output{
+ display:flex;
+ flex-direction:column;
+ gap:28px;
+ transition:opacity 140ms var(--ease-out),transform 160ms var(--ease-out);
+ will-change:opacity,transform;
+}
+.bp-output.is-updating{
+ opacity:.35;
+ transform:translateY(4px);
+}
+.bp-specs{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;
+}
+.bp-spec{
+ padding:18px;
+ border:1px solid var(--line-dark);
+ border-radius:12px;
+ background:#13251e99;
+ display:flex;
+ flex-direction:column;
+ gap:8px;
+}
+.bp-spec .label{margin-bottom:0;font-size:10px;opacity:.9}
+.bp-spec strong{
+ font:500 15px/1.4 var(--sans);
+ color:var(--bone);
+}
+
+.bp-flow-wrap{
+ padding:clamp(20px,2.5vw,30px);
+ border:1px solid var(--line-dark);
+ border-radius:16px;
+ background:#0f1d18b8;
+}
+.bp-flow-wrap>.label{margin-bottom:16px}
+.bp-timeline{
+ list-style:none;
+ padding:0;
+ margin:0;
+ display:flex;
+ flex-direction:column;
+}
+.bp-timeline li{
+ display:grid;
+ grid-template-columns:64px minmax(0,1fr);
+ gap:16px;
+ padding-block:14px;
+ border-top:1px solid var(--line-dark);
+ align-items:baseline;
+}
+.bp-timeline li:first-child{border-top:0;padding-top:4px}
+.bp-timeline li:last-child{padding-bottom:4px}
+.bp-time{
+ font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+ font-size:13px;
+ font-weight:600;
+ color:var(--gilt);
+ letter-spacing:.04em;
+ font-variant-numeric:tabular-nums;
+}
+.bp-timeline strong{
+ display:block;
+ font:500 17px/1.3 var(--serif);
+ color:var(--bone);
+ letter-spacing:-.01em;
+ margin-bottom:3px;
+}
+.bp-timeline p{
+ font-size:14.5px;
+ line-height:1.5;
+ color:var(--bone-soft);
+}
+
+.bp-actions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:14px 24px;
+}
+.bp-actions .button svg:first-child{width:19px}
+.bp-secondary{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ min-height:46px;
+ font-size:14.5px;
+ font-weight:550;
+ color:var(--bone);
+ text-decoration:underline;
+ text-underline-offset:6px;
+ text-decoration-color:#f2ede455;
+ transition:color var(--dur-fast) var(--ease-out),text-decoration-color var(--dur-fast) var(--ease-out);
+}
+.bp-secondary:hover{color:var(--gilt);text-decoration-color:var(--gilt)}
+.bp-secondary svg{width:17px}
+
+/* Closing Band - Monumental Volcanic Obsidian Finale */
+.closing.obsidian{
+ background:
+  radial-gradient(ellipse 60% 70% at 50% 0%,#23473959 0%,transparent 72%),
+  var(--obsidian);
+ text-align:left;
+}
+.closing .wrap{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ gap:16px;
+}
+.closing h2{
+ font-size:clamp(38px,5.2vw,84px);
+ line-height:.98;
+ letter-spacing:-.038em;
+ max-width:16ch;
+ color:var(--bone);
+}
+.closing p{color:var(--bone-soft);max-width:54ch;font-size:clamp(16px,1.2vw,19px)}
+
+/* Responsive Refinements for Blueprint & Architectural Frame */
+@media(max-width:1100px){
+ .bp-head,.bp-console{grid-template-columns:1fr;gap:28px}
+ .bp-specs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:800px){
+ .hero-frame{display:none}
+ .coord-geo,.coord-sep{display:none}
+ .bp-specs{grid-template-columns:1fr;gap:10px}
+ .bp-spec{padding:14px 16px}
+ .bp-controls{padding:20px 18px;gap:20px}
+ .bp-pills{gap:8px}
+ .bp-pill{font-size:13.5px;padding:9px 14px}
+ .bp-timeline li{grid-template-columns:54px minmax(0,1fr);gap:12px;padding-block:12px}
+ .bp-actions{flex-direction:column;align-items:stretch}
+ .bp-actions .button{width:100%}
+ .bp-secondary{justify-content:center}
+ .closing h2{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero .cover img{animation:none!important;transform:none!important}
+ .bp-output{transition:none!important}
 }

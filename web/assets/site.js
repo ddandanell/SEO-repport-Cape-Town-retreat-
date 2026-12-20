@@ -45,9 +45,14 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&nav?.classList.contains('open')){toggleMenu(false);menu.focus({preventScroll:true})}
 });
 
+const progressBar=$('#scroll-progress');
 function syncStuck(){
  const y=document.body.classList.contains('menu-open')?lockedY:window.scrollY;
  document.body.classList.toggle('has-scrolled',y>220);
+ if(progressBar){
+  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  progressBar.style.transform='scaleX('+Math.min(1,Math.max(0,y/max)).toFixed(4)+')';
+ }
  if(!mast)return;
  document.documentElement.style.setProperty('--mast-h',mast.offsetHeight+'px');
  const hero=$('.hero');
@@ -69,7 +74,7 @@ if(clock){
 /* Scroll-reveal choreography (compositor-only, once-only, hero untouched for LCP) */
 if(!reduceMotion() && 'IntersectionObserver' in window){
  const revealTargets=[
-  ...document.querySelectorAll('.lede, .pathhead, .tiles article, .story .side, .story .prose, .compare-row, .scope-head, .scope-list li, .closing .wrap')
+  ...document.querySelectorAll('.lede, .pathhead, .tiles article, .bp-head, .bp-console, .story .side, .story .prose, .compare-row, .scope-head, .scope-list li, .closing .wrap')
  ];
  if(revealTargets.length){
   document.documentElement.classList.add('js-motion');
@@ -220,4 +225,172 @@ if(form){
    submit.innerHTML=submitLabel;
   }
  };
+}
+
+/* Live Villa Retreat Blueprint Configurator (EN + ID) */
+const bpSection=$('#blueprint');
+if(bpSection){
+ const isId=bpSection.dataset.bpLang==='id';
+ const state={group:'mid',focus:'exec',cadence:'three'};
+ const data=isId?{
+  groups:{
+   small:{label:'6 hingga 10 tamu',team:'1 PM Denpasar + 2 hingga 3 spesialis',space:'Satu bale teduh & teras makan utama'},
+   mid:{label:'11 hingga 18 tamu',team:'1 PM Denpasar + 3 hingga 4 spesialis',space:'Halaman utama, dek teduh & ruang kerja tertutup'},
+   large:{label:'19 hingga 25 tamu',team:'1 PM Denpasar + 5 hingga 6 spesialis',space:'Halaman estate penuh, dua dek & dapur layanan'}
+  },
+  cadences:{
+   day:{label:'Satu Hari',ops:'Survei vila pra-acara + run sheet hari penuh'},
+   three:{label:'Retreat 3 Hari',ops:'Survei vila, run sheet harian & reset sore'},
+   five:{label:'Imersi 5 Hari',ops:'Jadwal mingguan penuh, brief staf vila & kalibrasi harian'}
+  },
+  focuses:{
+   exec:{
+    label:'Offsite Eksekutif',
+    flow:[
+     ['07:00','Latihan mobilitas & napas','Sesi privat di dek teduh sebelum matahari tinggi.'],
+     ['08:30','Sarapan chef pribadi','Hidangan segar tersaji tepat waktu di meja utama.'],
+     ['10:00','Sesi strategi kepemimpinan','Ruang tenang berpendingin dengan jeda kopi dan air kelapa.'],
+     ['13:00','Makan siang meja panjang','Menu ringan dan waktu lapang di sekitar kolam.'],
+     ['17:30','Pemulihan & makan malam senja','Peregangan sore diikuti santapan chef pribadi di taman.']
+    ]
+   },
+   perf:{
+    label:'Performa & Latihan',
+    flow:[
+     ['06:45','Latihan kekuatan & kondisi','Sesi terstruktur di halaman vila bersama pelatih privat.'],
+     ['08:30','Sarapan pemulihan chef pribadi','Menu tinggi protein dan buah lokal disajikan langsung.'],
+     ['10:30','Workshop gerak & postur','Klinik teknik kelompok kecil di paviliun teduh.'],
+     ['13:30','Makan siang & istirahat kolam','Jeda pemulihan penuh tanpa perpindahan kendaraan.'],
+     ['17:00','Pemulihan napas & makan malam','Sesi pendinginan terpandu sebelum makan malam meja panjang.']
+    ]
+   },
+   rest:{
+    label:'Restoratif & Kuliner',
+    flow:[
+     ['07:30','Yoga lambat di dek teduh','Gerakan tenang dan pernapasan mengikuti angin pagi.'],
+     ['09:00','Sarapan santai chef pribadi','Sajian hangat dan kopi Bali tanpa jadwal terburu-buru.'],
+     ['11:30','Sesi pemulihan & waktu bebas','Waktu tenang di kolam, baca, atau pijat terkoordinasi.'],
+     ['14:00','Makan siang taman','Hidangan musiman ringan di bawah naungan bale.'],
+     ['18:00','Makan malam meja panjang senja','Menu chef pribadi beberapa hidangan di teras vila.']
+    ]
+   }
+  },
+  waPrefix:'[Retreat Partners] Halo Retreat Partners (retreatpartners.id), saya ingin merancang retreat vila: ',
+  waSuffix:'. Mohon bantu langkah perencanaan berikutnya.'
+ }:{
+  groups:{
+   small:{label:'6 to 10 guests',team:'1 Denpasar PM + 2 to 3 specialists',space:'Single shaded bale & main dining terrace'},
+   mid:{label:'11 to 18 guests',team:'1 Denpasar PM + 3 to 4 specialists',space:'Main lawn, shaded deck & breakout lounge'},
+   large:{label:'19 to 25 guests',team:'1 Denpasar PM + 5 to 6 specialists',space:'Full estate lawn, dual decks & service kitchen'}
+  },
+  cadences:{
+   day:{label:'Single Day',ops:'Pre-arrival villa walkthrough + live day sheet'},
+   three:{label:'3-Day Retreat',ops:'Site walkthrough, daily call sheet & evening reset'},
+   five:{label:'5-Day Immersion',ops:'Full-week run sheet, villa staff brief & daily recalibration'}
+  },
+  focuses:{
+   exec:{
+    label:'Executive Offsite',
+    flow:[
+     ['07:00','Breathwork & guided movement','Private session on the shaded deck before peak sun.'],
+     ['08:30','Private chef breakfast','Fresh table service timed to the exact end of morning movement.'],
+     ['10:00','Leadership strategy block','Quiet enclosed salon set up with refreshments and zero transfers.'],
+     ['13:00','Long-table villa lunch','Unhurried mid-day service with open pool and garden time.'],
+     ['17:30','Recovery & dusk dinner','Guided mobility reset followed by a private chef dinner on the terrace.']
+    ]
+   },
+   perf:{
+    label:'Performance & Training',
+    flow:[
+     ['06:45','Strength & conditioning','Structured lawn session led by private Bali coaches.'],
+     ['08:30','Recovery breakfast by private chef','High-protein seasonal plates served straight after training.'],
+     ['10:30','Mobility & technique clinic','Small-group movement lab on the shaded pavilion.'],
+     ['13:30','Villa lunch & pool recovery','Dedicated mid-day rest with zero road transfers.'],
+     ['17:00','Down-regulation & evening table','Guided breathwork reset followed by a relaxed group dinner.']
+    ]
+   },
+   rest:{
+    label:'Restorative & Culinary',
+    flow:[
+     ['07:30','Unhurried morning yoga','Slow guided flow and breathwork on the shaded deck.'],
+     ['09:00','Private chef breakfast','Warm plates, local fruit, and coffee at your group pace.'],
+     ['11:30','Open garden & recovery hours','Unscheduled pool time, reading, or coordinated spa care.'],
+     ['14:00','Shaded bale lunch','Light seasonal dishes served beside the pool terrace.'],
+     ['18:00','Dusk long-table dinner','Multi-course private chef dinner lit across the garden.']
+    ]
+   }
+  },
+  waPrefix:'[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I would like to plan a Bali villa retreat: ',
+  waSuffix:'. Please share the next planning step.'
+ };
+
+ const out=$('#bp-output');
+ const specTeam=$('#bp-spec-team');
+ const specSpace=$('#bp-spec-space');
+ const specCadence=$('#bp-spec-cadence');
+ const timeline=$('#bp-timeline');
+ const waLink=$('#bp-wa');
+
+ function renderBlueprint(){
+  const g=data.groups[state.group];
+  const f=data.focuses[state.focus];
+  const c=data.cadences[state.cadence];
+  const apply=()=>{
+   if(specTeam)specTeam.textContent=g.team;
+   if(specSpace)specSpace.textContent=g.space;
+   if(specCadence)specCadence.textContent=c.ops;
+   if(timeline){
+    timeline.innerHTML=f.flow.map(([tm,tt,ds])=>`<li><span class="bp-time">${tm}</span><div><strong>${tt}</strong><p>${ds}</p></div></li>`).join('');
+   }
+   if(waLink){
+    const msg=isId
+     ?`${data.waPrefix}${g.label}, fokus ${f.label}, durasi ${c.label}${data.waSuffix}`
+     :`${data.waPrefix}${g.label}, focus ${f.label}, cadence ${c.label}${data.waSuffix}`;
+    waLink.href='https://wa.me/6289674072020?text='+encodeURIComponent(msg);
+   }
+  };
+  if(reduceMotion()||!out){apply();return}
+  out.classList.add('is-updating');
+  setTimeout(()=>{
+   apply();
+   requestAnimationFrame(()=>out.classList.remove('is-updating'));
+  },110);
+ }
+
+ const pills=Array.from(bpSection.querySelectorAll('.bp-pill'));
+ pills.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   const grp=btn.dataset.bpGroup;
+   const val=btn.dataset.bpVal;
+   if(!grp||!val||state[grp]===val)return;
+   state[grp]=val;
+   bpSection.querySelectorAll(`.bp-pill[data-bp-group="${grp}"]`).forEach(b=>{
+    b.setAttribute('aria-checked',b===btn?'true':'false');
+   });
+   renderBlueprint();
+  });
+  btn.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+   e.preventDefault();
+   const grp=btn.dataset.bpGroup;
+   const sibs=Array.from(bpSection.querySelectorAll(`.bp-pill[data-bp-group="${grp}"]`));
+   const idx=sibs.indexOf(btn);
+   const next=sibs[(idx+(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1)+sibs.length)%sibs.length];
+   next.focus();
+   next.click();
+  });
+ });
+}
+
+/* Subtle magnetic pull on primary CTA buttons (desktop fine pointers only) */
+if(!reduceMotion() && matchMedia('(pointer:fine) and (hover:hover)').matches){
+ document.querySelectorAll('.magnetic').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+   const r=btn.getBoundingClientRect();
+   const x=((e.clientX-r.left)/r.width-.5)*7;
+   const y=((e.clientY-r.top)/r.height-.5)*5;
+   btn.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform=''});
+ });
 }
