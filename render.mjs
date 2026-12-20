@@ -7,7 +7,7 @@ const locales={
  en:{
   lang:'en', og:'en_US', ogAlt:'id_ID', prefix:'', pages, routes,
   names:['Home','Villa partners','Corporate retreats','Private retreats','Programmes','Our team','Contact'],
-  tags:['Retreat planning in Bali','White-label villa partnerships','Company offsites','Private wellness retreats','In-villa programmes','People & operations','Denpasar planning desk'],
+  tags:['250+ retreats in the last 15 months','White-label villa partnerships','Company offsites','Private wellness retreats','In-villa programmes','People & operations','Denpasar planning desk'],
   titles:[['Bali retreats,','beautifully run.'],['Your villas.','Your name.'],['Corporate retreats','in Bali.'],['A Bali retreat','just for you.'],['A wellness day','at your villa.'],['The team behind','your retreat.'],['Tell us about','your plans.']],
   jumps:[
    ['Villa spaces','Ways to retreat','How we work','Bali locations'],
@@ -44,7 +44,7 @@ const locales={
  id:{
   lang:'id', og:'id_ID', ogAlt:'en_US', prefix:'/id', pages:pagesId, routes:routesId,
   names:['Beranda','Partner vila','Corporate retreat','Retreat pribadi','Program','Tim kami','Kontak'],
-  tags:['Perencanaan retreat di Bali','Kemitraan vila white-label','Offsite perusahaan','Wellness retreat pribadi','Program di dalam vila','Orang & operasional','Meja perencanaan Denpasar'],
+  tags:['250+ retret dalam 15 bulan terakhir','Kemitraan vila white-label','Offsite perusahaan','Wellness retreat pribadi','Program di dalam vila','Orang & operasional','Meja perencanaan Denpasar'],
   titles:[['Retreat Bali,','dijalankan dengan rapi.'],['Vila Anda.','Nama Anda.'],['Corporate retreat','di Bali.'],['Retreat Bali','hanya untuk Anda.'],['Hari wellness','di vila Anda.'],['Tim di balik','retreat Anda.'],['Ceritakan','rencana Anda.']],
   jumps:[
    ['Ruang vila','Cara retreat','Cara kami bekerja','Lokasi Bali'],
