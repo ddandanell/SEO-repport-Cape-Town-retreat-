@@ -178,14 +178,14 @@ export function HeroCinematic({
 
         <div aria-hidden="true" className="rp-hero-frame" />
 
-        <div className="rp-wrap rp-hero-copy relative z-10 my-auto">
+        <div className="rp-wrap rp-hero-copy relative z-10">
           <SectionEyebrow dark ruled className="rp-hero-kicker">
             {tag}
           </SectionEyebrow>
 
-          <h1 className="rp-hero-title font-serif font-[360] tracking-[-0.046em] text-[#f6f2ea]">
+          <h1 className="rp-hero-title font-serif font-[360] tracking-[-0.052em] text-[#f6f2ea]">
             {titleLineA}{" "}
-            <em className="mt-1 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
+            <em className="mt-0.5 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
           </h1>
 
           <InlineHtml
