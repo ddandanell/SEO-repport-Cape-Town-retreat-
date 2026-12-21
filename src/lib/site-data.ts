@@ -158,6 +158,7 @@ export interface LocaleConfig {
     formEmail: string;
     formPhone: string;
     optional: string;
+    required: string;
     phonePh: string;
     area: string;
     areaPh: string;
@@ -269,6 +270,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       formEmail: "Email",
       formPhone: "Phone / WhatsApp",
       optional: "optional",
+      required: "required",
       phonePh: "+62 or your country code",
       area: "Villa name or area in Bali",
       areaPh: "e.g. Ubud, Canggu, or help us match",
@@ -383,6 +385,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       formEmail: "Email",
       formPhone: "Telepon / WhatsApp",
       optional: "opsional",
+      required: "wajib",
       phonePh: "+62 atau kode negara Anda",
       area: "Nama vila atau area di Bali",
       areaPh: "mis. Ubud, Canggu, atau bantu cocokkan",

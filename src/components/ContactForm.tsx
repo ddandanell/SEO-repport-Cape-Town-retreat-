@@ -53,6 +53,7 @@ interface ContactFormProps {
     formEmail: string;
     formPhone: string;
     optional: string;
+    required: string;
     phonePh: string;
     area: string;
     areaPh: string;
@@ -175,6 +176,9 @@ export function ContactForm({
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [mealsOpen, setMealsOpen] = useState(false);
+  const [addonsOpen, setAddonsOpen] = useState(false);
+  const [budgetOpen, setBudgetOpen] = useState(false);
   const [status, setStatus] = useState<{ text: string; state: "" | "pending" | "sent" | "error" }>({
     text: "",
     state: "",
@@ -202,7 +206,12 @@ export function ContactForm({
       if (isKey(lengthParam, LENGTH_KEYS)) setLength(lengthParam);
 
       const addonParam = parseAddonKeys(params.get("addons"));
-      if (addonParam.length) setAddons(addonParam);
+      if (addonParam.length) {
+        setAddons(addonParam);
+        setAddonsOpen(true);
+      }
+      if (params.get("meals") || params.get("dietary")) setMealsOpen(true);
+      if (params.get("spend") || params.get("approver")) setBudgetOpen(true);
     };
     applyFromLocation();
     window.addEventListener("hashchange", applyFromLocation);
@@ -248,6 +257,9 @@ export function ContactForm({
     setGroupBand("");
     setNotes("");
     setWebsite("");
+    setMealsOpen(false);
+    setAddonsOpen(false);
+    setBudgetOpen(false);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -356,7 +368,9 @@ export function ContactForm({
         </label>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>{ui.formName}</span>
+          <span>
+            {ui.formName} <span className="font-normal text-[#42554c]">{ui.required}</span>
+          </span>
           <Input
             id="name"
             name="name"
@@ -370,7 +384,9 @@ export function ContactForm({
         </label>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>{ui.formEmail}</span>
+          <span>
+            {ui.formEmail} <span className="font-normal text-[#42554c]">{ui.required}</span>
+          </span>
           <Input
             id="email"
             name="email"
@@ -504,6 +520,7 @@ export function ContactForm({
                   setAddons((current) =>
                     current.includes("villa-match") ? current : ["villa-match", ...current]
                   );
+                  setAddonsOpen(true);
                 }
               }}
               className={selectClass}
@@ -524,62 +541,80 @@ export function ContactForm({
           </p>
         )}
 
-        <fieldset className="grid gap-2">
-          <legend className="text-[14px] font-semibold text-[#11241d]">
-            {copy.meals} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </legend>
-          <p className="text-[13px] font-normal text-[#42554c]">{copy.mealsNote}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {MEAL_KEYS.map((key) => (
-              <label
-                key={key}
-                className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal text-[#11241d]"
-              >
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 accent-[#11241d]"
-                  checked={meals.includes(key)}
-                  onChange={() => toggleMeal(key)}
-                />
-                <span>{MEAL_LABELS[lang][key]}</span>
-              </label>
-            ))}
-          </div>
-          {meals.includes("allergies") && (
-            <Input
-              id="dietary"
-              name="dietaryNotes"
-              maxLength={180}
-              placeholder={copy.allergiesPh}
-              value={dietary}
-              onChange={(e) => setDietary(e.target.value)}
-              className={fieldClass}
-            />
-          )}
-        </fieldset>
+        <details
+          className="rp-contact-disclose"
+          open={mealsOpen}
+          onToggle={(e) => setMealsOpen(e.currentTarget.open)}
+        >
+          <summary>
+            <span>
+              {copy.meals} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+          </summary>
+          <fieldset className="grid gap-2 pt-1">
+            <legend className="sr-only">{copy.meals}</legend>
+            <p className="text-[13px] font-normal text-[#42554c]">{copy.mealsNote}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {MEAL_KEYS.map((key) => (
+                <label
+                  key={key}
+                  className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal text-[#11241d]"
+                >
+                  <input
+                    type="checkbox"
+                    className="h-4 w-4 accent-[#11241d]"
+                    checked={meals.includes(key)}
+                    onChange={() => toggleMeal(key)}
+                  />
+                  <span>{MEAL_LABELS[lang][key]}</span>
+                </label>
+              ))}
+            </div>
+            {meals.includes("allergies") && (
+              <Input
+                id="dietary"
+                name="dietaryNotes"
+                maxLength={180}
+                placeholder={copy.allergiesPh}
+                value={dietary}
+                onChange={(e) => setDietary(e.target.value)}
+                className={fieldClass}
+              />
+            )}
+          </fieldset>
+        </details>
 
-        <fieldset className="grid gap-2">
-          <legend className="text-[14px] font-semibold text-[#11241d]">
-            {copy.addons} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </legend>
-          <p className="text-[13px] font-normal text-[#42554c]">{copy.addonsNote}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {ADDON_KEYS.map((key) => (
-              <label
-                key={key}
-                className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal leading-[1.4] text-[#11241d]"
-              >
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#11241d]"
-                  checked={addons.includes(key)}
-                  onChange={() => toggleAddon(key)}
-                />
-                <span>{ADDON_LABELS[lang][key]}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <details
+          className="rp-contact-disclose"
+          open={addonsOpen}
+          onToggle={(e) => setAddonsOpen(e.currentTarget.open)}
+        >
+          <summary>
+            <span>
+              {copy.addons} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+          </summary>
+          <fieldset className="grid gap-2 pt-1">
+            <legend className="sr-only">{copy.addons}</legend>
+            <p className="text-[13px] font-normal text-[#42554c]">{copy.addonsNote}</p>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {ADDON_KEYS.map((key) => (
+                <label
+                  key={key}
+                  className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal leading-[1.4] text-[#11241d]"
+                >
+                  <input
+                    type="checkbox"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#11241d]"
+                    checked={addons.includes(key)}
+                    onChange={() => toggleAddon(key)}
+                  />
+                  <span>{ADDON_LABELS[lang][key]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </details>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
           <span>
@@ -604,51 +639,62 @@ export function ContactForm({
         <div className="grid items-end gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
             <span>
-              {copy.spend} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+              {isId ? "Anggaran dan persetujuan" : "Budget and approval"}{" "}
+              <span className="font-normal text-[#42554c]">{ui.optional}</span>
             </span>
-            <Input
-              id="spend"
-              name="spendLimit"
-              maxLength={80}
-              placeholder={copy.spendPh}
-              value={spend}
-              onChange={(e) => setSpend(e.target.value)}
-              className={fieldClass}
-            />
-          </label>
-          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-            <span>
-              {copy.spendCovers} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-            </span>
-            <Input
-              id="spend-covers"
-              name="spendCovers"
-              maxLength={120}
-              placeholder={copy.spendCoversPh}
-              value={spendCovers}
-              onChange={(e) => setSpendCovers(e.target.value)}
-              className={fieldClass}
-            />
-          </label>
-        </div>
+          </summary>
+          <div className="grid gap-4 pt-1">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                <span>
+                  {copy.spend} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                </span>
+                <Input
+                  id="spend"
+                  name="spendLimit"
+                  maxLength={80}
+                  placeholder={copy.spendPh}
+                  value={spend}
+                  onChange={(e) => setSpend(e.target.value)}
+                  className={fieldClass}
+                />
+              </label>
+              <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                <span>
+                  {copy.spendCovers} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                </span>
+                <Input
+                  id="spend-covers"
+                  name="spendCovers"
+                  maxLength={120}
+                  placeholder={copy.spendCoversPh}
+                  value={spendCovers}
+                  onChange={(e) => setSpendCovers(e.target.value)}
+                  className={fieldClass}
+                />
+              </label>
+            </div>
+            <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+              <span>
+                {copy.approver} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+              </span>
+              <Input
+                id="approver"
+                name="approver"
+                maxLength={80}
+                placeholder={copy.approverPh}
+                value={approver}
+                onChange={(e) => setApprover(e.target.value)}
+                className={fieldClass}
+              />
+            </label>
+          </div>
+        </details>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
           <span>
-            {copy.approver} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            {ui.notes} <span className="font-normal text-[#42554c]">{ui.required}</span>
           </span>
-          <Input
-            id="approver"
-            name="approver"
-            maxLength={80}
-            placeholder={copy.approverPh}
-            value={approver}
-            onChange={(e) => setApprover(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
-
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>{ui.notes}</span>
           <Textarea
             id="notes"
             name="message"

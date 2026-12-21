@@ -235,6 +235,31 @@
   0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.82; }
   50% { transform: translate3d(0, 7px, 0); opacity: 1; }
 }
+@property --hero-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes rp-hero-scroll {
+  from { --hero-progress: 0; }
+  to { --hero-progress: 1; }
+}
+@keyframes rp-nav-sheet-in {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes rp-nav-sheet-out {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes rp-nav-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rp-nav-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes rp-border-beam {
   100% { offset-distance: 100%; }
 }
@@ -245,7 +270,6 @@
     scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 16px);
     scroll-padding-bottom: calc(var(--reach-clearance) + env(safe-area-inset-bottom, 0px));
     -webkit-text-size-adjust: 100%;
-    --hero-progress: 0;
   }
 
   body {
@@ -364,14 +388,27 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     overflow: hidden;
     min-height: 100vh;
     height: 100vh;
-    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(14px, 3vh, 40px));
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(8px, 1.5vh, 18px));
     padding-bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
     background: #0b1511;
     color: #f6f2ea;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rp-hero {
+        animation-name: rp-hero-scroll;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100dvh;
+      }
+    }
   }
 
   @supports (min-height: 100svh) {
@@ -540,9 +577,9 @@
     }
   }
 
-  @media (max-height: 700px) {
+  @media (max-height: 700px) and (orientation: landscape) {
     .rp-hero {
-      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 8px);
       padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
       --hero-title: clamp(2rem, 7.2vw, 3rem);
       --hero-lead: clamp(0.95rem, 2.6vw, 1.1rem);
@@ -785,3 +822,9 @@
 }
 
 /* Content is visible by default without JS; no hidden-until-reveal states. */
+
+/* Keep the standard overlay blur after CSS minification. */
+.rp-nav-overlay {
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
