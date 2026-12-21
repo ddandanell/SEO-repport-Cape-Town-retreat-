@@ -75,6 +75,32 @@ test('Dedicated Retreat Team includes Indonesian department heads with 25-word b
   for (const name of expectedNames) assert.ok(idHtml.includes(name), `id/index.html missing ${name}`)
 })
 
+test('crawler discovery signals (sitemap <lastmod>/hreflang/image, WebSub RSS feed, IndexNow key, robots.txt, WebSite schema) are valid', async () => {
+  assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/)
+  assert.match(sitemap, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/)
+  assert.equal([...sitemap.matchAll(/<lastmod>2026-12-21<\/lastmod>/g)].length, 14)
+  assert.equal([...sitemap.matchAll(/<image:loc>/g)].length, 14)
+
+  const feed = await readFile(new URL('../web/feed.xml', import.meta.url), 'utf8')
+  assert.match(feed, /href="https:\/\/pubsubhubbub\.appspot\.com\/" rel="hub"/)
+  assert.equal([...feed.matchAll(/<item>/g)].length, 14)
+
+  const robots = await readFile(new URL('../web/robots.txt', import.meta.url), 'utf8')
+  assert.match(robots, /Allow: \//)
+  assert.match(robots, /Disallow: \/api\//)
+  assert.match(robots, /Sitemap: https:\/\/www\.retreatpartners\.id\/sitemap\.xml/)
+
+  const indexNowKey = (await readFile(new URL('../web/a9d4e71b83c642f09e51d2a7c8b34f60.txt', import.meta.url), 'utf8')).trim()
+  assert.equal(indexNowKey, 'a9d4e71b83c642f09e51d2a7c8b34f60')
+
+  const homeHtml = await readFile(new URL('../web/index.html', import.meta.url), 'utf8')
+  assert.match(homeHtml, /max-image-preview:large/)
+  assert.match(homeHtml, /rel="sitemap" type="application\/xml"/)
+  assert.match(homeHtml, /href="\/feed\.xml" rel="alternate"/)
+  assert.match(homeHtml, /"@type":"WebSite"/)
+  assert.match(homeHtml, /"dateModified":"2026-12-21"/)
+})
+
 test('client-side JS assets pass Node syntax check', async () => {
   const {execFileSync} = await import('node:child_process')
   execFileSync(process.execPath, ['--check', 'web/assets/retreat.js'])
