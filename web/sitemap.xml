@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.retreatpartners.id/</loc></url>
-<url><loc>https://www.retreatpartners.id/id/</loc></url>
-<url><loc>https://www.retreatpartners.id/villa-partners/</loc></url>
-<url><loc>https://www.retreatpartners.id/corporate-retreats/</loc></url>
-<url><loc>https://www.retreatpartners.id/private-wellness-retreats/</loc></url>
-<url><loc>https://www.retreatpartners.id/programmes/</loc></url>
-<url><loc>https://www.retreatpartners.id/villa-retreat-add-ons/</loc></url>
-<url><loc>https://www.retreatpartners.id/company-work-sport-retreats/</loc></url>
-<url><loc>https://www.retreatpartners.id/private-estate-retreats/</loc></url>
-<url><loc>https://www.retreatpartners.id/travel-agency-retreats/</loc></url>
-<url><loc>https://www.retreatpartners.id/retreat-hosts/</loc></url>
-<url><loc>https://www.retreatpartners.id/retreat-optimizing/</loc></url>
-<url><loc>https://www.retreatpartners.id/our-team/</loc></url>
-<url><loc>https://www.retreatpartners.id/contact/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<url><loc>https://www.retreatpartners.id/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.retreatpartners.id/"/><xhtml:link rel="alternate" hreflang="id" href="https://www.retreatpartners.id/id/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.retreatpartners.id/"/><image:image><image:loc>https://www.retreatpartners.id/assets/social-home.jpg</image:loc><image:title>Bali Retreat Planning &amp; Villa Operations | Retreat Partners</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/id/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://www.retreatpartners.id/"/><xhtml:link rel="alternate" hreflang="id" href="https://www.retreatpartners.id/id/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://www.retreatpartners.id/"/><image:image><image:loc>https://www.retreatpartners.id/assets/social-home.jpg</image:loc><image:title>Perencanaan Retreat di Bali | Retreat Partners</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/villa-partners/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-owners.jpg</image:loc><image:title>Bali Villa Partners | In-Villa Wellness for Guests</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/corporate-retreats/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-workshop.jpg</image:loc><image:title>Corporate Retreats in Bali | Leadership Workshops</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/private-wellness-retreats/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-wellness.jpg</image:loc><image:title>Private Wellness Retreats in Bali | Retreat Partners</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/programmes/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-day.jpg</image:loc><image:title>In-Villa Retreat Programmes in Bali | Retreat Partners</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/villa-retreat-add-ons/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-extras.jpg</image:loc><image:title>Villa Retreat Add-Ons in Bali | White-Label Packages</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/company-work-sport-retreats/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-company.jpg</image:loc><image:title>7-Day Company Retreats in Bali | Work &amp; Sport</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/private-estate-retreats/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-estate.jpg</image:loc><image:title>Private Estate Retreats in Bali | Chefs &amp; Wellness</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/travel-agency-retreats/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-agency.jpg</image:loc><image:title>Travel Agency Retreats in Bali | White-Label Packages</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/retreat-hosts/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-hosts.jpg</image:loc><image:title>Bali Retreat Hosts | Local Support for Teachers &amp; Coaches</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/retreat-optimizing/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-course.jpg</image:loc><image:title>Retreat Optimizing Bali | Course &amp; Mastermind Budgets</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/our-team/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-team.jpg</image:loc><image:title>Our Team &amp; Partners in Bali | Retreat Partners</image:title></image:image></url>
+<url><loc>https://www.retreatpartners.id/contact/</loc><lastmod>2026-12-21</lastmod><image:image><image:loc>https://www.retreatpartners.id/assets/social-office.jpg</image:loc><image:title>Contact Retreat Partners | Denpasar, Bali</image:title></image:image></url>
 </urlset>

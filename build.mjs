@@ -24,7 +24,11 @@ for (const f of files) {
   if(f.endsWith('index.html')){
     const path='/'+f.replace(/index\.html$/, '')
     let html=pages.get(path)
-    if(preview) html=html.replace('<head>','<head><meta name="robots" content="noindex">')
+    if(preview){
+      html=html.includes('name="robots"')
+        ? html.replace(/<meta[^>]*name="robots"[^>]*\/?>/i,'<meta name="robots" content="noindex">')
+        : html.replace('<head>','<head><meta name="robots" content="noindex">')
+    }
     data=html
   }else if(f==='robots.txt' && preview) data='User-agent: *\nDisallow: /\n'
   await writeFile(dest,data)
