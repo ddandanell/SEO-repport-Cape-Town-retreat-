@@ -2,6 +2,7 @@
 .env*
 *.py
 *.md
+!public/pricing.md
 *.zip
 *.pdf
 *.xlsx
