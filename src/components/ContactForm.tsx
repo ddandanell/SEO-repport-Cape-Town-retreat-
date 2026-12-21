@@ -104,51 +104,51 @@ export function ContactForm({
         meals: "Makan dan kebutuhan diet",
         mealsNote: "Centang yang relevan.",
         allergiesPh: "Alergi atau catatan diet singkat",
-        addons: "Tambahan yang dipilih",
-        addonsNote: "Disepakati per pemesanan. Tidak ada harga di sini.",
-        spend: "Batas belanja",
-        spendPh: "Jika ada batas, tulis di sini",
-        spendCovers: "Batas itu untuk apa?",
-        spendCoversPh: "Misalnya makan, aktivitas, atau seluruh program",
+        addons: "Operasional, gear & tambahan yang dipilih",
+        addonsNote: "Dihitung sesuai budget Anda. Tidak ada harga tetap.",
+        spend: "Target budget",
+        spendPh: "Total, makan, atau staf",
+        spendCovers: "Cakupan budget",
+        spendCoversPh: "Makan, staf, mobil, atau gear",
         rooms: "Preferensi kamar",
         roomsPh: "Pilih jika sudah tahu",
         approver: "Siapa yang menyetujui?",
         approverPh: "Nama atau peran, jika sudah jelas",
         choose: "Pilih jika sudah tahu",
-        fromBlueprint: "Dari rancangan retreat Anda",
+        fromBlueprint: "Dari brief operasional retreat Anda",
         paying: "Tamu yang membayar (6–25)",
       }
     : {
         area: "Villa name or area in Bali",
         areaVilla: "Villa portfolio or area in Bali",
-        notesPh: "Tell us about the group, the space, and your plans",
+        notesPh: "Share group type (company, mastermind, yoga, fitness, health, private), cars, laptops/AV, and villa status",
         missing: "Please add your name, email and a short message.",
         sending: "Sending…",
-        pending: "Sending your Retreat Partners inquiry…",
+        pending: "Sending your Retreat Partners brief…",
         fail: "We could not send your inquiry.",
-        sent: "Thank you. Your message is with the Retreat Partners team, and we’ll reply by email.",
+        sent: "Thank you. Your brief is with our Denpasar operations desk, and we will reply by email with next steps.",
         retry: "We could not send your inquiry. Please try again, or write on WhatsApp.",
         staff: "Hosts or staff who also need beds or meals",
         staffPh: "If any",
         deposit: "Have guests paid a deposit yet?",
         booked: "What is already booked?",
         villaMatch:
-          "No villa yet? We work with villa management companies across Bali and can help match a location that fits 6 to 25 guests.",
+          "No villa yet? We work with villa management companies across Bali and can match a location for 6 to 25 guests.",
         meals: "Meals and dietary needs",
         mealsNote: "Tick what applies.",
         allergiesPh: "Allergies or a short dietary note",
-        addons: "Selected add-ons",
-        addonsNote: "Agreed per booking. No prices here.",
-        spend: "Spending limit",
-        spendPh: "If you have a limit, write it here",
-        spendCovers: "What should that limit cover?",
-        spendCoversPh: "For example meals, activities, or the full programme",
+        addons: "Selected operations, gear & add-ons",
+        addonsNote: "Calculated around your budget. No fixed public prices.",
+        spend: "Target budget",
+        spendPh: "Total, food or staff cap",
+        spendCovers: "What should it cover?",
+        spendCoversPh: "Food, staff, cars, gear or all",
         rooms: "Room preference",
         roomsPh: "Choose if you already know",
         approver: "Who signs off or approves?",
         approverPh: "Name or role, if known",
         choose: "Choose if you already know",
-        fromBlueprint: "From your retreat blueprint",
+        fromBlueprint: "From your retreat operations brief",
         paying: "Paying guests (6–25)",
       };
 
@@ -601,7 +601,7 @@ export function ContactForm({
           </select>
         </label>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid items-end gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
             <span>
               {copy.spend} <span className="font-normal text-[#42554c]">{ui.optional}</span>

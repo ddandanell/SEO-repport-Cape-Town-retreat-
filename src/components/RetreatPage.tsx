@@ -32,6 +32,8 @@ import { CorporateDayTabs } from "@/components/CorporateDayTabs";
 import { LocationsBentoSection, ScopeBentoSection } from "@/components/BentoSections";
 import { CompareSection, FaqSection, SampleDaySection } from "@/components/CompareSampleFaq";
 import { ClosingCta } from "@/components/ClosingCta";
+import { ConceptStoriesSection } from "@/components/ConceptStoriesSection";
+import { WhiteLabelTermsSection } from "@/components/WhiteLabelTermsSection";
 import { QuickReachDock, SiteFooter } from "@/components/SiteFooterAndDock";
 import { VillaPicture } from "@/components/VillaPicture";
 import { InlineHtml, SectionEyebrow } from "@/components/BrandPrimitives";
@@ -369,12 +371,13 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
           introHtml={formatInlineHtml(p.intro[0], pageIndex, lang)}
           ctaLabel={p.cta}
           ctaHref={ctaHref}
-          secondaryLabel={pageIndex === 0 ? L.ui.villaManagers : undefined}
-          secondaryHref={pageIndex === 0 ? `${L.prefix || ""}/villa-partners/` : undefined}
+          secondaryLabel={pageIndex === 0 ? L.ui.villaManagers : L.ui.seeHowItWorks}
+          secondaryHref={pageIndex === 0 ? `${L.prefix || ""}/villa-partners/` : pageIndex === 6 ? "#brief" : "#overview"}
           exploreLabel={`${L.ui.explore} ${pageIndex ? L.ui.exploreGuide : L.ui.exploreRetreats}`}
           exploreHref={pageIndex === 6 ? "#brief" : "#overview"}
           coords={L.ui.coords}
           place={L.ui.place}
+          highlights={L.ui.heroHighlights}
           shot={images[pageIndex][0]}
         />
 
@@ -396,8 +399,8 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
                 </p>
                 <p className="mt-2 text-[15.5px] leading-[1.58] text-[#2c3f37]">
                   {lang === "id"
-                    ? "Anda memimpin retreat dan membawa kelompok Anda. Kami adalah mitra operasional di lapangan di Bali: kami mengoordinasikan chef, pelatih, transportasi, dan dukungan di lokasi. Jika Anda membagikan tamu yang membayar, tuan rumah atau staf, apa yang sudah dipesan, tanggal, dan batas belanja jika ada, kami bisa cepat kembali dengan satu total yang jelas. Jika vila belum dipesan, kami dapat membantu mencocokkan lokasi untuk 6 sampai 25 tamu. Setiap penawaran menunjukkan apa yang termasuk dan apa yang ekstra."
-                    : "You lead the retreat and bring your group. We are your on-the-ground operational partner in Bali, coordinating chefs, trainers, transport, and on-site support. Sharing paying guests, hosts or staff, what's already booked, dates, and any spending limit helps us come back fast with one clear total. If you have not booked a villa yet, we can help match a location for 6 to 25 guests. Every quote shows what's included and what's extra."}
+                    ? "Kami bekerja white-label di bawah nama Anda untuk retreat perusahaan, mastermind, yoga, fitness, kesehatan, dan grup pribadi di Bali. Bagikan tamu berbayar, staf yang ikut, status vila, kebutuhan mobil atau laptop/AV, dan target budget makan, staf, atau total Anda. Kami menghitung paket terbaik sesuai angka itu lengkap dengan PM khusus dan laporan tertulis."
+                    : "We work white-label under your brand for company, mastermind, yoga, fitness, health and private retreats in Bali. Share paying guests, staff headcount, villa status, car or laptop/AV needs, and your target food, staff or total budget. We calculate the strongest package inside those numbers, backed by a dedicated project manager and written reporting."}
                 </p>
               </div>
               <div className="mt-5 max-w-[48ch] text-[14.5px] leading-[1.58] text-[#2c3f37]">
@@ -478,6 +481,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
               />
             )}
             {renderStorySection(3)}
+            <ConceptStoriesSection lang={lang} />
           </>
         ) : (
           <>
@@ -490,6 +494,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
             />
             {pageIndex === 4 && <BlueprintStudio lang={lang} contactHref={ctaHref} />}
             {ord.map((j) => renderStorySection(j))}
+            {pageIndex === 1 && <WhiteLabelTermsSection lang={lang} />}
           </>
         )}
 

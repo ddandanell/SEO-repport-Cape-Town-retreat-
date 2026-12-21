@@ -3,7 +3,8 @@ const TO=['bali@mychef.id','hello@personalfitness.id','k4tz4t2e+retreat@mail.gro
 const FROM='Retreat Partners <hello@retreatpartners.id>';
 
 const ORGANISER={
- host:'Retreat host or teacher',
+ host:'Yoga, fitness or wellness host',
+ mastermind:'Mastermind or coaching group',
  studio:'Studio or gym',
  agency:'Travel agency',
  company:'Company offsite',
@@ -12,7 +13,8 @@ const ORGANISER={
  general:'General enquiry'
 };
 const ORGANISER_ID={
- host:'Penyelenggara atau guru retreat',
+ host:'Host yoga, fitness atau wellness',
+ mastermind:'Grup mastermind atau coaching',
  studio:'Studio atau gym',
  agency:'Agen perjalanan',
  company:'Offsite perusahaan',
@@ -27,10 +29,12 @@ const ADDONS={
  'snacks-lunches':'Post-session snacks & packed lunches',
  'welcome-farewell':'Welcome & farewell dinners',
  'cooking-market':'Cooking class & local market visit',
- transfers:'Airport transfers & day-trip transport',
+ transfers:'Cars, airport transfers & island transport',
+ 'equipment-tech':'Equipment, laptops, AV & on-site gear',
  'bed-map':'Bed map & first-day guest guide',
  'call-room':'Quiet call room & meeting setup check',
  activities:'Team & group activities',
+ reporting:'Dedicated PM daily reporting & budget tracking',
  'coordinator-rain':'Agreed on-site coordinator hours & rain plan',
  'white-label':'White-label / forwardable version for agencies & villa managers'
 };
@@ -38,7 +42,7 @@ const DEPOSIT={yes:'Yes',taking:'Taking bookings now',planning:'Still planning'}
 const BOOKED={nothing:'Nothing yet',match:'Need help matching a villa',villa:'Villa booked',flights:'Flights or dates set',almost:'Almost everything'};
 const MEALS={breakfasts:'Breakfasts',lunches:'Lunches',dinners:'Dinners','plant-based':'Vegetarian / plant-based',allergies:'Allergies'};
 const ROOMS={separate:'Separate beds',twin:'Twin share',private:'Private rooms',mix:'A mix'};
-const FOCUS={exec:'Executive Offsite',perf:'Performance & Training',rest:'Restorative & Culinary'};
+const FOCUS={exec:'Company & Executive Offsite',mastermind:'Mastermind & Strategy',perf:'Fitness & Active Training',rest:'Yoga, Health & Recovery'};
 const LENGTH={day:'One day',three:'3-day retreat',five:'5-day stay'};
 const GROUP={small:'6 to 10 guests',mid:'11 to 18 guests',large:'19 to 25 guests'};
 
@@ -112,6 +116,8 @@ function organiserKeyFrom(body){
   if(label===en.toLowerCase()||label===ORGANISER_ID[key].toLowerCase())return key;
  }
  const legacy={
+  'retreat host or teacher':'host',
+  'penyelenggara atau guru retreat':'host',
   'general enquiry':'general',
   'pertanyaan umum':'general',
   'villa partnership':'villa',

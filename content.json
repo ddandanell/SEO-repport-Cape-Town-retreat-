@@ -1,95 +1,95 @@
 [
   {
     "slug": "",
-    "title": "Bali Retreat Planner for Villas & Teams | Retreat Partners",
-    "description": "Retreat Partners is your on-the-ground operational partner in Bali. You lead the retreat. We coordinate chefs, trainers, transport and villa matching for 6 to 25 guests.",
-    "h1": "Custom retreats in Bali.",
-    "cta": "Plan your retreat",
-    "faqTitle": "Questions before you plan a villa retreat",
+    "title": "Bali Retreat Operations Center & Planner | Retreat Partners",
+    "description": "Bali's white-label retreat operations center for company, mastermind, yoga, fitness and private groups. Dedicated PM, villas, food, cars, gear and budgets.",
+    "h1": "Your Bali retreat, run from start to finish.",
+    "cta": "Build your retreat brief",
+    "faqTitle": "Questions before you book Bali retreat operations",
     "intro": [
-      "You lead the retreat. We are your on-the-ground operational partner in Bali, with a project manager for every booking.",
-      "You lead the retreat and bring your group. We are your on-the-ground operational partner in Bali, coordinating chefs, trainers, transport, on-site support and villa matching when you still need a location.",
-      "From Canggu and Ubud to Uluwatu and Sanur, we support private-villa retreats for 6 to 25 guests. Your project manager holds the plan. Our Bali operations team coordinates specialist partners for meals, movement, transport and the house."
+      "Retreat Partners is your white-label retreat operations center in Bali. We organize company, mastermind, yoga, fitness, health and private group retreats from start to finish under your brand.",
+      "You bring the group and lead the room. Our Denpasar operations team handles every practical layer on the island: finding the right Bali villa, arranging cars and airport transfers, coordinating private chef meals and rest, supplying laptops, AV, mats or equipment, and putting a dedicated project manager on site from first arrival to final pack-down.",
+      "We do not ask to put our name on your retreat. We work under you, report clearly at every stage, and build the strongest operational package that fits your food budget, staff budget and total target spend across Canggu, Pererenan, Seminyak, Ubud, Uluwatu, Sanur and Nusa Dua."
     ],
     "sections": [
       {
-        "title": "Why a private villa works so well in Bali",
+        "title": "How we inspect every Bali retreat villa before you commit",
         "blocks": [
           {
             "type": "p",
-            "text": "A private villa gives your group one house for the stay. Bedrooms, a shaded pavilion and a dining table can sit a short walk apart."
+            "text": "One private villa lets your group sleep, eat, train, meet and rest inside a single property. That saves hours lost to Bali traffic and keeps everyone connected between sessions."
           },
           {
             "type": "p",
-            "text": "That helps when you lead the retreat. Two colleagues can stay at the table to finish a conversation, without moving the group to another venue."
-          },
-          {
-            "type": "p",
-            "text": "When we walk a property with your host, we check four practical conditions before we talk about the programme:"
+            "text": "Whether you bring a booked villa or ask us to match one, our operations team checks four real conditions on site before locking the schedule:"
           },
           {
             "type": "ul",
             "items": [
-              "**Morning shade.** Where can the whole group move between 7 and 9.30 am? A pretty lawn at 7 can be harsh by 9.",
-              "**Room for quiet.** Which bedroom wings face the lawn, and how does sound carry from the terrace?",
-              "**A dry route.** The floor under a roof has to stay dry, and people need a safe way to reach it, including steps that turn slick when rain blows in.",
-              "**Space to live.** Mats, blocks and training equipment need a storage spot so the living room goes back to being a living room between sessions."
+              "**Shade and climate.** Where can 6 to 25 people train, practice yoga or hold a workshop at 7 am and again at 2 pm? A lawn that looks calm at sunrise can be unusable under midday glare.",
+              "**Sound and privacy.** Which bedrooms face the pavilion, how loud is the passing lane, and is there an enclosed room for confidential company or mastermind sessions?",
+              "**Wet-weather route.** Where does the group move when Bali rain hits? We verify dry covered floors, roof overhangs and stone steps that turn slick when wet.",
+              "**Storage, power and gear.** Where do mats, weights, laptops, screens, extension leads and luggage stay out of sight so the house still feels like home between sessions?"
             ]
+          },
+          {
+            "type": "p",
+            "text": "Every inspection goes into a short written report with photos and timing notes, so you know what fits before guests fly in."
           }
         ]
       },
       {
-        "title": "Bali retreat planning services for three kinds of hosts",
+        "title": "One Bali operations center for every type of retreat group",
         "blocks": [
           {
             "type": "p",
-            "text": "Start with who is leading the retreat. You bring the group. We coordinate the Bali operations around the way you want to work."
+            "text": "Retreat Partners works behind the scenes for any organizer who needs one accountable team in Bali to run the whole operation from arrival to departure."
           },
           {
             "type": "h3",
-            "text": "Villa managers and estate owners"
+            "text": "Villa managers, estates and travel agencies"
           },
           {
             "type": "p",
-            "text": "A guest wants to add two wellness mornings to a seven-night booking. Your concierge can offer our [villa wellness packages in Bali](/villa-partners/) under your property name."
+            "text": "Turn guest enquiries into full-service stays under your own property or agency name. Our [white-label Bali villa retreat operations](/villa-partners/) cover staff, food, equipment, concierge handovers and net wholesale or commission terms."
           },
           {
             "type": "h3",
-            "text": "Companies and leadership teams"
+            "text": "Companies, leadership teams and masterminds"
           },
           {
             "type": "p",
-            "text": "Our [private-villa corporate retreats in Bali](/corporate-retreats/) give 6 to 25 colleagues a place to meet, depending on the property. Your own organiser gets to take part."
+            "text": "Our [Bali corporate and mastermind retreats](/corporate-retreats/) keep strategy meetings, breakouts, Wi-Fi, laptops, AV, cars, meals and movement in one private estate, with itemized reporting for leadership or finance approval."
           },
           {
             "type": "h3",
-            "text": "Families, friends and milestone stays"
+            "text": "Yoga, fitness, health and private groups"
           },
           {
             "type": "p",
-            "text": "Our [private wellness retreats at your villa](/private-wellness-retreats/) can be a single day in the middle of a holiday or a few mornings across a week."
+            "text": "Host [yoga, fitness, health and private villa retreats in Bali](/private-wellness-retreats/) with shaded practice areas, coaches, recovery windows, dietary meals and airport transfers organized around your group's pace."
           }
         ]
       },
       {
-        "title": "Who handles retreat operations in Bali?",
+        "title": "First on site, last to leave: how our Bali operations run",
         "blocks": [
           {
             "type": "p",
-            "text": "Your project manager turns the brief into one clear day plan. We coordinate on-site support, trainers, chefs and transport so guest activities, staff movements and villa spaces stay in step. You remain the host."
+            "text": "You stay the leader of your retreat. Retreat Partners operates underneath your brand as the team that makes every moving part work on time. Each booking has one named project manager backed by our Denpasar desk."
           },
           {
             "type": "ol",
             "items": [
-              "**Walk through the villa.** We review the floor plan, power access, lawn dimensions, pavilion capacity and house rules with your host or head butler.",
-              "**Leave room between activities.** See where we make time for showers, workshops, swimming and an afternoon break in a [sample in-villa wellness day](/programmes/).",
-              "**Agree the people.** [Meet the Bali retreat operations team](/our-team/) and see what we look for in a coach or facilitator.",
-              "**Plan arrivals and departures.** We allow for road conditions, check equipment before use and agree when staff can remove it without interrupting the next session."
+              "**Budget-first calculation.** Share your target total spend or separate limits for food, staff, transport and gear. We calculate practical options and send one itemized plan showing what is included and what is extra.",
+              "**Full ground setup.** We match a villa if needed, arrange cars and airport transfers, coordinate private chefs, book coaches or facilitators, and source equipment including laptops, screens, speakers, mats and portable training gear.",
+              "**Written reporting and alignment.** Before arrival you receive the villa check, day-by-day run sheet, dietary list and contact directory. During the retreat your project manager posts concise daily updates. Review every element in our [Bali retreat logistics, food, cars and gear guide](/programmes/).",
+              "**On-site execution from start to close.** We arrive first to verify dry floors, power, food timing and room resets. We stay until the last car leaves and the villa is returned in order. [Meet our Bali project managers and operations team](/our-team/)."
             ]
           },
           {
             "type": "p",
-            "text": "Take a simple request for yoga and a workshop on the same terrace. Your host needs to know where the furniture can go and how long it takes to put it back."
+            "text": "Need an extra car at short notice, a replacement laptop, a quieter room for a call, or a menu adjusted for allergies? Your project manager handles it on the island so you never leave the room to chase vendors."
           },
           {
             "type": "h3",
@@ -97,418 +97,413 @@
           },
           {
             "type": "p",
-            "text": "Movement sessions are led by [PersonalFitness.id personal trainers](https://www.personalfitness.id/), who bring private yoga, Pilates and strength training in Bali to your villa. Meals are prepared by [myCHEF](https://mychef.id/), a private chef and catering team that coordinates with the villa kitchen."
+            "text": "Movement, yoga, Pilates and strength sessions run with [PersonalFitness.id personal trainers](https://www.personalfitness.id/), delivering qualified coaches straight to your villa. Group meals, dietary plans and kitchen coordination run with [myCHEF](https://mychef.id/), a private chef and catering team in Bali."
           }
         ]
       },
       {
-        "title": "Choosing an area for your stay",
+        "title": "We know Bali: matching the right area to your group",
         "blocks": [
           {
             "type": "p",
-            "text": "Two villas a few streets apart can offer very different conditions. Send a property link, even if you only have a shortlist. We'll discuss what to check before you decide."
+            "text": "Two villas ten minutes apart in Bali can mean completely different traffic, lane access, noise and wind. Send a shortlist or ask us to match a location based on how your group moves."
           },
           {
             "type": "ul",
             "items": [
-              "**Uluwatu and the Bukit.** Ocean-facing terraces suit evening gatherings. Look for a second, sheltered space when the wind picks up along the cliffs. An open deck can be hard to use for a group conversation.",
-              "**Canggu, Pererenan and Seminyak.** Walled courtyards can make excellent small studios. Confirm lane access and delivery windows for equipment, particularly on busy mornings when a narrow lane cannot take a scooter and a van at the same time.",
-              "**Ubud and the central foothills.** A timber pavilion among trees suits a quieter programme. Check the steps between bedroom suites and the garden, especially for guests who prefer level access.",
-              "**Sanur and Nusa Dua.** A broad garden can hold a full team circle."
+              "**Uluwatu and the Bukit.** Cliffside villas work well for founder masterminds, executive dinners and sunset gatherings. We check wind exposure and confirm a sheltered indoor room before booking any group workshop or mat class.",
+              "**Canggu, Pererenan and Seminyak.** Ideal for fitness camps, private friend groups and active offsites close to cafes and beaches. We verify van access on narrow lanes, delivery windows and quiet hours so cars and gear arrive on time.",
+              "**Ubud and the central foothills.** Forest estates and timber pavilions suit yoga, health, deep-work masterminds and recovery retreats. We check stair counts, humidity on timber decks, backup power and realistic airport drive times.",
+              "**Sanur and Nusa Dua.** Broad flat lawns and calm coastal access support larger company groups up to 25 guests and multi-generational families. For gated estates, we pre-clear outside staff, chef vans and gear passes."
             ]
           },
           {
             "type": "p",
-            "text": "For a group flying in from different places, mark the earliest realistic session everyone could attend and the last one before the first departure. Share those times when you send your shortlist."
+            "text": "Tell us your flight arrival times and whether guests want quick beach access or full quiet. We build travel buffers around Bali road conditions so nobody starts a morning session stressed."
           }
         ]
       }
     ],
     "compare": {
-      "title": "Three ways a Bali retreat can be organised",
+      "title": "Compare three ways to run a retreat in Bali",
       "headers": [
         "",
-        "Your retreat, with Retreat Partners operations",
-        "Resort or retreat-centre programme",
-        "Do-it-yourself villa booking"
+        "Retreat Partners operations center",
+        "Resort or fixed retreat center",
+        "Organizing everything yourself"
       ],
       "rows": [
         [
-          "Where it happens",
-          "At the villa you booked, or one we help match",
-          "At the centre's own property",
-          "At your villa"
+          "Branding",
+          "White-label under your own name",
+          "The resort's brand and rules",
+          "Your brand, built manually"
         ],
         [
-          "Who plans it",
-          "You lead the group. Your project manager coordinates Bali operations",
-          "The centre's programme team",
-          "You"
+          "Who handles ops",
+          "Dedicated Bali PM plus Denpasar team",
+          "Resort staff for venue items only",
+          "You chase every vendor"
         ],
         [
-          "Schedule",
-          "Built around your group, flights and the house",
-          "Fixed programme dates",
-          "Depends on each provider"
+          "Retreat types",
+          "Company, mastermind, yoga, fitness, health, private",
+          "Fixed wellness or conference templates",
+          "Limited by what you can manage"
         ],
         [
-          "Movement and meals",
-          "PersonalFitness.id trainers; private chef meals coordinated with the villa kitchen",
-          "Usually part of the centre's package",
-          "Booked separately"
+          "Food & budgets",
+          "Calculated around your food & staff budget with myCHEF",
+          "Rigid per-head resort catering",
+          "Separate quotes and surprise extras"
         ],
         [
-          "Privacy",
-          "Only your group",
-          "Shared with other guests",
-          "Private, if you manage access"
+          "Cars, tech & gear",
+          "Airport transfers, cars, laptops, AV, mats arranged",
+          "Extra hotel AV fees, limited gear",
+          "Booked separately by you"
         ],
         [
-          "Rain plan",
-          "Covered alternative agreed with the villa manager in advance",
-          "Handled by the venue",
-          "Handled by you on the day"
+          "Reporting",
+          "Site check, itemized budget, daily PM updates",
+          "Standard invoice after checkout",
+          "Scattered chats and spreadsheets"
         ],
         [
-          "Accommodation",
-          "Arranged by guests",
-          "Usually bundled",
-          "Booked separately"
+          "On-site presence",
+          "First to arrive, last to leave after pack-down",
+          "Shift-based desk handovers",
+          "You stay on call all day"
+        ],
+        [
+          "Villa & rain plan",
+          "Your villa or matched location plus pre-checked dry room",
+          "On-site rooms shared with other guests",
+          "Improvised if weather turns"
         ]
       ],
-      "note": "Planning a company offsite? See the [sample three-day corporate agenda](/corporate-retreats/#agenda)."
+      "note": "Planning a leadership offsite or mastermind? Check the [sample three-day company and mastermind agenda](/corporate-retreats/#agenda)."
     },
     "sampleDay": {
-      "label": "Sample day, adapted to your villa",
+      "label": "Sample full-ops day at a Bali villa",
       "items": [
         {
-          "time": "07:15",
-          "title": "Quiet setup"
+          "time": "06:45",
+          "title": "PM arrives first"
         },
         {
-          "time": "07:45–08:45",
-          "title": "Yoga and breathwork"
+          "time": "07:30–08:30",
+          "title": "Yoga or fitness"
         },
         {
-          "time": "09:00–10:45",
-          "title": "Morning pause"
+          "time": "08:45–09:45",
+          "title": "Chef breakfast"
         },
         {
-          "time": "10:45–12:00",
-          "title": "Training or workshop"
+          "time": "10:00–12:30",
+          "title": "Session & AV live"
         },
         {
           "time": "12:30–14:30",
-          "title": "Midday rest"
+          "title": "Lunch & real rest"
         },
         {
-          "time": "14:30–16:00",
-          "title": "Optional group session"
+          "time": "14:30–16:30",
+          "title": "Breakouts or trip"
         },
         {
-          "time": "16:30–17:30",
-          "title": "Slow down"
+          "time": "17:00–18:00",
+          "title": "Recovery & reset"
         },
         {
-          "time": "17:45",
-          "title": "Return the space"
+          "time": "21:30",
+          "title": "PM close & report"
         }
       ],
-      "link": "See the full sample day",
+      "link": "See full logistics, food, cars and gear details",
       "href": "/programmes/"
     },
     "scope": {
-      "title": "What's included and how pricing works",
-      "intro": "Every proposal is built around your villa, dates and group, so we quote after a short brief rather than publishing a fixed price.",
+      "title": "Budget-first packages: tell us your numbers",
+      "intro": "Every retreat has different priorities. Instead of forcing one fixed price list, we calculate around the budget you already have and build the best package inside it.",
       "items": [
-        "**Included in a programme:** planning and the day plan, your project manager, the agreed sessions and specialists, and transport, setup and removal of the mats, props and workshop materials listed in the confirmed plan.",
-        "**Arranged by you:** the villa and accommodation. If you have not booked yet, we can help match a villa or location for 6 to 25 guests.",
-        "**Agreed per booking:** private chef meals, extra sessions, and travel to villas outside the main areas, such as Tabanan, Sidemen or East Bali, where we check travel time and any extra costs before confirming.",
-        "**Villa managers:** discuss a net wholesale fee with your own margin, or an agreed commission. [See how villa managers offer a package under their own name](/villa-partners/)."
+        "**Split by real budget lines:** Tell us your food budget, staff and coach budget, transport needs, gear list, or one overall spending cap. We itemize each line clearly so you see what is included and what is optional.",
+        "**Full logistics under one roof:** Villa matching (or working inside a villa you booked), cars and airport transfers, private chef meals, yoga and fitness coaches, laptops, screens, AV, sound, mats, props and on-site crew.",
+        "**Dedicated PM and reporting:** Pre-arrival villa inspection report, confirmed day-by-day run sheet, dietary tracker, vendor schedule, live daily check-ins and post-retreat wrap-up.",
+        "**White-label for agencies and villas:** We stay invisible behind your brand. Discuss a net wholesale fee with your own margin or an agreed commission. [See white-label Bali villa operations](/villa-partners/)."
       ],
-      "outro": "To get a quote, send your area, dates, group size and a villa link if you have one. Every quote shows what is included and what is extra."
+      "outro": "Send your retreat type, dates, guest count and rough budget (even a range). Our Denpasar desk returns a clear breakdown before you spend a dollar."
     },
     "faq": [
       {
-        "q": "Do you rent villas or work in a villa we already have?",
-        "a": "You arrange the accommodation, unless you ask us to help match a villa. You lead the retreat. We coordinate operations there with the host's permission. If you are deciding between properties, we can review the shortlist for group size and covered space before you pay a deposit."
+        "q": "What kind of retreats does Retreat Partners operate in Bali?",
+        "a": "We operate any group retreat in Bali for 6 to 25 guests (with custom checks for larger setups): company offsites, leadership and mastermind retreats, yoga retreats, fitness and strength camps, health and recovery stays, private family or friend gatherings, and white-label packages for villa managers and travel agencies."
       },
       {
-        "q": "How many guests can take part comfortably?",
-        "a": "Most programmes suit 6 to 25 guests. We confirm the number against the space at the villa."
+        "q": "Do you work white-label under our name?",
+        "a": "Yes. We do not need our name on your schedules, welcome guides, signage or guest emails. You stay in front of the group and keep the client relationship. Our project manager and crew operate behind the scenes and follow your brand rules."
       },
       {
-        "q": "What happens if heavy rain arrives mid-session?",
-        "a": "We agree a covered alternative and a route to it with your villa manager. If the surface becomes unsafe, the instructor pauses, changes the activity or moves the group to a dry room."
+        "q": "Can you build a retreat around our food budget and staff budget?",
+        "a": "Yes. Share your target total spend or separate caps for food, staff and coaches, transport, and equipment. We calculate practical combinations with myCHEF, PersonalFitness.id and our local vendors, then send an itemized proposal showing what fits and what is extra."
       },
       {
-        "q": "How early should we start planning?",
-        "a": "Allow four to eight weeks for a multi-day offsite or a peak-season stay. A single wellness day or a villa pilot can sometimes come together in seven to fourteen days, depending on the property and specialist availability."
+        "q": "Can you arrange villas, cars, laptops, AV and extra gear too?",
+        "a": "Yes. Guests can bring a villa they already booked, or ask us to match a suitable Bali property through local villa management partners. We also coordinate airport transfers, cars and drivers, screens, cables, laptops, speakers, microphones, yoga mats, portable gym equipment and quiet call rooms."
+      },
+      {
+        "q": "How do you report progress before and during the retreat?",
+        "a": "Every booking has one dedicated project manager in Denpasar. Before arrival you receive a written villa walkthrough report, itemized budget breakdown and timed run sheet. During the stay you get short daily updates and immediate flags for any weather or schedule shift, followed by a clean closing summary."
       }
     ],
     "closing": {
-      "title": "You lead the retreat. We handle the Bali operations.",
-      "text": "Send your area, dates, group size, and villa link to [plan your retreat with our Bali team](/contact/). If you still need a villa, say so. Your lead replies with the next step, with the operations team ready behind them."
+      "title": "Your name in front. Our Bali team running everything.",
+      "text": "Send your retreat type, dates, guest count and target budget to [build your Bali operational plan](/contact/). Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020) to speak directly with our Denpasar desk."
     }
   },
   {
     "slug": "villa-partners",
-    "title": "Bali Villa Wellness Packages for Managers | Retreat Partners",
-    "description": "Offer villa wellness packages in Bali under your own name. Retreat Partners coordinates yoga, fitness and retreat-day operations inside your villas.",
-    "h1": "Your villa. A full retreat.",
-    "cta": "Talk about your villas",
+    "title": "White-Label Bali Villa Retreat Ops | Retreat Partners",
+    "description": "Offer full-service retreats at your Bali villa under your own brand. Our Denpasar ops team manages staff, food, gear, schedules, reporting and house rules.",
+    "h1": "Your villa brand. Our Bali operations.",
+    "cta": "Request a partner pack",
     "intro": [
-      "Offer a custom retreat at your Bali villa. You keep the guest relationship. We coordinate the operations.",
-      "When a guest asks your concierge for three mornings of training, recovery and dining, a clear reply helps. We prepare the site check, specialist list and day plan so you can answer under your own name.",
-      "Retreat Partners works behind your villa name. You keep the guest relationship. Your project manager holds each booking. Our Bali team coordinates scheduling, instructors and kitchen timing with your resident staff."
+      "Offer company offsites, masterminds, yoga, fitness and private wellness retreats at your Bali villa under your own name. Our Denpasar operations center runs the staff, food, transport, equipment and reporting behind the scenes.",
+      "When a guest or agency asks your concierge for a five-day retreat with private chefs, coaches, cars and meeting tech, you can reply fast with one reliable plan carrying your villa logo. You keep the guest relationship and the margin.",
+      "Our project manager coordinates directly with your head butler and housekeeping team, arrives first before the group wakes, protects your teak and stone finishes, and leaves last after the final equipment check."
     ],
     "sections": [
       {
-        "title": "Retreat services under your villa name",
+        "title": "White-label operations under your villa name",
         "blocks": [
           {
             "type": "p",
-            "text": "Your guest booked a particular house and chose to trust your team. We agree how we'll introduce ourselves before anyone comes through the gate."
+            "text": "Guests booked your villa and trust your hospitality team. We agree exactly how we appear on site before a single driver or instructor enters your gate."
           },
           {
             "type": "ul",
             "items": [
-              "**Your identity.** Use your own property name, design and tone on digital welcome guides, printed villa cards and guest itineraries.",
-              "**Your guest relationship.** We agree who communicates with guests and how changes reach our team.",
-              "**One concierge handover.** Your guest relations lead sends the dates, villa name, headcount and preferred intensity. We return a proposed schedule, specialist responsibilities and a net price for your review.",
-              "**The house comes first.** Your head butler or supervisor helps us choose arrival and departure windows around cleaning, pool maintenance and security. We agree which entrances to use and where personal belongings stay undisturbed."
+              "**Your brand stays in front.** Welcome guides, daily schedules, quotes and guest handovers carry your villa or portfolio name. Retreat Partners stays behind the scenes.",
+              "**Zero guest solicitation.** Our coaches, chefs, drivers and coordinators work strictly through your agreed channel and never pitch outside bookings to your guests.",
+              "**One concierge handover.** Send us the villa link, dates, guest count and rough budget. We return an itemized operational plan, specialist roster and net fee or commission summary.",
+              "**Built around house operations.** Your butler sets service gates, delivery windows, quiet hours and kitchen access so retreat activity supports daily housekeeping and pool maintenance."
             ]
           }
         ]
       },
       {
-        "title": "Wellness services for villa managers",
+        "title": "Retreat services your villa can sell immediately",
         "blocks": [
           {
             "type": "p",
-            "text": "A guest comparing two properties may find it easier to picture a stay when the offer describes an actual morning."
+            "text": "Clear, ready-to-quote options help your reservations desk close higher-value group stays during both peak and shoulder months."
           },
           {
             "type": "ol",
             "items": [
-              "**Arrival morning.** Offer gentle mobility and guided breathing after a long flight.",
-              "**A full day at the villa.** You can [see how an in-villa wellness day runs inside your property](/programmes/). Guests move between the terrace, pool and afternoon workshop, with optional private chef service timed around the sessions. For families, friends or couples booking the villa themselves, see our [private wellness retreats for villa guests](/private-wellness-retreats/).",
-              "**Three or five mornings.** A longer stay allows a different focus each day. Alternate yoga and personal training, and leave afternoons open for excursions the concierge has already arranged.",
-              "**Midweek team stays.** A three-night booking can make use of quieter dates. A covered meeting space, reliable internet and seating for the whole group are particularly useful for [hosting executive offsites and corporate retreats in Bali villas](/corporate-retreats/)."
+              "**Arrival reset and welcome dinner.** Gentle mobility after long flights, airport car transfers and a coordinated first-evening meal.",
+              "**Full in-villa retreat days.** Yoga, fitness coaching, recovery time and dietary meals timed around the house. Explore our [Bali retreat logistics, food, cars and gear guide](/programmes/) or [private, yoga and fitness retreat options](/private-wellness-retreats/).",
+              "**Multi-day company and mastermind stays.** Turn quieter midweek windows into revenue with [Bali corporate and mastermind retreats](/corporate-retreats/) complete with meeting setups, laptops, AV, breakout seating and dedicated PM reporting.",
+              "**Budget-matched custom packages.** Whether the guest has a tight food-and-staff cap or wants full private-chef dining and daily excursions, we calculate options inside their exact budget."
             ]
           },
           {
             "type": "p",
-            "text": "Before you add any package to a booking page, we agree what the guest price includes. Your finance team can compare the net operating cost with the selling price and allow for its own staff time."
-          },
-          {
-            "type": "p",
-            "text": "Consider two different uses of the same villa. A family of six asks for two early classes."
-          },
-          {
-            "type": "p",
-            "text": "When a guest asks to add two more people, the first question is whether everyone still fits inside if it rains. Only then do we check the additional instructor time, equipment and revised price."
+            "text": "Before anything goes onto your booking page or PDF brochure, your team approves what is included, what counts as an extra, and how taxes, deposits and cancellations work."
           }
         ]
       },
       {
-        "title": "Villa retreat management across a Bali portfolio",
+        "title": "Operational control and reporting across your portfolio",
         "blocks": [
           {
             "type": "p",
-            "text": "A cliffside terrace in Uluwatu may have a long uninterrupted view and very little level floor. A garden estate in Ubud may have room for everyone outside but only a small covered lounge. The same approach guides our [Bali retreat planning and on-site operations](/) for villa managers, companies and private groups."
+            "text": "A cliffside estate in Uluwatu faces wind and narrow steps. A walled villa in Pererenan needs timed scooter-lane deliveries. The same field discipline anchors our [Bali retreat operations center](/) across every property we support."
           },
           {
             "type": "ul",
             "items": [
-              "**Usable area.** Measure the clear deck, lawn and indoor floor after allowing for fixed sofas, columns and access to the pool. Leave room for an instructor to move around the group.",
-              "**Sun and rain.** Look at the same terrace at 7.30 am and 4.30 pm. Record fan clearance, sun angles, glare, and where water can reach the floor under the eaves.",
-              "**Finishes and furniture.** Choose non-marking pads and equipment suited to limestone and teak. Your villa manager decides whether furniture can move and how to protect custom upholstery.",
-              "**On-site responsibility.** A [dedicated project manager and our Bali operations team](/our-team/) coordinate travel time, gate access, quiet hours and setup. Guests receive one clear point of contact through the channel you choose."
+              "**Usable space audit.** We measure flat floor space after accounting for sofas, columns and pool clearance so you never oversell a lawn or pavilion.",
+              "**Surface and finish protection.** Non-marking pads under gym gear, footwear rules agreed in advance and butler sign-off before moving any custom furniture.",
+              "**Wet-weather backup.** Every proposal maps a covered indoor alternative and dry walking path before the guest arrives.",
+              "**Dedicated PM and reporting.** [Your assigned Bali project manager](/our-team/) documents pre-arrival checks, daily vendor arrivals, budget tracking and post-stay property condition notes for your records."
             ]
           }
         ]
       },
       {
-        "title": "How a villa pilot works",
+        "title": "How to launch a single-villa pilot",
         "blocks": [
           {
             "type": "p",
-            "text": "You can start with one stay and extend to two to five flagship properties once the team is comfortable."
+            "text": "Test our operations on one flagship property first, then roll out the same clean system across your wider portfolio once your staff are comfortable."
           },
           {
             "type": "ol",
             "items": [
-              "**Review the properties.** Send two or three representative layouts. We match each to a half-day, full-day or multi-morning format and identify questions for a walkthrough.",
-              "**Build a rate card.** We draft guest-facing copy, recommend what to photograph and outline the net fee. Confirm taxes, deposits, cancellation dates, optional equipment and who collects payment before quoting.",
-              "**Brief the concierge.** In a thirty-minute walkthrough, practise the questions guests actually ask: which villa and dates, how many people want to take part, and whether the group prefers a gentle morning, an active session or a day together.",
-              "**Run the first stay.** We check the room with your manager before and after the programme."
+              "**Share 1 to 3 property layouts.** Send public links, bedroom counts and floor plans. We confirm which retreat types (corporate, mastermind, yoga, fitness, health or private) fit best.",
+              "**Agree net wholesale or commission terms.** We prepare forwardable white-label copy, itemized example budgets and clear payment responsibilities.",
+              "**Brief your concierge and butler.** A short 30-minute call covers the exact questions guests ask, access gates and who approves last-minute changes.",
+              "**Run and report on the first stay.** We walk the property with your manager before the group arrives and after pack-down, then share a debrief to refine future stays."
             ]
           },
           {
             "type": "p",
-            "text": "At the end of a trial, look at enquiries as well as completed bookings. Change one part of the offer at the next property and compare the response. When you're ready to try a property, [request a partner pack](/contact/) with the number of homes you manage and the villa you'd like to start with."
+            "text": "Ready to turn inquiries into profitable retreat bookings? [Request a white-label partner pack](/contact/) with your portfolio size and first test villa."
           }
         ]
       }
     ],
     "faq": [
       {
-        "q": "Do we need a spa room or a gym?",
-        "a": "No. A shaded pavilion, dry terrace or level garden can work. We confirm the appropriate equipment and arrange delivery and removal of mats, props and portable training gear."
+        "q": "Does our villa need a dedicated gym or yoga shala?",
+        "a": "No. A shaded veranda, flat garden or covered living pavilion works well. We bring clean mats, blocks, portable training gear, laptops or AV equipment as needed and clear everything away after each session."
       },
       {
-        "q": "How do you handle practitioner checks and liability?",
-        "a": "We review qualifications, practical delivery and conduct with the team. Ask for the responsibilities and applicable cover for the proposed activities in writing."
+        "q": "How do you protect our brand and guest relationship?",
+        "a": "We operate strictly white-label. All guest-facing schedules and briefings carry your name, communication routes through your chosen contact, and our crew follows a clear non-solicitation rule."
       },
       {
-        "q": "Can guests change a package after check-in?",
-        "a": "Send the request through your concierge. We check availability and site restrictions, then confirm any revised timing or fee in writing before proceeding. Pre-arrival enquiries generally leave more options open."
+        "q": "How are net pricing and commission handled?",
+        "a": "Choose a net wholesale operating fee where you add your own margin, or an agreed commission structure. Every quote breaks down food, staff, transport, gear and management lines on one consolidated invoice."
       },
       {
-        "q": "How are commercial terms structured?",
-        "a": "Discuss a net wholesale fee with your own margin, or an agreed commission arrangement. Ask about a consolidated invoice, payment dates and example calculations for the pilot. We document the arrangement you choose."
+        "q": "Can we adjust the package for guests with a fixed budget?",
+        "a": "Yes. Share the guest's spending limit across food, coaching, transport or the full stay. We calculate realistic options and highlight optional extras before you quote them."
       }
     ],
     "closing": {
-      "title": "Pick one villa. Run the first pilot.",
-      "text": "To [talk with our Bali team about a partner pack](/contact/), tell us how many homes you manage and which property you want to test first. Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020), or write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry) to book a walkthrough."
+      "title": "Keep the credit. Let our Bali ops team run it.",
+      "text": "Send your portfolio size and one villa link to [request a white-label partner pack](/contact/). Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020) or email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry)."
     }
   },
   {
     "slug": "corporate-retreats",
-    "title": "Corporate Retreats in Bali at Your Villa | Retreat Partners",
-    "description": "Plan a company retreat in Bali inside a private villa. You lead the team. We coordinate workshops, movement, meals, transport and on-site logistics.",
-    "h1": "Bring your team to Bali.",
-    "cta": "Plan a team retreat",
+    "title": "Bali Corporate & Mastermind Retreats | Retreat Partners",
+    "description": "Run company offsites and mastermind retreats in private Bali villas. Dedicated PM, AV, laptops, cars, chefs, daily reporting and budget-fit packages.",
+    "h1": "Company & mastermind retreats in Bali.",
+    "cta": "Plan your team or mastermind",
     "intro": [
-      "Bring your team together in a Bali villa. You lead the offsite. We coordinate every operational detail.",
-      "You lead the offsite and bring your team. A private villa keeps meetings, meals and rest in one house, so the day does not depend on repeated road transfers.",
-      "Retreat Partners is your on-the-ground operational partner. We coordinate facilitators, private chefs, movement coaches, transport and villa staff around your agenda for 6 to 25 colleagues."
+      "Bring your company team, leadership board or mastermind group to a private villa in Bali. You lead the conversations and decisions. Our Denpasar operations team runs every logistical detail underneath your brand.",
+      "A single private estate keeps strategy sessions, private calls, chef meals, movement breaks and rest inside one property. Nobody burns two hours in Bali traffic trying to reach a hotel conference room.",
+      "We organize cars and airport transfers, backup Wi-Fi checks, screens, laptops and AV gear, dietary meals with myCHEF, morning fitness with PersonalFitness.id, daily written reporting and itemized budgets built around your approval limits."
     ],
     "sections": [
       {
-        "title": "What a villa brings to a company retreat in Bali",
+        "title": "Built for executive focus, privacy and real work",
         "blocks": [
           {
             "type": "p",
-            "text": "Start with the decision you need to make. If the group is setting a budget, you may need a room with doors and a screen everyone can see."
+            "text": "Strong strategy offsites and masterminds depend on practical details that most travel blogs ignore. Before we lock a villa, we verify the working setup with your organizer."
           },
           {
             "type": "ul",
             "items": [
-              "**Privacy for sensitive topics.** Check who can hear a discussion from the service path and adjacent rooms. For board or personnel matters, plan a closed room and agree staff access during the session.",
-              "**A short route to a break.** A ninety-minute workshop can end with ten minutes in the garden. A nearby shaded balé gives colleagues a change of scene without moving the whole group by road.",
-              "**Space for parallel work.** A courtyard bench, library, sunken lounge or shaded veranda can each host a pair. Agree a way to signal when everyone should come back to the main table.",
-              "**An evening without another appointment.** Finish formal work while there's still daylight. Let the team choose a swim, a private conversation, or quiet time in their rooms."
+              "**Acoustic privacy and closed rooms.** Confidential board numbers, founder hot-seats and personnel talks need doors that shut, separate from service paths and passing scooter noise.",
+              "**Tech, laptops, AV and backup power.** Need a projector, large screen, whiteboard, microphones, extra monitors, adapter kits or loaner laptops? Tell us what to source and test before day one.",
+              "**Fast breakout spaces.** Shaded verandas, sunken lounges and library rooms let pairs split off and reconvene at one table in minutes.",
+              "**Group routing and quiet recovery.** Airport pickups, staggered dinner cars and protected rest windows help executives stay sharp across multi-day agendas."
             ]
           },
           {
             "type": "p",
-            "text": "For [partnered luxury estates and villa management portfolios](/villa-partners/), we can discuss checks with the manager before the booking is final. Ask about bedrooms, internet coverage in the meeting room, backup power and sheltered capacity."
-          },
-          {
-            "type": "p",
-            "text": "For a distributed team, ask the person joining remotely to take part in a short connection test. A beautiful open pavilion can pick up everything from a pool pump to a passing scooter."
+            "text": "Through our [partnered Bali villa portfolios](/villa-partners/), we check internet speeds, power stability and covered seating before you pay a deposit. Remote participants get a live connection test ahead of arrival."
           }
         ]
       },
       {
-        "title": "A three-day Bali team offsite",
+        "title": "Sample three-day corporate and mastermind agenda",
         "blocks": [
           {
             "type": "p",
-            "text": "This example assumes twelve people and one villa with a covered meeting space. All times are local."
+            "text": "This template fits 12 founders or colleagues in one private Bali villa with an enclosed meeting room. All times are WITA (UTC+8)."
           },
           {
             "type": "h3",
-            "text": "Day one · Arrive and set the question"
+            "text": "Day one · Arrive, set up and align"
           },
           {
             "type": "ul",
             "items": [
-              "**2 pm · Afternoon check-in.** Agree room assignments with the host before the first arrival. Share a single meeting point and let colleagues settle in while the on-site lead checks the terrace.",
-              "**4.30 pm · Ease into the stay.** An optional mobility and breathing session on the shaded deck gives people coming off flights a gentle way to join the group.",
-              "**6 pm · Open the discussion.** Your team lead has thirty minutes on the veranda to name the decision the team needs to make. Ask everyone to bring one question to tomorrow's workshop.",
-              "**7.30 pm · Dinner without an agenda.** Keep the first evening light so late arrivals can join without walking into a working session they missed."
+              "**10:00 · PM pre-arrival check.** Our project manager arrives first to verify room maps, AV, laptop chargers, Wi-Fi speed, cold drinks and wet-weather layouts before the first airport car lands.",
+              "**14:00 · Airport transfers and check-in.** Staggered cars bring guests straight from Ngurah Rai Airport. Bags go to rooms while refreshments wait on the veranda.",
+              "**16:30 · Optional reset session.** Low-impact mobility or breathwork clears flight stiffness without forcing intense workouts.",
+              "**18:00 · Opening roundtable.** You frame the goals for the retreat while our crew keeps service quiet and phones out of sight.",
+              "**19:30 · Welcome dinner.** Relaxed private chef table coordinated with dietary notes so late flyers join smoothly."
             ]
           },
           {
             "type": "h3",
-            "text": "Day two · Focus and collaboration"
+            "text": "Day two · Deep sessions and group momentum"
           },
           {
             "type": "ul",
             "items": [
-              "**7.30 am · Movement by choice.** Offer terrace yoga or a low-impact conditioning session on the lawn. Colleagues can join the group later for the first work block.",
-              "**9.30 am · Strategy workshop.** Reserve two and a half hours in the cool main pavilion. Check the screen and flipcharts before the start.",
-              "**12.30 pm · Lunch and time outside.** Our private chef partners can coordinate lunch before a ninety-minute break for swimming, reading or a quiet walk in pairs.",
-              "**2.30 pm · Work in smaller groups.** Give each group a different constraint and ask them to solve the same problem. A facilitator brings everyone back to compare approaches. You can [review our full-day in-villa wellness programme structure](/programmes/#team-building) for additional options.",
-              "**5.30 pm · Close the working day.** A guided stretch marks the end of the facilitated sessions. Keep the evening free for the team."
+              "**07:15 · Morning movement by choice.** Strength training on the lawn or slow yoga on the shaded deck, timed so everyone showers comfortably before work begins.",
+              "**09:30 · Main strategy or mastermind block.** Two and a half hours in the enclosed air-conditioned room with tested AV, screens, flipcharts and coffee refills on cue.",
+              "**12:30 · Chef lunch and real rest.** High-energy balanced lunch followed by a 90-minute break for pool time, calls or quiet rest.",
+              "**14:30 · Breakouts or facilitated challenge.** Split into small groups across covered areas, or add a structured team session from our [Bali retreat logistics and schedule options](/programmes/#team-building).",
+              "**18:30 · Sunset dinner and PM daily report.** Private dinner on site or a reserved car convoy out, plus a concise evening recap sent to your organizer covering next-day timing and budget status."
             ]
           },
           {
             "type": "h3",
-            "text": "Day three · Decisions and departures"
+            "text": "Day three · Decisions, wrap-up and departures"
           },
           {
             "type": "ul",
             "items": [
-              "**7.30 am · A quiet start.** Offer guided breathing and mobility on the lawn while the planning team checks luggage storage and departure windows.",
-              "**9.30 am · The next ninety days.** Put each agreed decision on a single sheet with an owner, a date and the next action. Set the first remote check-in before leaving the room.",
-              "**Noon · Close together.** Where checkout allows, gather for lunch before staggered departures. Confirm transfer arrangements separately and leave a buffer for airport traffic.",
-              "**After lunch · Clear the house.** Agree when bags can wait in a side room so the last workshop doesn't collide with housekeeping and the first airport run."
+              "**07:30 · Optional walk or stretch.** Light morning start while our operations team confirms checkout storage and driver arrival slots.",
+              "**09:30 · Action plan and commitments.** Final whiteboard session turning three days of work into owners, dates and next steps.",
+              "**12:00 · Closing lunch and staggered cars.** Luggage waits in a side room while departing guests leave with realistic Bali airport traffic buffers.",
+              "**17:00 · Final handover and report.** Our project manager completes the villa inspection, reconciles any extras against budget and sends your post-retreat wrap-up."
             ]
           }
         ]
       },
       {
-        "title": "Two ways to shape the agenda",
+        "title": "Two formats built around your group size and goal",
         "blocks": [
           {
             "type": "p",
-            "text": "An eight-person board needs a different balance of conversation and activity from a regional team meeting after a busy quarter."
+            "text": "An eight-founder mastermind asks for a different rhythm than a 22-person regional team offsite."
           },
           {
             "type": "h3",
-            "text": "An executive retreat in Bali for five to ten leaders"
+            "text": "Founder masterminds and executive boards (6 to 12 guests)"
           },
           {
             "type": "p",
-            "text": "Prioritise single-occupancy suites, an enclosed meeting space and time between difficult decisions. A quiet room for one-to-one conversations may be worth more than a second workshop."
+            "text": "Priority goes to private suites, strict NDA discretion, soundproof hot-seat rooms, reliable AV/recording setups, tailored meals and effortless car dispatch for private dinners."
           },
           {
             "type": "h3",
-            "text": "A corporate wellness retreat in Bali for 8 to 25 colleagues"
+            "text": "Company offsites and team retreats (10 to 25 colleagues)"
           },
           {
             "type": "p",
-            "text": "Shift the emphasis towards optional yoga, posture and desk-mobility sessions, shared problem-solving, and screen-free afternoons. Ask people in advance which activities they'd enjoy."
+            "text": "Balance clear morning strategy blocks with inclusive movement, collaborative challenges, shared long-table meals and open afternoons. Optional roles let every colleague contribute regardless of fitness level."
           },
           {
             "type": "p",
-            "text": "Some teams need both formats. A leadership group might use the first afternoon to settle priorities before colleagues arrive the following morning."
-          },
-          {
-            "type": "p",
-            "text": "If you appoint an external facilitator, tell us where their role ends. Your leadership team might want someone to guide the opening discussion, then leave the room while you set budgets."
+            "text": "Many groups combine both: founders meet one day early, then the wider team arrives for days two to four."
           }
         ]
       },
       {
-        "title": "Your corporate retreat planner in Bali",
+        "title": "Reporting, budgets and finance-ready coordination",
         "blocks": [
           {
             "type": "p",
-            "text": "With [your own project manager and our Bali operations team supporting your offsite](/our-team/), you can set the practical boundaries before asking leadership to sign off. We can prepare one clear summary for the approver."
+            "text": "Our [Denpasar project managers and ops crew](/our-team/) specialize in keeping stakeholders informed with zero chasing across group chats."
           },
           {
             "type": "ul",
             "items": [
-              "**Villa review.** We check seating, power, acoustic separation and the usable floor area under cover. Confirm whether the company needs to supply any specialist technology.",
-              "**Inclusive participation.** Agree low-impact activities, seated roles and alternatives in advance. A facilitator can privately discuss access requirements without asking colleagues to disclose personal information in front of the team.",
-              "**Budget and invoicing.** Request an itemised group proposal covering management, facilitators, coaches, equipment and agreed service. Clarify optional extras, taxes, accommodation, transfers, cancellation dates, and whether one invoice can cover the operating programme.",
-              "**On-the-day contact.** Name the person who can change a start time if a flight slips, so the facilitator and villa manager aren't waiting on a group chat."
+              "**Budget-first quoting.** Give us your food budget, staff and facilitator budget, transport cap or total budget. We model options and deliver one itemized proposal for internal sign-off.",
+              "**Clear invoicing and extras tracking.** Consolidated operating quotes clarify what is included, optional add-ons, taxes, cancellation dates and payment schedules.",
+              "**White-label experience.** Host under your company or mastermind community brand. Guest welcome docs, itineraries and airport signs carry your name.",
+              "**Single point of command.** One named project manager handles flight delays, extra laptop or adapter runs, dietary swaps and rain moves in real time."
             ]
           }
         ]
@@ -516,559 +511,508 @@
     ],
     "faq": [
       {
-        "q": "Which group sizes work best?",
-        "a": "Most company retreats suit 6 to 25 colleagues. We check sleeping space and meeting space separately, and we can help match a villa if you have not booked one yet."
+        "q": "Can you source laptops, monitors, projectors, speakers and whiteboards?",
+        "a": "Yes. Share your technical checklist when sending your brief. We arrange screens, HDMI/USB-C adapters, flipcharts, microphones, speakers, backup internet options and loaner laptops where needed, and test everything before your group arrives."
       },
       {
-        "q": "Can colleagues join without fitness experience?",
-        "a": "Yes. Instructors offer a choice of effort levels. A seated planning role in a team challenge lets someone contribute without taking part in a physical task."
+        "q": "Can we keep our mastermind or company brand on everything?",
+        "a": "Yes. We operate white-label behind your organization. Airport greeting signs, printed schedules, digital guest packs and on-site introductions carry your name."
       },
       {
-        "q": "What happens to outdoor activities when it rains?",
-        "a": "We check the covered room during planning and choose an activity that can move inside. If the floor is slippery, we may run a table-based challenge while the terrace dries."
+        "q": "How do you handle strict corporate or mastermind budgets?",
+        "a": "Tell us your target total budget or per-category limits for food, staff, transport and gear. We calculate the strongest package inside those figures and flag every optional extra before approval."
       },
       {
-        "q": "Can you work at a villa we've already booked?",
-        "a": "Yes, subject to the host's permission. Share the property link, dates and villa contact so we can agree arrival times, workshop layout and equipment access directly."
+        "q": "Do you handle NDAs and high-privacy executive stays?",
+        "a": "Yes. Mention confidentiality requirements before booking so the relevant parties can review NDA terms. We restrict photography, location sharing and staff access during sensitive working blocks."
       }
     ],
     "closing": {
-      "title": "Share a clear Bali plan with your team.",
-      "text": "To [request a team proposal](/contact/), send your target month, headcount, villa area, and the outcome that matters most. Every quote shows what is included and what is extra."
+      "title": "Give leadership one clean plan and budget.",
+      "text": "Send your dates, headcount, tech needs and target budget to [request a company or mastermind quote](/contact/). We reply fast from Denpasar with one itemized breakdown."
     }
   },
   {
     "slug": "private-wellness-retreats",
-    "title": "Private Wellness Retreats in Bali Villas | Retreat Partners",
-    "description": "Plan a private wellness retreat in a Bali villa. You lead your group. We coordinate yoga, training, meals and quiet hours at the house, or help match one if needed.",
-    "h1": "Your people. Your villa.",
-    "cta": "Plan a private retreat",
+    "title": "Private, Yoga & Fitness Retreats Bali | Retreat Partners",
+    "description": "On-the-ground Bali operations for yoga, fitness, health and private group retreats. Villa matching, chefs, coaches, cars, equipment and clear budgets.",
+    "h1": "Yoga, fitness & private retreats in Bali.",
+    "cta": "Plan your group retreat",
     "intro": [
-      "A custom villa retreat in Bali, just for your group. You lead it. Our project manager and team coordinate the details.",
-      "You lead the retreat for your own group. A shaded morning session, a shared meal and an open afternoon can all stay inside the villa, with no other guests on the programme.",
-      "We support single-day or multi-morning wellness retreats for 6 to 25 friends or family members. You lead the group. Your project manager and our Bali operations team coordinate the day at the villa you booked, or at one we help match."
+      "Run a yoga retreat, fitness camp, health reset or private group stay in a Bali villa while we operate every moving part behind the scenes. You lead your people. Our team handles the villa, food, transport, coaches, equipment and daily schedule.",
+      "Retreat teachers, gym owners and private hosts trust our Denpasar operations center because we arrive first to check shade, floors and food timing, stay through the last cleanup, and report clearly against your budget.",
+      "Working with a fixed food budget or staff budget? Share your numbers and guest count (6 to 25 people). We build the strongest practical schedule inside your spend."
     ],
     "sections": [
       {
-        "title": "A private villa retreat in Bali at your own pace",
+        "title": "Designed for real movement, health and rest in Bali",
         "blocks": [
           {
             "type": "p",
-            "text": "After a yoga class, your group can stay in the same house. The pool, the rooms and the next meal are close by."
-          },
-          {
-            "type": "p",
-            "text": "In a walled courtyard in Seminyak, a morning stretch might fit in the space between the lounge and the garden. We start with the places you actually want to spend time."
+            "text": "Yoga, fitness and health groups depend on practical ground conditions that listing photos rarely show. We check how the villa actually functions from 6 am to sunset."
           },
           {
             "type": "ul",
             "items": [
-              "**Stay close.** The instructor comes to you. A morning session can finish in time for the beach or an excursion without a second drive through Canggu or Ubud traffic.",
-              "**Choose the level.** One guest may want a strength circuit and another a slow Hatha practice. We can discuss different start times, a second instructor, or a single session with several options.",
-              "**Keep the villa yours.** We arrange clean mats, blocks, straps and any portable training gear needed, then clear them away. We check where to leave shoes and equipment so people can still pass easily.",
-              "**Let the household carry on.** By [working with your villa manager on access, cleaning and pool hours](/villa-partners/), we can agree those windows ahead of time. You won't need to meet every instructor at the gate."
+              "**Shade, airflow and floor grip.** Timber pavilions and stone decks behave very differently under Bali humidity and morning sun. We verify safe, shaded space for every mat and squat rack.",
+              "**Equipment delivered and cleared.** Clean yoga mats, cork blocks, straps, bolsters, resistance bands, kettlebells and portable recovery gear arrive before sessions and disappear afterward so living areas stay relaxed.",
+              "**Real recovery built into the day.** Good retreats alternate output with quiet rest. We time pool hours, shade breaks, massage introductions and calm dinners so guests actually recharge.",
+              "**Allergies and dietary precision.** Plant-based, gluten-free, high-protein or dairy-free menus run directly through myCHEF and the resident kitchen, timed to finish right after training."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "If you need us to coordinate directly with a villa manager you already booked, our [white-label villa operations team](/villa-partners/) handles access gates, cleaning schedules and house rules politely ahead of arrival."
+          }
+        ]
+      },
+      {
+        "title": "Four group styles we run across Bali",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tell us what kind of retreat you are hosting and how hands-on you want to be. We adapt staffing, food, cars and pacing to fit."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Yoga and mindfulness retreats.** Hatha, Vinyasa, Yin, restorative practice and breathwork led by you or supplemented by vetted Bali teachers. Quiet mornings, herbal hydration, healthy meals and dry-weather backups.",
+              "**Fitness and strength camps.** Structured conditioning on flat lawns or covered decks with PersonalFitness.id support, portable gear, post-workout protein meals and ice/recovery planning.",
+              "**Health and restorative weeks.** Slower daily flow combining mobility, sleep-friendly dinner timing, anti-inflammatory or plant-based menus, beach or waterfall trips and gentle pacing.",
+              "**Private friend, family and milestone stays.** Birthdays, anniversaries and multi-generational reunions with mixed activity levels, private chef dinners, airport cars and zero vendor chasing for the host."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Still deciding which Bali neighborhood fits your group? We help match properties across Ubud, Canggu, Pererenan, Seminyak, Uluwatu, Sanur and Nusa Dua."
+          }
+        ]
+      },
+      {
+        "title": "White-label host support and clear reporting",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When paying retreat clients fly to Bali under your name, every hiccup hits your brand. Our [Bali project managers and operations crew](/our-team/) keep you informed while protecting your guest relationship."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Behind-the-scenes posture.** Guest itineraries, welcome notes and airport greetings carry your studio, coach or personal host name.",
+              "**Budget breakdowns before you sell seats.** Lock your expected food budget, staff and coach cost, airport transfers and equipment spend in writing before opening guest registration.",
+              "**First there, last to leave.** Your project manager confirms driver pickups, chef prep, mats and sound before guests wake, and stays until the venue is cleared at night.",
+              "**Simple updates.** Get concise daily confirmations so you spend your energy teaching, coaching and connecting instead of answering WhatsApp logistics."
             ]
           }
         ]
       },
       {
-        "title": "Planning a private group retreat in Bali",
+        "title": "One full day or a multi-day retreat stay",
         "blocks": [
           {
             "type": "p",
-            "text": "A birthday, a reunion, a family week and a few days as a couple call for different plans. Start by choosing the moment you want to share."
-          },
-          {
-            "type": "ul",
-            "items": [
-              "**Birthdays and anniversaries.** At a villa in Uluwatu or Pererenan, begin with a Vinyasa class beside the garden. Offer an optional circuit on the lawn while the air is cool.",
-              "**Several generations together.** Try a veranda session with standing and seated mobility options. A parent and an adult child can take part side by side.",
-              "**Solo stays and couples.** Use three consecutive mornings in Ubud or Sanur to build a practice gradually.",
-              "**Friends staying in the same house.** Agree one shared morning and leave the rest of the day loose, so a late breakfast or a beach plan doesn't collide with the only session everyone meant to attend."
-            ]
-          },
-          {
-            "type": "p",
-            "text": "If some friends are staying elsewhere, ask the host about visitors and daytime limits before inviting them. A villa that sleeps eight may have different rules for outside guests."
-          }
-        ]
-      },
-      {
-        "title": "The details that make a private retreat in Bali feel private",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Privacy begins with small decisions. Does the teacher enter through the main courtyard or a side path?"
-          },
-          {
-            "type": "p",
-            "text": "Our [experienced coaches, yoga teachers and operations leads](/our-team/) agree how you'd like to be guided. You can ask for a demonstration without hands-on adjustments, choose a less demanding variation, or spend the last few minutes resting."
-          },
-          {
-            "type": "p",
-            "text": "When you'd like to eat together, our private chef partners can arrange a light breakfast or shared lunch with the resident kitchen team, timed around your plans."
-          },
-          {
-            "type": "p",
-            "text": "Consider an anniversary shared with friends. A couple may want their first hour together before a group class at ten."
-          },
-          {
-            "type": "p",
-            "text": "The end of a session deserves the same care. If the terrace is also your favourite reading spot, tell us which chairs should go back where."
-          }
-        ]
-      },
-      {
-        "title": "One day or several mornings?",
-        "blocks": [
-          {
-            "type": "p",
-            "text": "Our in-villa wellness programmes in Bali can fit around check-in dates and existing reservations. Look through a [sample in-villa wellness day itinerary](/programmes/#nutrition) and consider how much of the rest of your trip you want to leave open."
+            "text": "Compare timing structures in our [full Bali retreat logistics and sample day guide](/programmes/#nutrition) before picking dates."
           },
           {
             "type": "h3",
-            "text": "One full day together"
+            "text": "Single intensive day"
           },
           {
             "type": "p",
-            "text": "This works well during a five- or seven-night stay when everyone can protect one date. Begin with terrace yoga or guided breathing."
-          },
-          {
-            "type": "p",
-            "text": "If guests arrive on different flights, pick a date after the last arrival. You'll have time to settle in before sharing a full day, with fewer changes to the day plan."
+            "text": "Ideal during a family holiday or studio trip when everyone protects one full day inside the villa: morning session, chef breakfast, midday rest, optional second workout or workshop, and a sunset dinner."
           },
           {
             "type": "h3",
-            "text": "Three to five mornings"
+            "text": "Three to seven day retreats"
           },
           {
             "type": "p",
-            "text": "Choose a 7.30 or 8.30 am start on selected days, depending on your villa and instructor availability. Alternate yoga, mat Pilates, personal training and guided mobility. Finish by late morning so the afternoon belongs to you."
-          },
-          {
-            "type": "p",
-            "text": "A gap between sessions can be useful if you've planned a long day out. We can discuss a gentler final morning when guests still have to pack."
-          },
-          {
-            "type": "p",
-            "text": "For a simple way to decide, ask everyone to mark the hours they'd most like to spend together. If you have one date in common, use it for a full day."
+            "text": "We sequence alternating intensity days, scheduled recovery windows, off-site Bali excursions with private cars, arrival and departure transfers, and full daily kitchen coordination around your teaching plan."
           }
         ]
       }
     ],
     "faq": [
       {
-        "q": "Can we use a villa booked through Airbnb or an agent?",
-        "a": "Yes, with permission. Share the listing and dates. We'll help confirm the host's rules for outside practitioners, visitors and equipment before agreeing a programme."
+        "q": "Can we teach our own yoga or fitness sessions and just hire you for operations?",
+        "a": "Yes. Many teachers, gyms and coaches lead their own classes and hire Retreat Partners purely as their Bali operations center for villa matching, food, cars, airport transfers, gear, local assistant staff and daily project management."
       },
       {
-        "q": "How much space do we need?",
-        "a": "Allow roughly three square metres of usable space per person as an initial guide for mat sessions. The layout, type of movement, clearances and covered alternative matter. Photos or a floor plan help us assess the actual space."
+        "q": "Can you also provide local trainers, chefs and wellness practitioners?",
+        "a": "Yes. PersonalFitness.id covers personal training, yoga, Pilates, strength and mobility. myCHEF manages private chef meals and dietary menus. Additional practitioners are briefed and scheduled through your project manager."
       },
       {
-        "q": "Does the whole group follow the same workout?",
-        "a": "No. Teachers can offer different levels in one session. If preferences are far apart, we can discuss separate slots for gentle yoga and personal training."
+        "q": "What if guests have mixed fitness levels or injuries?",
+        "a": "Instructors offer scaled variations in every session and optional gentler slots. Please keep specific medical details out of your first enquiry; your project manager will coordinate adaptations privately once booked."
       },
       {
-        "q": "What if our flights or plans change?",
-        "a": "Message your project manager as soon as you know. We'll check which sessions can move and explain the notice period and any costs before confirming a change."
+        "q": "How do you estimate food and staff budgets for our retreat?",
+        "a": "Tell us how many meals per day, dietary goals, paying guests, host/staff headcount and your target budget. We send an itemized calculation separating food, coaching/staff, transport and gear so you can protect your retreat margin."
       }
     ],
     "closing": {
-      "title": "You lead the week. We coordinate the logistics.",
-      "text": "To [plan your private retreat](/contact/), share your villa area, who is joining, and whether you want one full day or several mornings. If you have not booked a villa yet, we can help match one."
+      "title": "Lead your guests. Leave Bali logistics to us.",
+      "text": "Tell us your group type (yoga, fitness, health or private), guest count, dates and budget targets to [get a tailored Bali retreat plan](/contact/)."
     }
   },
   {
     "slug": "programmes",
-    "title": "In-Villa Wellness Days in Bali Villas | Retreat Partners",
-    "description": "Plan an in-villa wellness day in Bali for 6 to 25 guests. You lead the group. We coordinate yoga, fitness, team sessions, meals and poolside recovery.",
-    "h1": "Made around your group.",
-    "cta": "Plan my retreat day",
+    "title": "Bali Retreat Logistics, Food, Cars & Gear | Retreat Partners",
+    "description": "End-to-end Bali retreat logistics: villa checks, cars, airport transfers, private chef meals, trainers, laptops, AV, recovery and daily PM reporting.",
+    "h1": "Places, food, cars & gear in one plan.",
+    "cta": "Build your logistics brief",
     "intro": [
-      "Made for 6 to 25 guests. You lead the day. We coordinate wellness, chefs and island logistics.",
-      "Each in-villa day is planned around your property: movement, rest and meals, timed to the rooms and outdoor space you actually have.",
-      "You lead the day. Your project manager keeps yoga, training, rest and kitchen service in step with the villa team, from first setup to pack-down."
+      "Everything a group retreat needs in Bali, coordinated from one Denpasar operations center. Villas, airport cars, local transport, private chefs, coaches, laptops, screens, AV, mats, recovery time and on-site staff all run off one written schedule.",
+      "Tell us what you already have booked and what is missing. Whether you need full start-to-finish operations or specific gaps filled inside your budget, our project manager builds one realistic daily flow.",
+      "We arrive before the first guest wakes, manage every handover quietly, adapt to Bali weather or traffic, and report back clearly until pack-down is done."
     ],
     "sections": [
       {
-        "title": "A sample day on the property",
+        "title": "A sample full-operations day in a Bali villa",
         "blocks": [
           {
             "type": "p",
-            "text": "The sample day below shows how a day could unfold at a villa with a pool terrace, a flat lawn and a covered living area. It includes time for the team to arrive and leave."
+            "text": "This example shows how movement, work, food, transport, rest and staff handovers fit together without crowding the house or rushing guests."
           },
           {
             "type": "ul",
             "items": [
-              "**07:15 · Quiet setup.** The coordinator meets the host at the agreed entrance. We check that the floor is dry, leave a clear route between bedrooms and arrange the equipment before guests arrive.",
-              "**07:45–08:45 · Yoga and breathwork.** Begin with joint mobility, a few unhurried standing movements and guided breathing. The teacher demonstrates options for guests who prefer a chair or a quieter start.",
-              "**09:00–10:45 · A morning pause.** Give people time to change, swim or read on the veranda. Anyone who skipped the early session can join the group here without having to catch up.",
-              "**10:45–12:00 · Training or a workshop.** Choose a strength session on the lawn if there's enough shade. A small group can use the cooler living pavilion for a practical workshop on focus or mobility instead.",
-              "**12:30–14:30 · Midday rest.** After lunch, leave the shaded pavilion and pool area free. The on-site lead checks the afternoon space while guests have time to themselves.",
-              "**14:30–16:00 · Optional group session.** Try a facilitated problem-solving task in small groups. We can bring the same materials to a sheltered table if afternoon showers arrive.",
-              "**16:30–17:30 · Slow down.** A guided stretch and quiet relaxation offer a different pace after the afternoon activity. We check the lawn again for damp patches before moving outside.",
-              "**17:45 · Return the space.** We collect mats, blocks and workshop materials, restore the furniture with your host and check that the terrace is clear for the evening."
+              "**06:45 · First on site.** Your project manager arrives with setup crew, inspects dry floors, power sockets, shade angles and Wi-Fi, and greets incoming coaches or kitchen staff at the service gate.",
+              "**07:30–08:30 · Morning yoga or fitness.** Mats, blocks, resistance gear and cold water are placed in advance. Scaled options support beginners and experienced guests together.",
+              "**08:45–09:45 · Chef breakfast and briefing.** myCHEF serves dietary-matched plates right on cue while gear is packed out of sight and the next room is prepared.",
+              "**10:00–12:15 · Working block, mastermind or clinic.** Laptops, screens, adapters, whiteboards or training props are tested live. Remote call links are checked before guests sit down.",
+              "**12:30–14:30 · Lunch and real rest.** Midday recovery block with shaded pool time, quiet reading or off-site spa transfers, zero rushing between appointments.",
+              "**14:30–16:30 · Group activity or excursion.** Private cars wait at the agreed pickup window for coastal trips, market tours or team workshops, backed by a dry indoor alternative if rain arrives.",
+              "**17:00–18:00 · Recovery and evening reset.** Gentle stretch, breathwork or sauna/ice coordination if included, followed by dinner table setup.",
+              "**21:30 · Last to leave and daily report.** Crew clears remaining gear, checks the house with villa staff and sends your organizer a concise recap plus tomorrow's confirmed run sheet."
             ]
           }
         ]
       },
       {
-        "title": "What you can include",
+        "title": "Every operational layer we cover on the island",
         "blocks": [
           {
             "type": "p",
-            "text": "Meet [the Bali team coordinating each session](/our-team/). Their advice helps us choose a suitable activity for the group, the surface underfoot and the time of day."
+            "text": "Pick only the layers you need or hand over the whole operation. Our [Bali operations team and project managers](/our-team/) coordinate specialists and vendors under one plan and one budget sheet."
           },
           {
             "type": "h3",
-            "text": "Private yoga at a Bali villa"
+            "text": "Yoga, breathwork and recovery setups"
           },
           {
             "type": "p",
-            "text": "For a steady start, ask about Hatha, with time to explore each position and watch a demonstration. Vinyasa links movements into a more continuous sequence."
-          },
-          {
-            "type": "p",
-            "text": "Before a class on a timber pavilion, the teacher checks mat spacing, overhead fans and glare. We arrange clean mats, cork blocks and straps for the practice you choose."
+            "text": "Hatha, Vinyasa, Yin, restorative yoga, breathwork and mobility run on shaded decks or lawns with clean mats, cork blocks, straps and bolsters delivered and removed daily. We protect quiet zones near bedrooms and keep a covered rain room ready."
           },
           {
             "type": "h3",
-            "text": "Group fitness in Bali"
+            "text": "Fitness, strength gear and portable setups"
           },
           {
             "type": "p",
-            "text": "On a level lawn a coach can set up a small circuit with resistance bands, portable kettlebells and bodyweight exercises. Planned pauses allow time for water and shade."
-          },
-          {
-            "type": "p",
-            "text": "Mat Pilates or a mobility workshop can work particularly well on a more compact terrace."
+            "text": "Working with PersonalFitness.id, we run group conditioning, strength circuits, Pilates and mobility labs with portable weights, bands, benches and protective flooring mats suited to limestone and teak surfaces."
           },
           {
             "type": "h3",
-            "text": "Team building in Bali"
+            "text": "Cars, tech, laptops, AV and group activities"
           },
           {
             "type": "p",
-            "text": "Imagine two groups each holding half the information needed to arrange a set of objects. One group can describe the pattern but cannot touch the pieces."
-          },
-          {
-            "type": "p",
-            "text": "This activity works across two garden tables or with a seated group under cover. A facilitator can connect the exercise to a team's actual handovers at work."
+            "text": "Need airport transfers, daily cars and drivers, projectors, large monitors, loaner laptops, microphones, speakers, whiteboards or team-building facilitators? We source, test, transport and pack down every item on one schedule."
           },
           {
             "type": "h3",
-            "text": "Retreat meal planning in Bali"
+            "text": "Food budgets, private chefs and dietary catering"
           },
           {
             "type": "p",
-            "text": "Where meals are part of your booking, our private chef partners coordinate a light breakfast and shared lunch with the villa team. We agree service times around movement and allow time before the next active session."
-          },
-          {
-            "type": "p",
-            "text": "We also check how the table will be used. If the same long table needs to hold workshop materials in the afternoon, the planner agrees a clear handover with the facilitator and villa supervisor."
+            "text": "With myCHEF, we plan breakfasts, lunches, snacks, welcome dinners and farewell feasts around your exact food budget. Plant-based, vegetarian, gluten-free, high-protein and allergy-safe menus are tracked per guest and timed around sessions."
           }
         ]
       },
       {
-        "title": "How the villa changes the programme",
+        "title": "Matching logistics to each Bali neighborhood",
         "blocks": [
           {
             "type": "p",
-            "text": "Before finalising the schedule we check the covered area with your manager. We need enough clear space for the group to reach it, and enough dry floor for the proposed session once everyone is inside."
+            "text": "Before finalizing equipment trucks, car sizes or start times, we verify real access on the ground in Bali."
           },
           {
             "type": "ul",
             "items": [
-              "**Compact Canggu and Seminyak villas.** Split a larger group into shorter sessions or use the living area with the doors open. Bands and mat work need less room than a travelling circuit.",
-              "**Garden estates in Uluwatu, Sanur and Nusa Dua.** A flat lawn can suit a group of up to 25 guests. We check shade, ground conditions and distance from quiet rooms before setting the limit.",
-              "**Ubud valley pavilions.** Timber can become slippery in humid weather. A dry indoor space gives us another option for a seated breathing session while showers pass.",
-              "**Cliff terraces on the Bukit.** The view is often the reason you booked, but wind and a narrow floor can rule out a full mat class."
+              "**Canggu, Berawa, Pererenan and Seminyak.** Tight villa lanes dictate van size and morning delivery windows. We time gear drops and airport pickups outside peak traffic bottlenecks.",
+              "**Ubud and central valleys.** Higher rainfall and hillside steps require covered session plans, non-slip checks and extra buffer time for cars heading to and from South Bali.",
+              "**Uluwatu and the Bukit.** Coastal wind shapes tenting, microphones and outdoor dining layouts. We verify generator backup and indoor backup seating before locking dinners or workshops.",
+              "**Sanur and Nusa Dua.** Wider roads and flat estate lawns support larger 19 to 25 guest retreats, smooth coach vans and multi-zone setups."
             ]
           },
           {
             "type": "p",
-            "text": "Consider a group of twelve in a villa with a covered room that holds only six mats. If the important thing is starting together, a seated session may suit the room better."
-          },
-          {
-            "type": "p",
-            "text": "The same principle applies when the villa has more space than you need. A small group can feel lost on a wide lawn."
+            "text": "Whenever a villa has limited indoor capacity during heavy rain, we tell you upfront and propose a realistic layout adjustment instead of hoping the forecast holds."
           }
         ]
       }
     ],
     "faq": [
       {
-        "q": "Do we supply mats, blocks or training gear?",
-        "a": "We arrange transport, setup, cleaning and removal for the equipment and workshop materials listed in the confirmed day plan. Tell us if you prefer to bring your own mat."
+        "q": "If we need random essentials like a laptop, cables, cars or extra chairs, can you get them?",
+        "a": "Yes. Send us your list. Our Denpasar operations center sources laptops, monitors, adapters, whiteboards, speakers, lighting, extra seating, cars with drivers, ice baths, mats and group supplies on the island so you deal with one team."
       },
       {
-        "q": "Can we book just a morning?",
-        "a": "Yes. For example, try yoga at 7.30 am, a break on the terrace and a second mobility or conditioning session at 10 am. We agree the finish time around your next plans."
+        "q": "Can we hire just specific logistics (food, cars, gear, PM) without fitness classes?",
+        "a": "Yes, for any full retreat or group stay involving coordination. If you only need a single standalone private chef dinner with no retreat planning, ask us for a direct introduction to myCHEF."
       },
       {
-        "q": "What if someone has a knee, back or shoulder injury?",
-        "a": "Ask the planner for a private conversation about adaptations. Please leave health details out of the initial message. Participation is optional. Anyone unsure whether an activity is appropriate should speak with a qualified healthcare professional first."
+        "q": "How do you manage Bali traffic and airport transfers?",
+        "a": "We map each guest's flight arrival and departure, choose the right vehicle size for the villa lane, and build realistic road buffers so groups never miss check-in, meals or workshops."
       },
       {
-        "q": "Can I book a private chef without a programme?",
-        "a": "If you only need private dining, ask us for an introduction to a private chef team. Our own work covers villa activities and retreat coordination."
+        "q": "How do we track spend across food, staff and transport?",
+        "a": "Every quote breaks costs into clear categories before booking. During the retreat your project manager logs approved extras in writing so your final reconciliation matches expectations."
       }
     ],
     "closing": {
-      "title": "Plan one clear day at your villa.",
-      "text": "To [get a day plan for your dates](/contact/), tell us your guest count, villa area, and which part of the day you want to leave open."
+      "title": "One schedule. One team. Everything handled in Bali.",
+      "text": "Send your wishlist of places, food, cars, gear and sessions to [build your Bali logistics brief](/contact/). We calculate what fits your budget and reply with one clear plan."
     }
   },
   {
     "slug": "our-team",
-    "title": "Our Bali Retreat Planning Team & Roles | Retreat Partners",
-    "description": "Meet the Retreat Partners team in Bali. You lead the retreat. Every booking gets a project manager, and we coordinate yoga, fitness, chefs, transport and villa support.",
-    "h1": "We love this work.",
-    "cta": "Talk to the team",
+    "title": "Bali Retreat Project Managers & Ops Team | Retreat Partners",
+    "description": "Meet your Denpasar retreat operations team. Dedicated project managers arrive first, leave last, report clearly, and coordinate chefs, coaches and drivers.",
+    "h1": "First on site. Last to leave.",
+    "cta": "Talk to our Bali team",
     "intro": [
-      "We are on the ground in Bali. You lead the retreat. Every booking gets its own project manager and team.",
-      "A calm retreat is prepared before guests arrive. We inspect the villa, check shade and power, brief every specialist, and work with your resident house team.",
-      "Our team works in English and Indonesian from Panjer, Denpasar. We coordinate private-villa operations across Canggu, Pererenan, Seminyak, Ubud, Uluwatu, Sanur and Nusa Dua."
+      "Retreat Partners is a hands-on operations team based in Denpasar, Bali. Every retreat gets one named project manager backed by vetted local specialists, drivers, chefs, coaches and setup crew.",
+      "We do not disappear after sending a quote. We inspect the villa first, arrive before your guests wake, coordinate every vendor under your brand, send clean written reports, and stay until pack-down is finished.",
+      "Our team works in English and Indonesian (WITA / UTC+8) across Canggu, Pererenan, Seminyak, Ubud, Uluwatu, Sanur and Nusa Dua."
     ],
     "sections": [
       {
-        "title": "One lead for your programme",
+        "title": "Who runs your retreat behind the scenes",
         "blocks": [
           {
             "type": "p",
-            "text": "At Retreat Partners, one Bali-based lead stays with the brief from the first property review to the final handover, backed by our on-site operations team. We share that person's name with you and with the villa host before the stay. You remain the host of the retreat. This applies to [villa wellness packages](/villa-partners/), [company offsites](/corporate-retreats/) and [private wellness retreats](/private-wellness-retreats/)."
+            "text": "One accountable Bali lead owns your brief from first site check through final wrap-up report across [villa partner stays](/villa-partners/), [corporate and mastermind retreats](/corporate-retreats/) and [private, yoga and fitness groups](/private-wellness-retreats/)."
           },
           {
             "type": "p",
-            "text": "The mix of specialists depends on what the group wants to do. A quiet morning may need a smaller on-site roster. A three-day gathering draws on our wider operations team, trainers and kitchen partners. Here is how we divide the work."
+            "text": "The crew size scales to match your budget and guest count. Here are the roles our operations center coordinates:"
           },
           {
             "type": "h3",
-            "text": "Your project manager"
+            "text": "Dedicated project manager and reporting lead"
           },
           {
             "type": "p",
-            "text": "Your project manager is accountable for the day plan, with our operations team behind them. They review the usable space on the lawn, deck and covered pavilion, check the route from the gate, and build in time for traffic."
-          },
-          {
-            "type": "p",
-            "text": "On the day, the planner keeps the schedule up to date and handles changes with the people involved. You can reach the Bali team on [+62 896-7407-2020](tel:+6289674072020) or [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). Look at [how our daily in-villa programmes run](/programmes/) to see how the timing of a morning class can affect the rest of the household."
+            "text": "Your single point of command in Bali. They run the villa walkthrough, manage the itemized budget sheet, verify deliveries and cars, post concise daily status reports, adjust fast when rain or flight delays hit, and close out the stay with the host."
           },
           {
             "type": "h3",
-            "text": "Yoga and mindfulness teachers"
+            "text": "Yoga, mindfulness and health instructors"
           },
           {
             "type": "p",
-            "text": "Teaching a group of four to sixteen people on a garden balé calls for clear directions and attention to the people at the edges of the class. Teachers demonstrate movements in English, explain how to use props, and make room for guests who want to sit out a sequence."
-          },
-          {
-            "type": "p",
-            "text": "Tell us if you prefer Hatha, Vinyasa, Yin, restorative practice or a session focused on breathing. We match the brief to the teacher's training and discuss the style of instruction you enjoy."
+            "text": "Experienced English-speaking teachers covering Hatha, Vinyasa, Yin, restorative sessions and breathwork. They adapt cues for mixed groups, set up clean props and respect villa privacy rules."
           },
           {
             "type": "h3",
-            "text": "Strength, Pilates and mobility coaches"
+            "text": "Fitness, Pilates and strength coaches"
           },
           {
             "type": "p",
-            "text": "A coach looks at the ground before choosing an exercise. If there's a slope, a low ceiling or a patch of direct sun, a movement that works in a studio may need to change."
+            "text": "Through PersonalFitness.id, coaches plan sessions around real grass, stone or deck surfaces, heat exposure and recovery time so workouts stay effective and safe."
           },
           {
             "type": "h3",
-            "text": "Group facilitators"
+            "text": "Mastermind and team-building facilitators"
           },
           {
             "type": "p",
-            "text": "For a company gathering, the facilitator asks what the group wants to settle before leaving the villa. They can lead a collaborative exercise, organise smaller discussions, or help bring the ideas back to one table."
+            "text": "When requested, facilitators support structured workshops, small-group breakouts and practical problem-solving sessions designed to match your agenda without stealing the spotlight from your host."
           },
           {
             "type": "h3",
-            "text": "Private chef partners"
+            "text": "Private chefs, drivers, tech and logistics crew"
           },
           {
             "type": "p",
-            "text": "For programmes that include dining, the kitchen lead coordinates service and clearing times with the villa staff."
+            "text": "myCHEF manages dietary meal prep and kitchen handovers. Vetted drivers cover airport pickups and island routing. Setup staff transport, test and clear laptops, AV, screens, mats, weights and extra furniture."
           }
         ]
       },
       {
-        "title": "How we select and brief the team",
+        "title": "How we report, verify and protect your standards",
         "blocks": [
           {
             "type": "p",
-            "text": "A private home has its own expectations about dress, access and discretion. Practitioners who enter the villa follow these standards, and your project manager is responsible for briefing them before arrival."
+            "text": "Running a retreat for paying clients, executives or a luxury villa means details cannot live in scattered text messages. Every person entering your venue follows clear operational rules."
           },
           {
             "type": "ul",
             "items": [
-              "**Qualifications and practice.** We review relevant training, practical teaching and English communication for guest-facing roles.",
-              "**Travel and timing.** A drive leaving Denpasar for Canggu, Ubud or Uluwatu can vary considerably.",
-              "**Care for the property.** The host sets footwear and furniture rules. We check equipment surfaces, protect timber and stone under training gear, and ask before moving anything that belongs to the household.",
-              "**Discretion.** Private addresses, photographs and guest conversations stay out of promotional material unless specifically authorised. Practitioners don't solicit guests for personal bookings. Villa partners choose how we introduce the team.",
-              "**Cover for unexpected changes.** Our team checks options for a replacement if a specialist becomes unavailable. If a comparable substitute cannot reach the property in time, your planner discusses the available alternatives with you."
+              "**Written reporting discipline.** Pre-arrival site notes, itemized budget tracker, daily morning/evening run-sheet updates and final wrap-up reconciliation keep everyone aligned.",
+              "**First arrival, final check.** Your PM opens setup before guests wake and closes the venue with the butler after gear, cars and trash are cleared.",
+              "**White-label discretion.** Private addresses, client identities and executive talks stay confidential. No photos or social posts without explicit permission, and zero guest solicitation.",
+              "**Vetted backup coverage.** Before your retreat begins, we map backup options for drivers, AV gear, chefs or instructors in case of illness, traffic or equipment faults.",
+              "**Respect for budgets.** Nothing extra gets added to your bill without written approval from your named decision maker."
             ]
           }
         ]
       },
       {
-        "title": "Working alongside the people who know the house",
+        "title": "Working smoothly alongside resident villa staff",
         "blocks": [
           {
             "type": "p",
-            "text": "The head butler may know that the garden sprinkler reaches the lower deck. A housekeeper knows which route avoids the room where a guest is resting."
+            "text": "Housekeepers, security guards and head butlers know their property better than anyone: when sprinklers run, which gate fits a van, and which bedroom sits near the kitchen."
           },
           {
             "type": "p",
-            "text": "Before arrival, we agree access to power, kitchen boundaries, pool treatment times and neighbourhood quiet hours. During the day, staff can raise a change with one designated lead."
+            "text": "We brief them before day one on setup routes, power loads, quiet hours and kitchen windows. During the retreat, staff talk to one calm project manager instead of five conflicting vendors."
           },
           {
             "type": "p",
-            "text": "At the end of the visit, we walk the areas we used with the host, account for equipment and confirm what needs to be ready for the evening."
-          },
-          {
-            "type": "p",
-            "text": "A small change can involve several people. Imagine the garden team needs the lawn until nine."
+            "text": "Before leaving on the final day, we walk every used space with the host to confirm furniture, stone floors, pool decks and equipment are back in order. See how this looks hour by hour in our [sample Bali operations day](/programmes/)."
           }
         ]
       }
     ],
     "faq": [
       {
-        "q": "Where is the team based?",
-        "a": "Our planning office is at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia. We coordinate visits to villas in Canggu, Pererenan, Seminyak, Sanur, Nusa Dua, Uluwatu and Ubud. Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020), or email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). Exact access and travel timing depend on the address."
+        "q": "Where is Retreat Partners located?",
+        "a": "Our operations office is at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia. Call or WhatsApp +62 896-7407-2020 or email hello@retreatpartners.id. We coordinate retreats across South, West, East and Central Bali."
       },
       {
-        "q": "Will we know who is coming to our villa?",
-        "a": "Yes. Before the stay we share the name of your Bali-based lead. Behind them sits our operations team, with session leads named on the confirmed day plan. We reply in English and Indonesian."
+        "q": "Who will be our main point of contact?",
+        "a": "You get one named Bali project manager before arrival, shared with both you and your villa manager. They work directly in English and Indonesian and lead the team behind the scenes."
       },
       {
-        "q": "Can our group work in English?",
-        "a": "We plan guest-facing sessions in English for international groups, including visitors from Australia and Singapore. Tell us about other language needs when you enquire so we can check availability."
+        "q": "What kind of reporting do we actually receive?",
+        "a": "You receive four clear touchpoints: a pre-arrival villa walkthrough summary, an itemized budget breakdown (food, staff, transport, gear), concise daily run-of-show updates during the stay, and a closing reconciliation note after pack-down."
       },
       {
-        "q": "How do you protect privacy for executive or high-profile guests?",
-        "a": "We agree who may enter each space, restrict photography and location sharing, and arrange quiet periods for private discussions. If you need an NDA, raise it before booking so the relevant parties can review the terms."
+        "q": "Can you work under NDAs for founders, executives or public figures?",
+        "a": "Yes. Flag privacy or NDA requirements during scoping so we confirm terms in writing, restrict photography and limit staff access during closed sessions."
       }
     ],
     "closing": {
-      "title": "Talk with the Bali team supporting your retreat.",
-      "text": "You can [talk directly to our planning team](/contact/), call or WhatsApp [+62 896-7407-2020](tel:+6289674072020), or email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). Share the roles you need, your resident staff setup, and any privacy rules. You lead the retreat. Once prepared, you get the name of the project manager holding your brief, backed by our operations team."
+      "title": "Meet the team running your next Bali retreat.",
+      "text": "Speak directly with our Denpasar desk on [+62 896-7407-2020](tel:+6289674072020), email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry), or [send your retreat brief](/contact/) to meet your project manager."
     }
   },
   {
     "slug": "contact",
-    "title": "Plan a Retreat or Villa Partnership | Retreat Partners Bali",
-    "description": "Contact Retreat Partners in Denpasar. You lead the retreat. We coordinate Bali operations, villa matching and a clear quote. English and Indonesian support.",
-    "h1": "Tell us what you want.",
-    "cta": "Send a message",
+    "title": "Bali Retreat Budget & Operations Quote | Retreat Partners",
+    "description": "Share your food budget, staff budget, group size and dates in Bali. Get an itemized operational quote from our Denpasar team in English or Indonesian.",
+    "h1": "Share your budget. We build the plan.",
+    "cta": "Send your retreat brief",
     "intro": [
-      "Tell us the retreat you want to lead. Talk with our Bali team in English or Indonesian.",
-      "You lead the retreat and bring your group. Retreat Partners is your on-the-ground operational partner in Bali. We coordinate chefs, trainers, transport, and on-site support. If you have not booked a villa yet, we can help match a location for 6 to 25 guests.",
-      "Our Bali team replies in English or Indonesian with realistic timing, a clear plan, and no guesswork. Every quote shows what's included and what's extra."
+      "Tell us what kind of retreat you are running in Bali, how many guests are coming, and the budget you want to hit. Our Denpasar operations center calculates the best package across food, staff, transport, gear and villa options.",
+      "We reply in English or Indonesian on WITA (UTC+8, matching Singapore and Perth). Send as much or as little as you know right now; rough ranges are enough for us to map what is realistic.",
+      "Every quote clearly shows what is included, what is optional, and how our project manager will run and report on the stay under your brand."
     ],
     "sections": [
       {
-        "title": "What to include in your inquiry",
+        "title": "What to share so we can calculate your package",
         "blocks": [
           {
             "type": "p",
-            "text": "Our Retreat Partners Bali phone and WhatsApp number is [+62 896-7407-2020](tel:+6289674072020). You can also email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). We work on Bali time, WITA or UTC+8. That's the same time as Singapore and Perth. Sydney and Melbourne are two or three hours ahead, depending on daylight saving."
+            "text": "Reach our Bali desk on [+62 896-7407-2020](tel:+6289674072020) (phone or WhatsApp) or [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). Sharing paying guests, hosts/staff needing meals or beds, already-booked items, and target budgets helps us quote accurately on the first reply."
           },
           {
             "type": "p",
-            "text": "Start with the information you know. Paying guests, hosts or staff who also need beds or meals, what's already booked, dates, and any spending limit help us reply with one clear total. Every quote shows what's included and what's extra. If you have not booked a villa yet, say so. We work with villa management companies across Bali and can help match a space for 6 to 25 guests."
+            "text": "Normally you already know parts of your budget, such as a food budget per person, a staff and coach cap, or one total spending limit. Put those numbers in the brief so we design around reality instead of guessing."
           },
           {
             "type": "h3",
-            "text": "Villa managers, concierges and estate owners"
+            "text": "Villa managers, estates and travel agencies"
           },
           {
             "type": "p",
-            "text": "If you'd like to [review villa wellness packages under your own name](/villa-partners/), it helps to know if a guest is waiting for a reply, or if you're planning what to offer next season."
+            "text": "Planning [white-label villa wellness or retreat packages](/villa-partners/)? Tell us:"
           },
           {
             "type": "ul",
             "items": [
-              "How many villas do you manage, and where are they? Pick one or two representative properties if your collection spans several areas.",
-              "How many bedrooms are there? Describe the lawn, shaded balé or enclosed living room you would use for a group. Note any restrictions on external staff.",
-              "Would you like a programme carrying your brand, a joint introduction to our team, or a proposal for a guest who has already checked in?",
-              "Who on your side can approve a net fee and a privacy arrangement, so the first reply doesn't stall in an internal thread?"
+              "How many properties you manage, their Bali area and bedroom counts.",
+              "Whether you have a live guest inquiry waiting or want a seasonal rate card.",
+              "If you prefer net wholesale pricing (adding your margin) or commission terms.",
+              "Who signs off on house rules, white-label branding and privacy terms."
             ]
           },
           {
             "type": "p",
-            "text": "**Example.** We manage three five-bedroom villas in Pererenan. One has a long covered deck. We'd like to test a morning session for eight guests in May and see how our concierge would quote it."
+            "text": "**Example.** We manage four 5-bedroom villas in Pererenan and need a white-label partner for company offsites and yoga weeks under our brand, with clear net food and staffing costs."
           },
           {
             "type": "h3",
-            "text": "Companies, chiefs of staff and team organisers"
+            "text": "Companies, chiefs of staff and mastermind organizers"
           },
           {
             "type": "p",
-            "text": "To [explore corporate retreat planning in Bali](/corporate-retreats/), tell us what you need to get out of the time together."
+            "text": "Organizing a [Bali company offsite or mastermind retreat](/corporate-retreats/)? Include:"
           },
           {
             "type": "ul",
             "items": [
-              "Share your preferred dates or month and an approximate number of colleagues. Mention any fixed arrival or checkout times that could affect the first or last day.",
-              "Tell us if you've booked the villa. A public property link is useful if you're comparing workshop layouts and covered seating.",
-              "Describe the balance between work, morning movement, facilitated team activities and time away from the group. Flag any approval or invoicing deadline.",
-              "Name the person who can confirm the brief, so we aren't waiting on a group chat for a start time."
+              "Target dates, headcount (paying guests plus internal staff) and villa link if booked.",
+              "Working requirements: enclosed room, Wi-Fi speed, laptops, screens, AV, mics or quiet call rooms.",
+              "Transport plan: airport pickups, daily cars and dinner transfers.",
+              "Target total budget or separate caps for food, staff, gear and ops, plus who approves invoices."
             ]
           },
           {
             "type": "p",
-            "text": "**Example.** Twelve colleagues are arriving from Singapore and Jakarta in September. We need a quiet room on the second morning, optional yoga, and a team exercise that works indoors if it rains."
+            "text": "**Example.** Twelve founders flying into Bali in September for a 4-day mastermind. Need villa matching in Uluwatu, private chef meals inside a set daily food budget, airport cars, 2 big screens, adapters and daily PM reporting."
           },
           {
             "type": "h3",
-            "text": "Friends, families and private guests"
+            "text": "Yoga, fitness, health and private retreat hosts"
           },
           {
             "type": "p",
-            "text": "You can [see how our private wellness retreats for villa guests work](/private-wellness-retreats/) before choosing a format."
+            "text": "Running a [yoga, fitness, health or private group retreat](/private-wellness-retreats/)? Share:"
           },
           {
             "type": "ul",
             "items": [
-              "Which part of Bali are you staying in, and when do you check in and out? Include the villa name if you're happy to share it.",
-              "How many adults would like to take part? Would you prefer one full day or a few mornings across your stay?",
-              "Tell us about interests such as Hatha, Yin, Vinyasa, personal training, Pilates or mobility. Leave medical details out of the initial message.",
-              "Note any house rules you already know, such as visitor limits, quiet hours, or a room that must stay unused."
+              "Preferred Bali area, travel dates, group size and whether you need villa matching.",
+              "Sessions you lead yourself vs local coaches, chefs or assistants you want us to supply.",
+              "Equipment needed: mats, blocks, kettlebells, resistance gear, recovery tools or excursion cars.",
+              "Dietary preferences, allergies (no medical details in first note) and target food/staff budget."
             ]
           },
           {
             "type": "p",
-            "text": "**Example.** Six of us are staying near Ubud for a week in June. We'd like two gentle yoga mornings and a private strength session for three people. Please leave the afternoons open."
+            "text": "**Example.** Sixteen fitness guests in Canggu for 5 days. I am coaching twice a day and need a Bali ops partner under my brand for high-protein chef meals, extra kettlebells, airport transfers and on-site coordination."
           }
         ]
       },
       {
-        "title": "What happens after you send your inquiry?",
+        "title": "What happens after you send your brief",
         "blocks": [
           {
             "type": "p",
-            "text": "Sending the form or a WhatsApp message won't reserve a date or create a payment obligation. Once your note reaches us, we can start checking the details."
+            "text": "Submitting the form or messaging WhatsApp creates zero booking commitment or charge. Here is how our Denpasar team moves from brief to confirmed plan:"
           },
           {
             "type": "ol",
             "items": [
-              "**First review.** We aim to review new enquiries the same or next business day in Bali. We check the area, dates and specialist availability.",
-              "**Property and rain check.** With your permission, we speak to the villa manager about access, seating, usable outdoor areas and shelter.",
-              "**Written outline.** Review a draft day plan or partner pack, including the proposed team, what is included, fees and any extras. Ask about payment dates, cancellation and changes before you commit.",
-              "**Planning handover.** After approval, we name your Bali-based lead. They coordinate with our operations team and the resident staff, and share the next steps."
+              "**Same or next business day review.** We check dates, Bali area, villa fit, transport routing, partner availability and your target budget numbers.",
+              "**Property and logistics check.** With your permission, we inspect or confirm the villa's shade, lane access, meeting rooms, kitchen limits and covered rain space.",
+              "**Itemized budget-fit proposal.** You receive a clear written breakdown separating food, staff/coaches, transport/cars, gear/tech and PM operations, showing what is included and what is extra.",
+              "**Handover to your project manager.** Once approved, your named Bali PM takes ownership, builds the live run sheet, handles pre-arrival prep and starts structured reporting."
             ]
           }
         ]
       },
       {
-        "title": "Our Denpasar office and villa coverage",
+        "title": "Denpasar operations desk and Bali service areas",
         "blocks": [
           {
             "type": "p",
-            "text": "Retreat Partners is based in Denpasar, Bali. Our office is at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia. Call or WhatsApp [+62 896-7407-2020](tel:+6289674072020), or email [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). We reply in English and Indonesian. You lead the retreat. We coordinate the Bali operations at the villa you choose, or help match a location if you have not booked one yet. Guests arrange their own accommodation."
+            "text": "Retreat Partners operates out of Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226, Indonesia. Phone and WhatsApp: [+62 896-7407-2020](tel:+6289674072020). Email: [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry). Support in English and Indonesian."
           },
           {
             "type": "ul",
@@ -1076,41 +1020,37 @@
               "**Southwest coast.** Canggu, Berawa, Pererenan, Umalas and Seminyak.",
               "**Bukit Peninsula.** Uluwatu, Bingin, Ungasan and Jimbaran.",
               "**East and south coast.** Sanur and Nusa Dua.",
-              "**Central foothills.** Ubud and the surrounding river valleys."
+              "**Central highlands.** Ubud and surrounding river valleys."
             ]
           },
           {
             "type": "p",
-            "text": "For Tabanan, Sidemen or another part of East Bali, send the nearest village or a public location link. We'll check travel time and any extra costs before confirming."
-          },
-          {
-            "type": "p",
-            "text": "If you're travelling and don't yet know the name of your host, leave that detail for later."
+            "text": "Planning outside these areas (Tabanan, Sidemen, Amed or North Bali)? Send the nearest village or villa link and we will check drive times, transport costs and staff travel upfront."
           }
         ]
       }
     ],
     "faq": [
       {
-        "q": "Do we need a confirmed villa address?",
-        "a": "No. Send the areas or public listings you're considering. We can compare useful features for the group and suggest questions to ask before paying a deposit."
+        "q": "What if we do not have a confirmed villa or exact budget yet?",
+        "a": "That is completely fine. Share your approximate guest count, preferred Bali area and a rough comfort range. We can help match villas for 6 to 25 guests and map realistic budget scenarios before you sign any deposit."
       },
       {
-        "q": "Is there a fee for the initial proposal?",
-        "a": "Initial scoping, a draft group proposal and the introductory pack for eligible villa managers are free. Confirm any additional planning work in writing before it begins."
+        "q": "Is the initial scoping and itemized quote free?",
+        "a": "Yes. Initial scoping, a budget-fit operational outline and the introductory white-label pack for villa managers are free. Any paid site visits or deposits are agreed in writing first."
       },
       {
-        "q": "Can we continue by email for invoices or NDAs?",
-        "a": "Yes. Write to [hello@retreatpartners.id](mailto:hello@retreatpartners.id?subject=%5BRetreat%20Partners%5D%20Bali%20Retreat%20Inquiry) with a subject starting [Retreat Partners], or tell us in your message that your finance or legal team needs an email thread. We can agree a contact for the proposal, discuss invoicing and review confidentiality requirements before booking."
+        "q": "Can finance or legal review invoices and NDAs by email?",
+        "a": "Yes. Email hello@retreatpartners.id with [Retreat Partners] in the subject line or note it in the form so our team sets up a clean email thread for contracts, NDAs and itemized billing."
       },
       {
-        "q": "Who handles a request for standalone catering?",
-        "a": "If you only need private dining, ask for an introduction to a private chef team. Our work covers programmes that include movement, wellness or group sessions."
+        "q": "What if we only need a private chef dinner with no retreat?",
+        "a": "For standalone catering with no group itinerary, logistics or retreat coordination, ask us for a direct introduction to myCHEF. Retreat Partners focuses on multi-part retreat and group operations."
       }
     ],
     "closing": {
-      "title": "Send what you know. We build from there.",
-      "text": "Tell us who you are planning for, or call and WhatsApp [+62 896-7407-2020](tel:+6289674072020). Our Bali team replies in English or Indonesian by email or WhatsApp."
+      "title": "Send your numbers. We build the Bali plan.",
+      "text": "Fill out the brief above or message [+62 896-7407-2020](tel:+6289674072020) on WhatsApp. Our Denpasar operations center replies in English or Indonesian with one itemized path forward."
     }
   }
 ]

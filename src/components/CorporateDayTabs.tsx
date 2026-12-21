@@ -65,7 +65,7 @@ export function CorporateDayTabs({
                 else if (e.key === "End") setActive(days.length - 1);
               }}
               className={cn(
-                "min-h-[44px] flex-1 rounded-full px-3 text-[14px] font-semibold transition-[background-color,color,box-shadow] duration-200",
+                "min-h-[44px] flex-1 rounded-full px-3 text-[14px] font-semibold transition-[background-color,color,box-shadow,transform] duration-200 active:scale-[0.97]",
                 on
                   ? "bg-[#d6e69c] text-[#0b1511] shadow-[0_2px_10px_rgba(5,27,22,0.18)]"
                   : isDark

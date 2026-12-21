@@ -26,15 +26,15 @@ export function AuthorityLede({
     lang === "id"
       ? [
           { value: 25, prefix: "6–", suffix: "", label: "Tamu per retreat vila pribadi" },
-          { value: 7, prefix: "", suffix: "", label: "Area utama di Bali" },
-          { value: 1, prefix: "", suffix: "", label: "Manajer proyek untuk setiap retreat" },
-          { value: 100, prefix: "", suffix: "%", label: "Eksklusif di vila Anda sendiri" },
+          { value: 7, prefix: "", suffix: "", label: "Area utama Bali yang kami layani" },
+          { value: 1, prefix: "", suffix: "", label: "PM khusus & laporan tiap tahap" },
+          { value: 100, prefix: "", suffix: "%", label: "White-label di bawah nama Anda" },
         ]
       : [
           { value: 25, prefix: "6–", suffix: "", label: "Guests per private-villa retreat" },
           { value: 7, prefix: "", suffix: "", label: "Primary Bali areas covered" },
-          { value: 1, prefix: "", suffix: "", label: "Project manager for every retreat" },
-          { value: 100, prefix: "", suffix: "%", label: "Private inside your booked villa" },
+          { value: 1, prefix: "", suffix: "", label: "Dedicated PM & written reporting" },
+          { value: 100, prefix: "", suffix: "%", label: "White-label under your brand" },
         ];
 
   return (

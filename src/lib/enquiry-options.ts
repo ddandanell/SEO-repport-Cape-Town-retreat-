@@ -2,6 +2,7 @@ export type EnquiryLang = "en" | "id";
 
 export const ORGANISER_KEYS = [
   "host",
+  "mastermind",
   "studio",
   "agency",
   "company",
@@ -12,6 +13,7 @@ export const ORGANISER_KEYS = [
 
 export const BLUEPRINT_ORGANISER_KEYS = [
   "host",
+  "mastermind",
   "studio",
   "agency",
   "company",
@@ -20,7 +22,7 @@ export const BLUEPRINT_ORGANISER_KEYS = [
 ] as const;
 
 export const GROUP_KEYS = ["small", "mid", "large"] as const;
-export const FOCUS_KEYS = ["exec", "perf", "rest"] as const;
+export const FOCUS_KEYS = ["exec", "mastermind", "perf", "rest"] as const;
 export const LENGTH_KEYS = ["day", "three", "five"] as const;
 
 export const ADDON_KEYS = [
@@ -31,9 +33,11 @@ export const ADDON_KEYS = [
   "welcome-farewell",
   "cooking-market",
   "transfers",
+  "equipment-tech",
   "bed-map",
   "call-room",
   "activities",
+  "reporting",
   "coordinator-rain",
   "white-label",
 ] as const;
@@ -57,7 +61,8 @@ type Labels<K extends string> = Record<EnquiryLang, Record<K, string>>;
 
 export const ORGANISER_LABELS: Labels<OrganiserKey> = {
   en: {
-    host: "Retreat host or teacher",
+    host: "Yoga, fitness or wellness host",
+    mastermind: "Mastermind or coaching group",
     studio: "Studio or gym",
     agency: "Travel agency",
     company: "Company offsite",
@@ -66,7 +71,8 @@ export const ORGANISER_LABELS: Labels<OrganiserKey> = {
     general: "General enquiry",
   },
   id: {
-    host: "Penyelenggara atau guru retreat",
+    host: "Host yoga, fitness atau wellness",
+    mastermind: "Grup mastermind atau coaching",
     studio: "Studio atau gym",
     agency: "Agen perjalanan",
     company: "Offsite perusahaan",
@@ -97,14 +103,16 @@ export const GROUP_GUEST_HINT: Record<GroupKey, string> = {
 
 export const FOCUS_LABELS: Labels<FocusKey> = {
   en: {
-    exec: "Executive Offsite",
-    perf: "Performance & Training",
-    rest: "Restorative & Culinary",
+    exec: "Company & Executive Offsite",
+    mastermind: "Mastermind & Strategy",
+    perf: "Fitness & Active Training",
+    rest: "Yoga, Health & Recovery",
   },
   id: {
-    exec: "Offsite Eksekutif",
-    perf: "Performa & Latihan",
-    rest: "Restoratif & Kuliner",
+    exec: "Offsite Perusahaan & Eksekutif",
+    mastermind: "Mastermind & Strategi",
+    perf: "Kebugaran & Latihan Aktif",
+    rest: "Yoga, Kesehatan & Pemulihan",
   },
 };
 
@@ -129,10 +137,12 @@ export const ADDON_LABELS: Labels<AddonKey> = {
     "snacks-lunches": "Post-session snacks & packed lunches",
     "welcome-farewell": "Welcome & farewell dinners",
     "cooking-market": "Cooking class & local market visit",
-    transfers: "Airport transfers & day-trip transport",
+    transfers: "Cars, airport transfers & island transport",
+    "equipment-tech": "Equipment, laptops, AV & on-site gear",
     "bed-map": "Bed map & first-day guest guide",
     "call-room": "Quiet call room & meeting setup check",
     activities: "Team & group activities",
+    reporting: "Dedicated PM daily reporting & budget tracking",
     "coordinator-rain": "Agreed on-site coordinator hours & rain plan",
     "white-label": "White-label / forwardable version for agencies & villa managers",
   },
@@ -143,10 +153,12 @@ export const ADDON_LABELS: Labels<AddonKey> = {
     "snacks-lunches": "Camilan setelah sesi & bekal makan siang",
     "welcome-farewell": "Makan malam sambutan & perpisahan",
     "cooking-market": "Kelas memasak & kunjungan pasar lokal",
-    transfers: "Antar-jemput bandara & transportasi wisata harian",
+    transfers: "Mobil, antar-jemput bandara & transportasi Bali",
+    "equipment-tech": "Peralatan, laptop, AV & perlengkapan lokasi",
     "bed-map": "Peta tempat tidur & panduan tamu hari pertama",
     "call-room": "Ruang telepon tenang & cek setup rapat",
     activities: "Aktivitas tim & kelompok",
+    reporting: "Laporan harian PM & pelacakan anggaran",
     "coordinator-rain": "Jam koordinator di lokasi yang disepakati & rencana hujan",
     "white-label": "Versi white-label / yang bisa diteruskan untuk agen & pengelola vila",
   },
