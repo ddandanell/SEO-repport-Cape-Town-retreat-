@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/BrandPrimitives";
 
 const TERMS = {
@@ -77,6 +77,10 @@ const TERMS = {
   },
 } as const;
 
+/**
+ * Editorial hospitality partner term sheet: hairline-ruled 2x2 grid
+ * with a crisp obsidian brand & non-solicitation covenant strip.
+ */
 export function WhiteLabelTermsSection({ lang }: { lang: "en" | "id" }) {
   const cfg = TERMS[lang];
 
@@ -86,54 +90,53 @@ export function WhiteLabelTermsSection({ lang }: { lang: "en" | "id" }) {
       className="border-t border-[#11241d]/12 bg-[#f6f2ea] py-[var(--section-py)] text-[#11241d]"
     >
       <div className="rp-wrap">
-        <div className="mb-10 max-w-[66ch] lg:mb-12">
-          <SectionEyebrow ruled>{cfg.eyebrow}</SectionEyebrow>
-          <h2 className="mb-4 max-w-[24ch] text-[#11241d]">{cfg.title}</h2>
-          <p className="text-[16.5px] leading-[1.64] text-[#2c3f37]">{cfg.intro}</p>
+        <div className="mb-12 grid items-end gap-6 lg:mb-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <SectionEyebrow ruled>{cfg.eyebrow}</SectionEyebrow>
+            <h2 className="max-w-[22ch] text-[#11241d]">{cfg.title}</h2>
+          </div>
+          <p className="max-w-[52ch] text-[16px] leading-[1.64] text-[#2c3f37]">{cfg.intro}</p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-x-12 border-t border-[#11241d]/18 md:grid-cols-2 lg:gap-x-16">
           {cfg.cards.map((card) => (
             <div
               key={card.title}
-              className="flex flex-col justify-between rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-6 shadow-[var(--shadow-sm)] sm:p-7"
+              className="border-b border-[#11241d]/14 py-7"
             >
-              <div>
-                <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#224e3e] uppercase">
-                  {card.tag}
-                </span>
-                <h3 className="mt-2 font-serif text-[24px] leading-[1.2] text-[#11241d]">
-                  {card.title}
-                </h3>
-                <p className="mt-3 text-[15.5px] leading-[1.62] text-[#2c3f37]">
-                  {card.body}
-                </p>
-              </div>
+              <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#224e3e] uppercase">
+                {card.tag}
+              </span>
+              <h3 className="mt-2 font-serif text-[24px] leading-[1.2] text-[#11241d]">
+                {card.title}
+              </h3>
+              <p className="mt-3 text-[15.5px] leading-[1.64] text-[#2c3f37]">
+                {card.body}
+              </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-[#11241d]/14 bg-[#11241d] p-6 text-[#f6f2ea] sm:p-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-10 rounded-[8px] bg-[#11241d] p-6 text-[#f6f2ea] sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-[64ch]">
-              <div className="flex items-center gap-2.5 text-[#d6e69c]">
-                <ShieldCheck className="h-5 w-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-                <h3 className="font-serif text-[22px] text-[#f6f2ea]">{cfg.covenantTitle}</h3>
-              </div>
-              <ul className="mt-3 space-y-2 text-[15px] leading-[1.58] text-[#e9e3d8]">
+              <h3 className="font-serif text-[24px] text-[#e8f3bd]">{cfg.covenantTitle}</h3>
+              <ul className="mt-3 divide-y divide-[#f2ede4]/12 border-t border-[#f2ede4]/12 text-[15px] leading-[1.6] text-[#e9e3d8]">
                 {cfg.covenantPoints.map((pt, i) => (
-                  <li key={i}>• {pt}</li>
+                  <li key={i} className="py-2.5">
+                    {pt}
+                  </li>
                 ))}
               </ul>
             </div>
 
             <Link
               href={cfg.ctaHref}
-              className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-[#d6e69c] px-6 py-3 text-[14.5px] font-semibold text-[#0b1511] no-underline shadow-[0_10px_28px_-8px_rgba(214,230,156,0.38)] transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.97]"
+              className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-[#d6e69c] px-6 py-3 text-[14.5px] font-semibold text-[#0b1511] no-underline transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.98]"
             >
               <span>{cfg.cta}</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 strokeWidth={1.8}
                 aria-hidden="true"
               />

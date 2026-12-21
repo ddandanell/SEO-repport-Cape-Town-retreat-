@@ -1,11 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
-import Magnet from "@/components/Magnet";
-import { BrandAurora } from "@/components/BrandAurora";
-import { Spotlight } from "@/components/ui/spotlight";
 import { VillaPicture } from "@/components/VillaPicture";
 import { InlineHtml, SectionEyebrow } from "@/components/BrandPrimitives";
 import type { ShotMeta } from "@/lib/site-data";
@@ -35,9 +32,9 @@ interface HeroCinematicProps {
 }
 
 /**
- * Full-screen cinematic hero for every page, phone and desktop.
- * Scroll-linked depth is driven by --hero-progress (0 to 1) from a tiny
- * passive rAF listener. Above-the-fold image and headline stay visible at y=0.
+ * Full-viewport editorial hero: photography commands the frame,
+ * typography sits with clean authority, and operational facts anchor
+ * the lower architectural hairline instead of floating glass boxes.
  */
 export function HeroCinematic({
   pageIndex,
@@ -57,7 +54,6 @@ export function HeroCinematic({
   highlights = [],
   shot,
 }: HeroCinematicProps) {
-  const heroRef = useRef<HTMLElement>(null);
   const [clockText, setClockText] = useState("WITA");
 
   useEffect(() => {
@@ -72,94 +68,8 @@ export function HeroCinematic({
     return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let raf = 0;
-    let listening = false;
-
-    const setProgress = (value: number) => {
-      hero.style.setProperty("--hero-progress", value.toFixed(4));
-    };
-
-    const update = () => {
-      raf = 0;
-      if (reduceMotion.matches) {
-        setProgress(0);
-        return;
-      }
-      const height = Math.max(1, hero.offsetHeight);
-      const y = window.scrollY;
-      const inView = y < height + window.innerHeight * 0.12;
-      if (!inView) {
-        setProgress(y <= 0 ? 0 : 1);
-        return;
-      }
-      const progress = Math.min(1, Math.max(0, y / height));
-      setProgress(progress);
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-
-    const start = () => {
-      if (listening) return;
-      listening = true;
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll, { passive: true });
-      onScroll();
-    };
-
-    const stop = () => {
-      if (!listening) return;
-      listening = false;
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    };
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        if (visible && !reduceMotion.matches) start();
-        else {
-          stop();
-          if (reduceMotion.matches) setProgress(0);
-          else update();
-        }
-      },
-      { rootMargin: "12% 0px 12% 0px", threshold: 0 }
-    );
-
-    const onMotionChange = () => {
-      if (reduceMotion.matches) {
-        stop();
-        setProgress(0);
-      } else {
-        start();
-      }
-    };
-
-    setProgress(0);
-    io.observe(hero);
-    reduceMotion.addEventListener("change", onMotionChange);
-    if (!reduceMotion.matches) start();
-
-    return () => {
-      io.disconnect();
-      reduceMotion.removeEventListener("change", onMotionChange);
-      stop();
-    };
-  }, []);
-
   return (
-    <section ref={heroRef} className="rp-hero rp-grain rp-dark-surface">
+    <section className="rp-hero rp-grain rp-dark-surface">
       <div className="rp-hero-media pointer-events-none absolute inset-0 z-0 h-full w-full">
         <VillaPicture
           shot={shot}
@@ -174,153 +84,103 @@ export function HeroCinematic({
       </div>
 
       <div aria-hidden="true" className="rp-hero-scrim pointer-events-none absolute inset-0 z-[1]" />
-      <div aria-hidden="true" className="rp-hero-veil pointer-events-none absolute inset-0 z-[2]" />
 
-      <BrandAurora variant="hero" className="z-[3] hidden sm:block" />
+      {/* Main editorial headline & CTA composition */}
+      <div className="rp-wrap relative z-10 my-auto w-full">
+        <div className="max-w-[780px]">
+          <SectionEyebrow dark ruled className="rp-hero-kicker">
+            {tag}
+          </SectionEyebrow>
 
-      <Spotlight
-        className="-top-40 left-0 z-[3] hidden opacity-0 md:left-48 md:-top-20 lg:block"
-        fill="#e8f3bd"
-      />
+          <h1 className="rp-hero-title font-serif font-[360] text-[#f6f2ea]">
+            {titleLineA}{" "}
+            <em className="mt-0.5 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
+          </h1>
 
-      <div aria-hidden="true" className="rp-hero-frame" />
+          <InlineHtml
+            as="p"
+            html={introHtml}
+            className="rp-prose rp-prose-dark rp-hero-lead"
+          />
 
-      <div className="rp-wrap rp-hero-copy relative z-10 my-auto w-full">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.28fr)_minmax(290px,0.72fr)] lg:items-end lg:gap-12 xl:gap-16">
-          <div className="min-w-0">
-            <SectionEyebrow dark ruled className="rp-hero-kicker">
-              {tag}
-            </SectionEyebrow>
+          <div className="rp-hero-actions">
+            <a
+              href={ctaHref}
+              className="rp-hero-cta group inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#d6e69c] py-3 font-semibold text-[#0b1511] no-underline transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.98] sm:w-auto"
+            >
+              <span>{ctaLabel}</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </a>
 
-            <h1 className="rp-hero-title font-serif font-[360] text-[#f6f2ea]">
-              {titleLineA}{" "}
-              <em className="mt-0.5 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
-            </h1>
-
-            <InlineHtml
-              as="p"
-              html={introHtml}
-              className="rp-prose rp-prose-dark rp-hero-lead"
-            />
-
-            <div className="rp-hero-actions">
-              <Magnet
-                padding={55}
-                magnetStrength={4}
-                maxOffset={8}
-                wrapperClassName="w-full sm:w-auto"
-                innerClassName="w-full sm:w-auto"
-              >
+            {secondaryLabel && secondaryHref && (
+              secondaryHref.startsWith("#") ? (
                 <a
-                  href={ctaHref}
-                  className="rp-hero-cta group relative inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] py-3.5 font-semibold text-[#0b1511] no-underline shadow-[0_14px_36px_-8px_rgba(214,230,156,0.48)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#e8f3bd] hover:shadow-[0_18px_44px_-8px_rgba(232,243,189,0.55)] active:scale-[0.97] sm:w-auto"
+                  href={secondaryHref}
+                  className="rp-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#f2ede4]/38 bg-[#0b1511]/30 px-6 font-medium text-[#f6f2ea] no-underline backdrop-blur-sm transition-[background-color,border-color,color] duration-200 hover:border-[#e8f3bd]/70 hover:bg-[#f2ede4]/10 hover:text-[#e8f3bd] sm:w-auto"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/45 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full motion-reduce:hidden"
-                  />
-                  <span className="relative z-10">{ctaLabel}</span>
-                  <ArrowRight
-                    className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
+                  {secondaryLabel}
                 </a>
-              </Magnet>
-
-              {secondaryLabel && secondaryHref && (
-                secondaryHref.startsWith("#") ? (
-                  <a
-                    href={secondaryHref}
-                    className="rp-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#f2ede4]/32 bg-[#0b1511]/40 px-6 font-semibold text-[#f6f2ea] no-underline backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:border-[#e8f3bd]/60 hover:bg-[#f2ede4]/12 hover:text-[#e8f3bd] active:scale-[0.97] sm:w-auto"
-                  >
-                    {secondaryLabel}
-                  </a>
-                ) : (
-                  <Link
-                    href={secondaryHref}
-                    className="rp-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#f2ede4]/32 bg-[#0b1511]/40 px-6 font-semibold text-[#f6f2ea] no-underline backdrop-blur-md transition-[background-color,border-color,color,transform] duration-200 hover:border-[#e8f3bd]/60 hover:bg-[#f2ede4]/12 hover:text-[#e8f3bd] active:scale-[0.97] sm:w-auto"
-                  >
-                    {secondaryLabel}
-                  </Link>
-                )
-              )}
-            </div>
+              ) : (
+                <Link
+                  href={secondaryHref}
+                  className="rp-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#f2ede4]/38 bg-[#0b1511]/30 px-6 font-medium text-[#f6f2ea] no-underline backdrop-blur-sm transition-[background-color,border-color,color] duration-200 hover:border-[#e8f3bd]/70 hover:bg-[#f2ede4]/10 hover:text-[#e8f3bd] sm:w-auto"
+                >
+                  {secondaryLabel}
+                </Link>
+              )
+            )}
           </div>
-
-          {highlights.length > 0 && (
-            <>
-              {/* Desktop glassmorphic architectural highlights card */}
-              <div className="hidden lg:block">
-                <div className="rounded-2xl border border-[#f2ede4]/18 bg-[#0b1511]/58 p-6 backdrop-blur-md shadow-[0_24px_60px_-18px_rgba(0,0,0,0.48)]">
-                  <div className="mb-4 flex items-center justify-between border-b border-[#f2ede4]/14 pb-3">
-                    <span className="font-mono text-[10.5px] font-semibold tracking-[0.16em] text-[#d6e69c] uppercase">
-                      {place}
-                    </span>
-                    <span className="font-mono text-[10.5px] tracking-[0.08em] text-[#f2ede4]/70">
-                      {coords}
-                    </span>
-                  </div>
-                  <dl className="divide-y divide-[#f2ede4]/12">
-                    {highlights.map((item) => (
-                      <div
-                        key={item.value}
-                        className="flex items-baseline justify-between gap-4 py-3 first:pt-1 last:pb-0"
-                      >
-                        <dt className="font-serif text-[26px] leading-none font-[360] tracking-[-0.03em] text-[#e8f3bd] tabular-nums">
-                          {item.value}
-                        </dt>
-                        <dd className="text-right text-[13.5px] leading-snug text-[#f6f2ea]/88">
-                          {item.label}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
-
-              {/* Mobile compact 3-column strip so the hero fills the viewport cleanly */}
-              <dl className="mt-5 grid grid-cols-3 gap-2 rounded-xl border border-[#f2ede4]/16 bg-[#0b1511]/55 p-3 backdrop-blur-md lg:hidden">
-                {highlights.map((item) => (
-                  <div key={item.value} className="min-w-0 text-center">
-                    <dt className="font-serif text-[20px] leading-tight font-[360] tracking-[-0.02em] text-[#e8f3bd] tabular-nums">
-                      {item.value}
-                    </dt>
-                    <dd className="mt-0.5 text-[11px] leading-[1.25] text-[#f6f2ea]/85">
-                      {item.label}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </>
-          )}
         </div>
       </div>
 
-      <div className="rp-wrap rp-hero-edge relative z-10 w-full">
-        <a
-          href={exploreHref}
-          aria-label={exploreLabel}
-          className="group inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center gap-3 text-[10.5px] font-semibold tracking-[0.16em] text-[#f2ede4] uppercase whitespace-nowrap no-underline"
-        >
-          <span className="rp-hero-cue inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border border-[#f2ede4]/45 transition-[background-color] duration-200 group-hover:bg-[#f2ede4]/12">
-            <ArrowDown className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-          </span>
-          <span className="hidden sm:inline">{exploreLabel}</span>
-        </a>
+      {/* Architectural bottom specification strip */}
+      <div className="rp-wrap relative z-10 w-full">
+        <div className="rp-hero-edge flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+          {highlights.length > 0 && (
+            <dl className="grid grid-cols-3 gap-2.5 sm:gap-8 lg:flex lg:items-baseline lg:gap-10">
+              {highlights.map((item) => (
+                <div key={item.value} className="min-w-0">
+                  <dt className="font-serif text-[16px] leading-tight font-[360] tracking-[-0.02em] text-[#e8f3bd] min-[375px]:text-[19px] sm:text-[22px] tabular-nums">
+                    {item.value}
+                  </dt>
+                  <dd className="mt-0.5 text-[11px] leading-[1.32] text-[#f2ede4]/82 sm:text-[12.5px]">
+                    {item.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-        <div className="inline-flex min-w-0 items-center gap-2 text-[10.5px] font-semibold tracking-[0.14em] text-[#f2ede4]/90 uppercase whitespace-nowrap tabular-nums">
-          <span className="hidden font-mono text-[10.5px] tracking-[0.08em] text-[#e8f3bd] md:inline">
-            {coords}
-          </span>
-          <span aria-hidden="true" className="hidden opacity-50 md:inline">
-            ·
-          </span>
-          <span>{place}</span>
-          <span aria-hidden="true" className="opacity-50">
-            ·
-          </span>
-          <time id="clock">{clockText}</time>
+          <div className="flex items-center justify-between gap-4 border-t border-[#f2ede4]/14 pt-2.5 lg:justify-end lg:border-0 lg:pt-0">
+            <a
+              href={exploreHref}
+              aria-label={exploreLabel}
+              className="group inline-flex min-h-[44px] shrink-0 items-center gap-2.5 text-[10.5px] font-semibold tracking-[0.16em] text-[#f2ede4] uppercase whitespace-nowrap no-underline transition-colors hover:text-[#e8f3bd]"
+            >
+              <span className="inline-flex h-[34px] w-[34px] items-center justify-center rounded-full border border-[#f2ede4]/38 transition-colors duration-200 group-hover:border-[#e8f3bd] group-hover:bg-[#f2ede4]/10">
+                <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
+              </span>
+              <span className="hidden sm:inline">{exploreLabel}</span>
+            </a>
+
+            <div className="inline-flex min-w-0 items-center gap-2 text-[10.5px] font-semibold tracking-[0.14em] text-[#f2ede4]/85 uppercase whitespace-nowrap tabular-nums">
+              <span className="hidden font-mono text-[10.5px] tracking-[0.08em] text-[#e8f3bd] xl:inline">
+                {coords}
+              </span>
+              <span aria-hidden="true" className="hidden opacity-45 xl:inline">
+                ·
+              </span>
+              <span>{place}</span>
+              <span aria-hidden="true" className="opacity-45">
+                ·
+              </span>
+              <time id="clock">{clockText}</time>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -156,16 +156,16 @@ export function QuickReachDock({
   return (
     <aside
       aria-label={reachAria}
-      className="reach fixed inset-x-0 bottom-0 z-35 grid grid-cols-2 gap-2.5 border-t border-[#f2ede4]/16 bg-[#0b1511]/96 px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom,0px))] text-[#f2ede4] shadow-[0_-8px_28px_rgba(5,27,22,0.3)] backdrop-blur-md transition-[opacity,transform] duration-250 [body:not(.has-scrolled)_&]:pointer-events-none [body:not(.has-scrolled)_&]:translate-y-[120%] [body:not(.has-scrolled)_&]:opacity-0 [.menu-open_&]:pointer-events-none [.menu-open_&]:translate-y-full [.menu-open_&]:opacity-0 md:inset-x-auto md:right-[max(16px,env(safe-area-inset-right,0px))] md:bottom-[max(16px,env(safe-area-inset-bottom,0px))] md:flex md:items-center md:gap-1 md:rounded-full md:border md:border-[#f2ede4]/22 md:p-1.5 md:shadow-[0_12px_32px_rgba(5,27,22,0.34)]"
+      className="reach fixed inset-x-0 bottom-0 z-35 grid grid-cols-2 gap-2.5 border-t border-[#f2ede4]/16 bg-[#0b1511]/96 px-4 pt-2.5 pb-[max(10px,env(safe-area-inset-bottom,0px))] text-[#f2ede4] shadow-[0_-8px_28px_rgba(5,27,22,0.3)] backdrop-blur-md transition-[opacity,transform] duration-250 [body:not(.has-scrolled)_&]:pointer-events-none [body:not(.has-scrolled)_&]:translate-y-[120%] [body:not(.has-scrolled)_&]:opacity-0 [.menu-open_&]:pointer-events-none [.menu-open_&]:translate-y-full [.menu-open_&]:opacity-0 md:inset-x-auto md:right-4 md:bottom-4 md:flex md:items-center md:gap-1 md:rounded-full md:border md:border-[#f2ede4]/18 md:bg-[#0b1511]/88 md:p-1 md:shadow-[0_8px_24px_rgba(5,27,22,0.28)]"
     >
       <a
         href={waHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={waAria}
-        className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-4 text-[14px] font-semibold whitespace-nowrap text-white no-underline transition-colors hover:bg-[#187a41] md:min-h-[44px]"
+        className="inline-flex min-h-[46px] min-w-[44px] items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-4 text-[14px] font-semibold whitespace-nowrap text-white no-underline transition-colors hover:bg-[#187a41] md:min-h-[40px] md:px-3.5 md:text-[13px]"
       >
-        <WhatsAppIcon className="h-[18px] w-[18px]" />
+        <WhatsAppIcon className="h-[17px] w-[17px]" />
         <span>{waUs}</span>
       </a>
       <a

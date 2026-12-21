@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -69,9 +69,9 @@ interface ContactFormProps {
 }
 
 const fieldClass =
-  "h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal";
+  "h-12 rounded-[6px] border-[#11241d]/25 bg-[#f6f2ea]/45 px-3.5 text-[16px] font-normal text-[#11241d] focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/15";
 const selectClass =
-  "min-h-[48px] w-full rounded-[10px] border border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal text-[#11241d] outline-none transition-shadow focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/20";
+  "min-h-[48px] w-full rounded-[6px] border border-[#11241d]/25 bg-[#f6f2ea]/45 px-3.5 text-[16px] font-normal text-[#11241d] outline-none transition-shadow focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/15";
 
 export function ContactForm({
   lang,
@@ -117,6 +117,9 @@ export function ContactForm({
         choose: "Pilih jika sudah tahu",
         fromBlueprint: "Dari brief operasional retreat Anda",
         paying: "Tamu yang membayar (6–25)",
+        moreToggle: "Detail opsional: lokasi, makan, gear & tambahan",
+        moreHint: "Tambahkan sekarang jika sudah tahu, atau kirim brief singkat di atas.",
+        addedWord: "diisi",
       }
     : {
         area: "Villa name or area in Bali",
@@ -150,6 +153,9 @@ export function ContactForm({
         choose: "Choose if you already know",
         fromBlueprint: "From your retreat operations brief",
         paying: "Paying guests (6–25)",
+        moreToggle: "Optional logistics, meals, gear & add-ons",
+        moreHint: "Add details now if you have them, or send the short brief above.",
+        addedWord: "added",
       };
 
   const [organiser, setOrganiser] = useState<OrganiserKey>("general");
@@ -174,6 +180,7 @@ export function ContactForm({
   const [groupBand, setGroupBand] = useState<GroupKey | "">("");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ text: string; state: "" | "pending" | "sent" | "error" }>({
     text: "",
@@ -191,18 +198,23 @@ export function ContactForm({
       }
 
       const groupParam = params.get("group") || "";
-      if (isKey(groupParam, GROUP_KEYS)) {
-        setGroupBand(groupParam);
-      }
+      const hasGroup = isKey(groupParam, GROUP_KEYS);
+      if (hasGroup) setGroupBand(groupParam);
 
       const focusParam = params.get("focus") || "";
-      if (isKey(focusParam, FOCUS_KEYS)) setFocus(focusParam);
+      const hasFocus = isKey(focusParam, FOCUS_KEYS);
+      if (hasFocus) setFocus(focusParam);
 
       const lengthParam = params.get("length") || "";
-      if (isKey(lengthParam, LENGTH_KEYS)) setLength(lengthParam);
+      const hasLength = isKey(lengthParam, LENGTH_KEYS);
+      if (hasLength) setLength(lengthParam);
 
       const addonParam = parseAddonKeys(params.get("addons"));
       if (addonParam.length) setAddons(addonParam);
+
+      if (addonParam.length > 0 || hasGroup || hasFocus || hasLength) {
+        setDetailsOpen(true);
+      }
     };
     applyFromLocation();
     window.addEventListener("hashchange", applyFromLocation);
@@ -320,8 +332,36 @@ export function ContactForm({
     length ? LENGTH_LABELS[lang][length] : "",
   ].filter(Boolean);
 
+  const optionalCount =
+    (phoneVal.trim() ? 1 : 0) +
+    (place.trim() ? 1 : 0) +
+    (staff.trim() ? 1 : 0) +
+    (deposit ? 1 : 0) +
+    (booked ? 1 : 0) +
+    meals.length +
+    addons.length +
+    (rooms ? 1 : 0) +
+    (approver.trim() ? 1 : 0);
+
+  const dynamicWaHref = useMemo(() => {
+    const parts: string[] = [];
+    if (organiser !== "general") parts.push(ORGANISER_LABELS[lang][organiser]);
+    if (name.trim()) parts.push(isId ? `Nama: ${name.trim()}` : `Name: ${name.trim()}`);
+    if (dates.trim()) parts.push(isId ? `Tanggal: ${dates.trim()}` : `Dates: ${dates.trim()}`);
+    if (guests.trim()) parts.push(isId ? `Tamu: ${guests.trim()}` : `Guests: ${guests.trim()}`);
+    if (spend.trim()) parts.push(isId ? `Budget: ${spend.trim()}` : `Budget: ${spend.trim()}`);
+    if (place.trim()) parts.push(isId ? `Area/Vila: ${place.trim()}` : `Villa/Area: ${place.trim()}`);
+    if (addons.length) parts.push(`${isId ? "Tambahan" : "Add-ons"}: ${addons.map((k) => ADDON_LABELS[lang][k]).join(", ")}`);
+    if (notes.trim()) parts.push(notes.trim().slice(0, 260));
+    if (parts.length === 0) return waHref;
+    const prefix = isId
+      ? "[Retreat Partners] Halo Retreat Partners (retreatpartners.id), ini brief operasional Bali saya: "
+      : "[Retreat Partners] Hi Retreat Partners (retreatpartners.id), here is my Bali retreat brief: ";
+    return `https://wa.me/6289674072020?text=${encodeURIComponent(prefix + parts.join(" | "))}`;
+  }, [addons, dates, guests, isId, lang, name, notes, organiser, place, spend, waHref]);
+
   return (
-    <div className="rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-5 shadow-[var(--shadow-md)] sm:p-8">
+    <div className="rounded-[4px] border border-[#11241d]/14 border-t-2 border-t-[#11241d] bg-[#fffef9] p-5 shadow-[var(--shadow-sm)] sm:p-8">
       <form
         id="enquiry"
         name="contact_enquiry"
@@ -332,7 +372,7 @@ export function ContactForm({
         className="grid gap-4"
       >
         {blueprintBits.length > 0 && (
-          <p className="rounded-[10px] border border-[#11241d]/12 bg-[#f6f2ea]/70 px-3.5 py-3 text-[14px] leading-[1.5] text-[#2c3f37]">
+          <p className="border-l-2 border-[#224e3e] bg-[#f6f2ea]/75 px-3.5 py-2.5 text-[14px] leading-[1.5] text-[#2c3f37]">
             <strong className="font-semibold text-[#11241d]">{copy.fromBlueprint}: </strong>
             {blueprintBits.join(" · ")}
           </p>
@@ -355,67 +395,36 @@ export function ContactForm({
           </select>
         </label>
 
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>{ui.formName}</span>
-          <Input
-            id="name"
-            name="name"
-            autoComplete="name"
-            maxLength={75}
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>{ui.formName}</span>
+            <Input
+              id="name"
+              name="name"
+              autoComplete="name"
+              maxLength={75}
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={fieldClass}
+            />
+          </label>
 
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>{ui.formEmail}</span>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            maxLength={120}
-            required
-            value={addr}
-            onChange={(e) => setAddr(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
-
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>
-            {ui.formPhone} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </span>
-          <Input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            maxLength={40}
-            placeholder={ui.phonePh}
-            value={phoneVal}
-            onChange={(e) => setPhoneVal(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
-
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span id="area-label">
-            {organiser === "villa" ? copy.areaVilla : copy.area}{" "}
-            <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </span>
-          <Input
-            id="place"
-            name="area"
-            maxLength={140}
-            placeholder={ui.areaPh}
-            value={place}
-            onChange={(e) => setPlace(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>{ui.formEmail}</span>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              maxLength={120}
+              required
+              value={addr}
+              onChange={(e) => setAddr(e.target.value)}
+              className={fieldClass}
+            />
+          </label>
+        </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
@@ -451,156 +460,6 @@ export function ContactForm({
           </label>
         </div>
 
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>
-            {copy.staff} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </span>
-          <Input
-            id="staff"
-            name="staffCount"
-            type="number"
-            inputMode="numeric"
-            min={0}
-            max={20}
-            placeholder={copy.staffPh}
-            value={staff}
-            onChange={(e) => setStaff(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-            <span>
-              {copy.deposit} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-            </span>
-            <select
-              id="deposit"
-              name="depositStage"
-              value={deposit}
-              onChange={(e) => setDeposit(e.target.value as DepositKey | "")}
-              className={selectClass}
-            >
-              <option value="">{copy.choose}</option>
-              {DEPOSIT_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {DEPOSIT_LABELS[lang][key]}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-            <span>
-              {copy.booked} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-            </span>
-            <select
-              id="booked"
-              name="bookedStatus"
-              value={booked}
-              onChange={(e) => {
-                const next = e.target.value as BookedKey | "";
-                setBooked(next);
-                if (next === "match") {
-                  setAddons((current) =>
-                    current.includes("villa-match") ? current : ["villa-match", ...current]
-                  );
-                }
-              }}
-              className={selectClass}
-            >
-              <option value="">{copy.choose}</option>
-              {BOOKED_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {BOOKED_LABELS[lang][key]}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        {(booked === "nothing" || booked === "match") && (
-          <p className="rounded-[10px] border border-[#11241d]/12 bg-[#f6f2ea]/70 px-3.5 py-3 text-[14px] leading-[1.5] text-[#2c3f37]">
-            {copy.villaMatch}
-          </p>
-        )}
-
-        <fieldset className="grid gap-2">
-          <legend className="text-[14px] font-semibold text-[#11241d]">
-            {copy.meals} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </legend>
-          <p className="text-[13px] font-normal text-[#42554c]">{copy.mealsNote}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {MEAL_KEYS.map((key) => (
-              <label
-                key={key}
-                className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal text-[#11241d]"
-              >
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 accent-[#11241d]"
-                  checked={meals.includes(key)}
-                  onChange={() => toggleMeal(key)}
-                />
-                <span>{MEAL_LABELS[lang][key]}</span>
-              </label>
-            ))}
-          </div>
-          {meals.includes("allergies") && (
-            <Input
-              id="dietary"
-              name="dietaryNotes"
-              maxLength={180}
-              placeholder={copy.allergiesPh}
-              value={dietary}
-              onChange={(e) => setDietary(e.target.value)}
-              className={fieldClass}
-            />
-          )}
-        </fieldset>
-
-        <fieldset className="grid gap-2">
-          <legend className="text-[14px] font-semibold text-[#11241d]">
-            {copy.addons} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </legend>
-          <p className="text-[13px] font-normal text-[#42554c]">{copy.addonsNote}</p>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {ADDON_KEYS.map((key) => (
-              <label
-                key={key}
-                className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal leading-[1.4] text-[#11241d]"
-              >
-                <input
-                  type="checkbox"
-                  className="mt-1 h-4 w-4 shrink-0 accent-[#11241d]"
-                  checked={addons.includes(key)}
-                  onChange={() => toggleAddon(key)}
-                />
-                <span>{ADDON_LABELS[lang][key]}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>
-            {copy.rooms} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </span>
-          <select
-            id="rooms"
-            name="roomPreference"
-            value={rooms}
-            onChange={(e) => setRooms(e.target.value as RoomKey | "")}
-            className={selectClass}
-          >
-            <option value="">{copy.roomsPh}</option>
-            {ROOM_KEYS.map((key) => (
-              <option key={key} value={key}>
-                {ROOM_LABELS[lang][key]}
-              </option>
-            ))}
-          </select>
-        </label>
-
         <div className="grid items-end gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
             <span>
@@ -633,21 +492,6 @@ export function ContactForm({
         </div>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span>
-            {copy.approver} <span className="font-normal text-[#42554c]">{ui.optional}</span>
-          </span>
-          <Input
-            id="approver"
-            name="approver"
-            maxLength={80}
-            placeholder={copy.approverPh}
-            value={approver}
-            onChange={(e) => setApprover(e.target.value)}
-            className={fieldClass}
-          />
-        </label>
-
-        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
           <span>{ui.notes}</span>
           <Textarea
             id="notes"
@@ -658,9 +502,243 @@ export function ContactForm({
             placeholder={copy.notesPh}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            className="min-h-[116px] rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 p-3.5 text-[16px] font-normal"
+            className="min-h-[116px] rounded-[6px] border-[#11241d]/25 bg-[#f6f2ea]/45 p-3.5 text-[16px] font-normal text-[#11241d] focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/15"
           />
         </label>
+
+        {/* Progressive disclosure for secondary qualification details */}
+        <div className="border-y border-[#11241d]/14 py-1">
+          <button
+            type="button"
+            aria-expanded={detailsOpen}
+            aria-controls="optional-brief-details"
+            onClick={() => setDetailsOpen((open) => !open)}
+            className="flex min-h-[48px] w-full items-center justify-between gap-4 py-2.5 text-left transition-colors hover:text-[#224e3e]"
+          >
+            <div>
+              <span className="block text-[14px] font-semibold text-[#11241d]">
+                {copy.moreToggle}
+                {optionalCount > 0 && (
+                  <span className="ml-2 font-mono text-[12px] font-medium text-[#224e3e]">
+                    ({optionalCount} {copy.addedWord})
+                  </span>
+                )}
+              </span>
+              <span className="block text-[13px] font-normal text-[#42554c]">{copy.moreHint}</span>
+            </div>
+            <ChevronDown
+              className={`h-4 w-4 shrink-0 text-[#11241d] transition-transform duration-200 ${detailsOpen ? "rotate-180" : ""}`}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </button>
+
+          {detailsOpen && (
+            <div id="optional-brief-details" className="grid gap-4 pb-4 pt-3">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span>
+                    {ui.formPhone} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={40}
+                    placeholder={ui.phonePh}
+                    value={phoneVal}
+                    onChange={(e) => setPhoneVal(e.target.value)}
+                    className={fieldClass}
+                  />
+                </label>
+
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span id="area-label">
+                    {organiser === "villa" ? copy.areaVilla : copy.area}{" "}
+                    <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <Input
+                    id="place"
+                    name="area"
+                    maxLength={140}
+                    placeholder={ui.areaPh}
+                    value={place}
+                    onChange={(e) => setPlace(e.target.value)}
+                    className={fieldClass}
+                  />
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span>
+                    {copy.staff} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <Input
+                    id="staff"
+                    name="staffCount"
+                    type="number"
+                    inputMode="numeric"
+                    min={0}
+                    max={20}
+                    placeholder={copy.staffPh}
+                    value={staff}
+                    onChange={(e) => setStaff(e.target.value)}
+                    className={fieldClass}
+                  />
+                </label>
+
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span>
+                    {copy.rooms} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <select
+                    id="rooms"
+                    name="roomPreference"
+                    value={rooms}
+                    onChange={(e) => setRooms(e.target.value as RoomKey | "")}
+                    className={selectClass}
+                  >
+                    <option value="">{copy.roomsPh}</option>
+                    {ROOM_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {ROOM_LABELS[lang][key]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span>
+                    {copy.deposit} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <select
+                    id="deposit"
+                    name="depositStage"
+                    value={deposit}
+                    onChange={(e) => setDeposit(e.target.value as DepositKey | "")}
+                    className={selectClass}
+                  >
+                    <option value="">{copy.choose}</option>
+                    {DEPOSIT_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {DEPOSIT_LABELS[lang][key]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                  <span>
+                    {copy.booked} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                  </span>
+                  <select
+                    id="booked"
+                    name="bookedStatus"
+                    value={booked}
+                    onChange={(e) => {
+                      const next = e.target.value as BookedKey | "";
+                      setBooked(next);
+                      if (next === "match") {
+                        setAddons((current) =>
+                          current.includes("villa-match") ? current : ["villa-match", ...current]
+                        );
+                      }
+                    }}
+                    className={selectClass}
+                  >
+                    <option value="">{copy.choose}</option>
+                    {BOOKED_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {BOOKED_LABELS[lang][key]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {(booked === "nothing" || booked === "match") && (
+                <p className="border-l-2 border-[#224e3e] bg-[#f6f2ea]/75 px-3.5 py-2.5 text-[14px] leading-[1.5] text-[#2c3f37]">
+                  {copy.villaMatch}
+                </p>
+              )}
+
+              <fieldset className="grid gap-2">
+                <legend className="text-[14px] font-semibold text-[#11241d]">
+                  {copy.meals} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                </legend>
+                <p className="text-[13px] font-normal text-[#42554c]">{copy.mealsNote}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {MEAL_KEYS.map((key) => (
+                    <label
+                      key={key}
+                      className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[6px] border border-[#11241d]/20 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal text-[#11241d]"
+                    >
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4 accent-[#11241d]"
+                        checked={meals.includes(key)}
+                        onChange={() => toggleMeal(key)}
+                      />
+                      <span>{MEAL_LABELS[lang][key]}</span>
+                    </label>
+                  ))}
+                </div>
+                {meals.includes("allergies") && (
+                  <Input
+                    id="dietary"
+                    name="dietaryNotes"
+                    maxLength={180}
+                    placeholder={copy.allergiesPh}
+                    value={dietary}
+                    onChange={(e) => setDietary(e.target.value)}
+                    className={fieldClass}
+                  />
+                )}
+              </fieldset>
+
+              <fieldset className="grid gap-2">
+                <legend className="text-[14px] font-semibold text-[#11241d]">
+                  {copy.addons} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                </legend>
+                <p className="text-[13px] font-normal text-[#42554c]">{copy.addonsNote}</p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {ADDON_KEYS.map((key) => (
+                    <label
+                      key={key}
+                      className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[6px] border border-[#11241d]/20 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal leading-[1.4] text-[#11241d]"
+                    >
+                      <input
+                        type="checkbox"
+                        className="mt-1 h-4 w-4 shrink-0 accent-[#11241d]"
+                        checked={addons.includes(key)}
+                        onChange={() => toggleAddon(key)}
+                      />
+                      <span>{ADDON_LABELS[lang][key]}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+
+              <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+                <span>
+                  {copy.approver} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+                </span>
+                <Input
+                  id="approver"
+                  name="approver"
+                  maxLength={80}
+                  placeholder={copy.approverPh}
+                  value={approver}
+                  onChange={(e) => setApprover(e.target.value)}
+                  className={fieldClass}
+                />
+              </label>
+            </div>
+          )}
+        </div>
 
         <div className="sr-only" aria-hidden="true">
           <label>
@@ -713,7 +791,7 @@ export function ContactForm({
 
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#11241d]/12 pt-4 text-[14px]">
         <a
-          href={waHref}
+          href={dynamicWaHref}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-[#11241d] underline hover:text-[#1f8f4e]"

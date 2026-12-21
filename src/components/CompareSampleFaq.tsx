@@ -1,6 +1,6 @@
 import { Check, Plus } from "lucide-react";
 import { InlineHtml, SectionEyebrow } from "@/components/BrandPrimitives";
-import type { CompareTable, FaqItem, SampleDay } from "@/lib/site-data";
+import type { CompareTable, SampleDay } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 export function CompareSection({
@@ -13,27 +13,27 @@ export function CompareSection({
   noteHtml: string;
 }) {
   return (
-    <section id="compare" className="bg-[#f6f2ea] py-[var(--section-py)] text-[#11241d]">
+    <section id="compare" className="bg-[#ebe5d9] py-[var(--section-py)] text-[#11241d]">
       <div className="rp-wrap">
         <SectionEyebrow ruled>{eyebrow}</SectionEyebrow>
-        <h2 className="mb-8 max-w-[22ch] text-[#11241d] lg:mb-10">{data.title}</h2>
+        <h2 className="mb-10 max-w-[22ch] text-[#11241d] lg:mb-12">{data.title}</h2>
 
         <div
           role="table"
           aria-label={data.title}
-          className="grid gap-3 md:gap-0 md:border-t md:border-[#11241d]/14"
+          className="border-t border-[#11241d]/18"
         >
           {/* Desktop header row */}
           <div
             role="row"
-            className="hidden items-end gap-5 border-b border-[#11241d]/14 py-4 text-[11px] font-semibold tracking-[0.12em] uppercase md:grid md:grid-cols-[0.75fr_1.15fr_1fr_1fr]"
+            className="hidden items-end gap-6 border-b border-[#11241d]/16 py-4 text-[11px] font-semibold tracking-[0.12em] uppercase md:grid md:grid-cols-[0.75fr_1.15fr_1fr_1fr]"
           >
             {data.headers.map((h, n) => (
               <div
                 key={n}
                 role="columnheader"
                 className={cn(
-                  n === 1 && "rounded-t-xl bg-[#11241d] px-4 py-3 text-[#d6e69c]"
+                  n === 1 && "bg-[#11241d] px-4 py-3 text-[#d6e69c]"
                 )}
               >
                 {n === 0 ? <span className="sr-only">Factor</span> : h}
@@ -45,14 +45,14 @@ export function CompareSection({
             <div
               key={rIdx}
               role="row"
-              className="grid grid-cols-1 gap-3 rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-5 shadow-[var(--shadow-sm)] md:grid-cols-[0.75fr_1.15fr_1fr_1fr] md:gap-5 md:rounded-none md:border-0 md:border-b md:border-[#11241d]/12 md:bg-transparent md:p-0 md:shadow-none"
+              className="grid grid-cols-1 gap-3 border-b border-[#11241d]/14 py-5 md:grid-cols-[0.75fr_1.15fr_1fr_1fr] md:gap-6 md:py-0"
             >
               {row.map((cell, n) =>
                 n === 0 ? (
                   <div
                     key={n}
                     role="rowheader"
-                    className="border-b border-[#11241d]/10 pb-2 font-serif text-[21px] leading-tight text-[#11241d] md:border-0 md:py-4 md:pr-2 md:font-sans md:text-[15.5px] md:font-semibold"
+                    className="font-serif text-[21px] leading-tight text-[#11241d] md:py-4 md:pr-2 md:font-sans md:text-[15px] md:font-semibold"
                   >
                     {cell}
                   </div>
@@ -61,9 +61,9 @@ export function CompareSection({
                     key={n}
                     role="cell"
                     className={cn(
-                      "text-[15px] leading-[1.55]",
+                      "text-[15px] leading-[1.58]",
                       n === 1
-                        ? "rounded-xl bg-[#11241d]/[0.05] p-3.5 font-medium text-[#11241d] md:rounded-none md:bg-[#d6e69c]/18 md:px-4 md:py-4"
+                        ? "border-l-2 border-[#11241d] bg-[#11241d]/[0.05] px-3.5 py-2.5 font-medium text-[#11241d] md:border-l-0 md:bg-[#11241d]/[0.06] md:px-4 md:py-4"
                         : "text-[#2c3f37] md:py-4"
                     )}
                   >
@@ -101,7 +101,7 @@ export function SampleDaySection({ data }: { data: SampleDay }) {
   return (
     <section
       id="sample-day"
-      className="rp-grain rp-dark-surface border-t border-[#f2ede4]/10 bg-[#11241d] py-[clamp(48px,6vw,88px)] text-[#f2ede4]"
+      className="rp-grain rp-dark-surface border-t border-[#f2ede4]/14 bg-[#0b1511] py-[clamp(44px,5.5vw,76px)] text-[#f2ede4]"
     >
       <div className="rp-wrap">
         <SectionEyebrow dark ruled className="mb-6">
@@ -111,17 +111,20 @@ export function SampleDaySection({ data }: { data: SampleDay }) {
         <ol
           tabIndex={0}
           aria-label={data.label}
-          className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 focus-visible:outline-2 focus-visible:outline-[#e8f3bd] lg:grid lg:grid-cols-4 lg:gap-3.5 xl:grid-cols-8"
+          className="no-scrollbar flex snap-x snap-mandatory gap-0 overflow-x-auto border-y border-[#f2ede4]/16 focus-visible:outline-2 focus-visible:outline-[#e8f3bd] lg:grid lg:grid-cols-4 xl:grid-cols-8"
         >
-          {data.items.map((item) => (
+          {data.items.map((item, idx) => (
             <li
               key={item.time + item.title}
-              className="flex min-w-[68%] shrink-0 snap-start flex-col justify-between rounded-xl border border-[#f2ede4]/14 bg-[#0b1511]/72 p-4 transition-colors duration-200 hover:border-[#d6e69c]/45 lg:min-w-0"
+              className={cn(
+                "flex min-w-[64%] shrink-0 snap-start flex-col justify-between py-5 pr-5 lg:min-w-0",
+                idx > 0 && "border-l border-[#f2ede4]/14 pl-5"
+              )}
             >
               <span className="mb-2.5 block font-mono text-[12px] font-semibold tracking-[0.04em] text-[#d6e69c] tabular-nums">
                 {item.time}
               </span>
-              <strong className="font-serif text-[19px] leading-[1.2] font-normal text-[#f6f2ea]">
+              <strong className="font-serif text-[18px] leading-[1.22] font-normal text-[#f6f2ea]">
                 {item.title}
               </strong>
             </li>
@@ -130,7 +133,7 @@ export function SampleDaySection({ data }: { data: SampleDay }) {
 
         <a
           href={data.href}
-          className="rp-link-u mt-5 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#d6e69c] hover:text-[#e8f3bd]"
+          className="rp-link-u mt-6 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[#d6e69c] hover:text-[#e8f3bd]"
         >
           {data.link}
         </a>
@@ -169,7 +172,7 @@ export function FaqSection({
                 <InlineHtml html={f.qHtml} />
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#11241d]/16 bg-[#f6f2ea] text-[#11241d] transition-colors group-hover:bg-[#11241d] group-hover:text-[#d6e69c]"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#11241d]/20 text-[#11241d] transition-colors group-hover:bg-[#11241d] group-hover:text-[#d6e69c]"
                 >
                   <Plus
                     className="rp-faq-plus h-4 w-4 transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"

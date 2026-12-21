@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Anchor, ArrowRight, CheckCircle2, ClipboardCheck, UtensilsCrossed } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SectionEyebrow } from "@/components/BrandPrimitives";
 
 interface ConceptStory {
@@ -11,7 +11,6 @@ interface ConceptStory {
   builtLabel: string;
   deliverables: string[];
   outcome: string;
-  icon: "restaurant" | "yacht";
 }
 
 const DATA = {
@@ -43,8 +42,7 @@ const DATA = {
           "Placed 1 dedicated PM first on site at 06:30 and last to leave at 22:00, sending daily run-sheet updates and one final itemized budget report.",
         ],
         outcome:
-          "Leadership stayed 100% present in strategy and culinary sessions while every transfer, kitchen handover and budget line ran on schedule under their own company brand.",
-        icon: "restaurant" as const,
+          "Outcome: Leadership stayed 100% present in strategy and culinary sessions while every transfer, kitchen handover and budget line ran on schedule under their own company brand.",
       },
       {
         index: "02",
@@ -52,7 +50,7 @@ const DATA = {
         meta: "Benoa Harbour & Uluwatu · 14 Guests · 3 Days · Founder Mastermind",
         title: "Private Yacht Charter & Cliffside Villa Mastermind",
         challenge:
-          "A founder mastermind wanted an unforgettable Bali format pairing two days of closed-door hot-seats in Uluwatu with a full-day private yacht charter, requiring strict NDA privacy, seamless harbour transfers, onboard catering and recovery timing.",
+          "A founder mastermind wanted an unforgettable Bali format pairing two days of closed-door hot-seats in Uluwatu with a full-day private yacht charter, requiring strict NDA privacy, timed harbour transfers, onboard catering and recovery pacing.",
         builtLabel: "What our Bali operations center built",
         deliverables: [
           "Paired a private Uluwatu cliffside villa (enclosed boardroom, acoustic check, NDA staff briefing) with a full-day private yacht charter departing Benoa Harbour.",
@@ -61,8 +59,7 @@ const DATA = {
           "Delivered white-label welcome packs, airport pickups from DPS, backup AV for villa sessions and a 48-hour post-retreat budget reconciliation.",
         ],
         outcome:
-          "Fourteen founders experienced a high-privacy land-and-sea Bali retreat carrying only the host's mastermind brand, with zero vendor friction.",
-        icon: "yacht" as const,
+          "Outcome: Fourteen founders experienced a high-privacy land-and-sea Bali retreat carrying only the host's mastermind brand, with zero vendor friction.",
       },
     ] as ConceptStory[],
     cta: "Build a concept like this for your group",
@@ -96,8 +93,7 @@ const DATA = {
           "Menempatkan 1 PM khusus pertama tiba pukul 06.30 dan terakhir pulang pukul 22.00, mengirim laporan harian serta satu laporan rekonsiliasi budget akhir.",
         ],
         outcome:
-          "Tim pimpinan fokus penuh pada strategi dan sesi kuliner sementara setiap perpindahan, dapur, dan pos anggaran berjalan tepat waktu di bawah merek perusahaan mereka.",
-        icon: "restaurant" as const,
+          "Hasil: Tim pimpinan fokus penuh pada strategi dan sesi kuliner sementara setiap perpindahan, dapur, dan pos anggaran berjalan tepat waktu di bawah merek perusahaan mereka.",
       },
       {
         index: "02",
@@ -114,8 +110,7 @@ const DATA = {
           "Menyiapkan paket sambutan white-label, jemputan bandara DPS, cadangan AV di vila, serta rekonsiliasi anggaran 48 jam setelah acara selesai.",
         ],
         outcome:
-          "Empat belas pendiri menikmati retreat darat-dan-laut berprivasi tinggi hanya membawa merek mastermind tuan rumah, tanpa gesekan vendor.",
-        icon: "yacht" as const,
+          "Hasil: Empat belas pendiri menikmati retreat darat-dan-laut berprivasi tinggi hanya membawa merek mastermind tuan rumah, tanpa gesekan vendor.",
       },
     ] as ConceptStory[],
     cta: "Bangun konsep seperti ini untuk grup Anda",
@@ -123,16 +118,20 @@ const DATA = {
   },
 } as const;
 
+/**
+ * Editorial concept-building dossier: 4-step hairline timeline followed by
+ * two unboxed side-by-side Bali concept briefs separated by a crisp vertical rule.
+ */
 export function ConceptStoriesSection({ lang }: { lang: "en" | "id" }) {
   const cfg = DATA[lang];
 
   return (
     <section
       id="concepts"
-      className="rp-grain rp-dark-surface border-y border-[#f2ede4]/12 bg-[#0b1511] py-[var(--section-py)] text-[#f2ede4]"
+      className="rp-grain rp-dark-surface bg-[#0b1511] py-[var(--section-py)] text-[#f2ede4]"
     >
       <div className="rp-wrap">
-        <div className="mb-10 grid items-end gap-6 border-b border-[#f2ede4]/14 pb-8 lg:mb-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="mb-12 grid items-end gap-6 lg:mb-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div>
             <SectionEyebrow dark ruled>
               {cfg.eyebrow}
@@ -141,107 +140,92 @@ export function ConceptStoriesSection({ lang }: { lang: "en" | "id" }) {
               {cfg.titleA} <em className="text-[#e8f3bd] italic">{cfg.titleEm}</em>
             </h2>
           </div>
-          <p className="max-w-[54ch] text-[16px] leading-[1.64] text-[#cfc7ba]">
+          <p className="max-w-[54ch] text-[16px] leading-[1.66] text-[#cfc7ba]">
             {cfg.intro}
           </p>
         </div>
 
-        {/* 4-step concept-to-execution bar */}
-        <div className="mb-10 grid gap-3 sm:grid-cols-2 lg:mb-12 lg:grid-cols-4">
+        {/* 4-step hairline process strip (no card boxes) */}
+        <ol className="mb-14 grid gap-6 border-y border-[#f2ede4]/16 py-7 sm:grid-cols-2 lg:mb-16 lg:grid-cols-4 lg:gap-8">
           {cfg.steps.map((step) => (
-            <div
-              key={step.n}
-              className="rounded-xl border border-[#f2ede4]/14 bg-[#12241d]/80 p-5"
-            >
+            <li key={step.n} className="flex flex-col gap-1.5">
               <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-[#d6e69c]">
                 {step.n}
               </span>
-              <h3 className="mt-2 font-serif text-[21px] leading-snug text-[#f6f2ea]">
+              <h3 className="font-serif text-[21px] leading-snug text-[#f6f2ea]">
                 {step.title}
               </h3>
-              <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[#cfc7ba]">
+              <p className="text-[14.5px] leading-[1.58] text-[#cfc7ba]">
                 {step.desc}
               </p>
-            </div>
+            </li>
+          ))}
+        </ol>
+
+        {/* Two editorial concept dossiers separated by a crisp vertical hairline */}
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-0 lg:divide-x lg:divide-[#f2ede4]/16">
+          {cfg.stories.map((story, sIdx) => (
+            <article
+              key={story.index}
+              className={
+                sIdx === 0
+                  ? "flex h-full flex-col justify-between lg:pr-12 xl:pr-16"
+                  : "flex h-full flex-col justify-between border-t border-[#f2ede4]/16 pt-10 lg:border-t-0 lg:pt-0 lg:pl-12 xl:pl-16"
+              }
+            >
+              <div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#d6e69c] uppercase">
+                    {story.badge}
+                  </span>
+                  <span className="font-serif text-[24px] text-[#e8f3bd] italic">
+                    {story.index}
+                  </span>
+                </div>
+
+                <p className="mt-3 font-mono text-[11px] tracking-[0.08em] text-[#cfc7ba] uppercase">
+                  {story.meta}
+                </p>
+
+                <h3 className="mt-2 font-serif text-[26px] leading-[1.18] font-[360] text-[#f6f2ea] sm:text-[31px]">
+                  {story.title}
+                </h3>
+
+                <p className="mt-4 text-[15.5px] leading-[1.66] text-[#e9e3d8]">
+                  {story.challenge}
+                </p>
+
+                <p className="mt-6 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#d6e69c] uppercase">
+                  {story.builtLabel}
+                </p>
+
+                <ul className="mt-3 divide-y divide-[#f2ede4]/12 border-t border-[#f2ede4]/12">
+                  {story.deliverables.map((item, idx) => (
+                    <li
+                      key={idx}
+                      className="py-3 text-[14.5px] leading-[1.6] text-[#cfc7ba]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="mt-5 border-t border-[#d6e69c]/30 pt-4 text-[14.5px] leading-[1.58] text-[#e8f3bd]">
+                {story.outcome}
+              </p>
+            </article>
           ))}
         </div>
 
-        {/* Two realistic concept blueprints: Restaurant Group & Yacht + Villa */}
-        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
-          {cfg.stories.map((story) => {
-            const Icon = story.icon === "restaurant" ? UtensilsCrossed : Anchor;
-            return (
-              <article
-                key={story.index}
-                className="flex h-full flex-col justify-between rounded-2xl border border-[#f2ede4]/16 bg-[#11241d]/75 p-6 shadow-[var(--shadow-lg)] sm:p-8"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f2ede4]/12 pb-4">
-                    <span className="inline-flex items-center gap-2 font-mono text-[10.5px] font-semibold tracking-[0.14em] text-[#d6e69c] uppercase">
-                      <Icon className="h-4 w-4 shrink-0" strokeWidth={1.7} aria-hidden="true" />
-                      <span>{story.badge}</span>
-                    </span>
-                    <span className="font-serif text-[22px] text-[#e8f3bd] italic">
-                      {story.index}
-                    </span>
-                  </div>
-
-                  <p className="mt-4 font-mono text-[11px] tracking-[0.08em] text-[#cfc7ba] uppercase">
-                    {story.meta}
-                  </p>
-
-                  <h3 className="mt-2 font-serif text-[26px] leading-[1.18] font-[360] text-[#f6f2ea] sm:text-[30px]">
-                    {story.title}
-                  </h3>
-
-                  <p className="mt-3 text-[15.5px] leading-[1.6] text-[#e9e3d8]">
-                    {story.challenge}
-                  </p>
-
-                  <p className="mt-5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#d6e69c] uppercase">
-                    {story.builtLabel}
-                  </p>
-
-                  <ul className="mt-3 space-y-2.5">
-                    {story.deliverables.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2.5 text-[14.5px] leading-[1.55] text-[#cfc7ba]"
-                      >
-                        <CheckCircle2
-                          className="mt-1 h-4 w-4 shrink-0 text-[#d6e69c]"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 rounded-xl border border-[#d6e69c]/24 bg-[#0b1511]/70 p-4">
-                  <div className="flex items-start gap-2.5 text-[14px] leading-[1.52] text-[#e8f3bd]">
-                    <ClipboardCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#d6e69c]"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <span>{story.outcome}</span>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        <div className="mt-9 flex justify-start">
+        <div className="mt-12 flex justify-start border-t border-[#f2ede4]/14 pt-8">
           <Link
             href={cfg.ctaHref}
-            className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#d6e69c] px-7 py-3 text-[15px] font-semibold text-[#0b1511] no-underline shadow-[0_12px_30px_-8px_rgba(214,230,156,0.4)] transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.97]"
+            className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#d6e69c] px-7 py-3 text-[15px] font-semibold text-[#0b1511] no-underline transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.98]"
           >
             <span>{cfg.cta}</span>
             <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
               strokeWidth={1.8}
               aria-hidden="true"
             />

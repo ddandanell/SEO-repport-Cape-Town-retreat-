@@ -188,15 +188,29 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
   const [titleA, titleB] = L.titles[pageIndex];
   const ord = sectionOrder(pageIndex);
 
-  const jumps = [
-    ...(pageIndex === 6 ? [{ href: "#brief", label: L.ui.send }] : []),
-    ...ord.map((j) => ({ href: `#${ANCHORS[pageIndex][j]}`, label: L.jumps[pageIndex][j] })),
-    ...(pageIndex === 0 || pageIndex === 4 ? [{ href: "#blueprint", label: L.ui.bpJump }] : []),
-    ...(pageIndex === 0 ? [{ href: "#scope", label: L.ui.pricing }] : []),
-    { href: "#questions", label: L.ui.faq },
-  ];
+  const jumps =
+    pageIndex === 0
+      ? [
+          { href: `#${ANCHORS[0][1]}`, label: L.jumps[0][1] },
+          { href: `#${ANCHORS[0][2]}`, label: L.jumps[0][2] },
+          { href: `#${ANCHORS[0][0]}`, label: L.jumps[0][0] },
+          { href: "#concepts", label: lang === "id" ? "Konsep" : "Concepts" },
+          { href: "#scope", label: L.ui.pricing },
+          { href: `#${ANCHORS[0][3]}`, label: L.jumps[0][3] },
+          { href: "#blueprint", label: L.ui.bpJump },
+          { href: "#questions", label: L.ui.faq },
+        ]
+      : [
+          ...(pageIndex === 6 ? [{ href: "#brief", label: L.ui.send }] : []),
+          ...ord.map((j) => ({ href: `#${ANCHORS[pageIndex][j]}`, label: L.jumps[pageIndex][j] })),
+          ...(pageIndex === 4 ? [{ href: "#blueprint", label: L.ui.bpJump }] : []),
+          ...(pageIndex === 1
+            ? [{ href: "#commercial-terms", label: lang === "id" ? "Syarat white-label" : "White-label terms" }]
+            : []),
+          { href: "#questions", label: L.ui.faq },
+        ];
 
-  const renderStorySection = (j: number) => {
+  const renderStorySection = (j: number, orderIdx?: number) => {
     const s = p.sections[j];
     // Homepage Paths Showcase (j === 1)
     if (pageIndex === 0 && j === 1) {
@@ -228,7 +242,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
       );
     }
 
-    // Homepage Bali Locations Bento Grid (j === 3)
+    // Homepage Bali Locations Grid (j === 3)
     if (pageIndex === 0 && j === 3) {
       const leadBlock = s.blocks.find((b) => b.type === "p");
       const listBlock = s.blocks.find((b) => b.type === "ul");
@@ -246,8 +260,14 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
     }
 
     const imgIdx = storyImageIndex(pageIndex, j);
+    const subpageThemes: readonly ("linen" | "obsidian" | "ivory")[] =
+      pageIndex === 4 ? ["ivory", "obsidian", "linen"] : ["linen", "obsidian", "ivory"];
     const theme: "obsidian" | "linen" | "ivory" =
-      j === 1 || (pageIndex === 0 && j === 2) ? "obsidian" : j % 2 ? "linen" : "ivory";
+      pageIndex === 0
+        ? j === 2
+          ? "obsidian"
+          : "ivory"
+        : subpageThemes[(orderIdx ?? j) % subpageThemes.length];
     const isDark = theme === "obsidian";
 
     // Corporate Retreats 3-day Agenda Tabs (pageIndex === 2, j === 1)
@@ -393,17 +413,17 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
                 html={formatInlineHtml(p.intro[1] || p.intro[0], pageIndex, lang)}
                 className="rp-prose mt-5 max-w-[44ch] text-[16.5px] leading-[1.6] text-[#2c3f37]"
               />
-              <div className="mt-6 max-w-[48ch] rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-5">
-                <p className="text-[13px] font-semibold tracking-[0.08em] text-[#224e3e] uppercase">
+              <div className="mt-7 max-w-[48ch] border-t border-[#11241d]/18 pt-5">
+                <p className="rp-label text-[10.5px] text-[#224e3e]">
                   {lang === "id" ? "Yang perlu diceritakan" : "What to tell us"}
                 </p>
-                <p className="mt-2 text-[15.5px] leading-[1.58] text-[#2c3f37]">
+                <p className="mt-2.5 text-[15.5px] leading-[1.6] text-[#2c3f37]">
                   {lang === "id"
                     ? "Kami bekerja white-label di bawah nama Anda untuk retreat perusahaan, mastermind, yoga, fitness, kesehatan, dan grup pribadi di Bali. Bagikan tamu berbayar, staf yang ikut, status vila, kebutuhan mobil atau laptop/AV, dan target budget makan, staf, atau total Anda. Kami menghitung paket terbaik sesuai angka itu lengkap dengan PM khusus dan laporan tertulis."
                     : "We work white-label under your brand for company, mastermind, yoga, fitness, health and private retreats in Bali. Share paying guests, staff headcount, villa status, car or laptop/AV needs, and your target food, staff or total budget. We calculate the strongest package inside those numbers, backed by a dedicated project manager and written reporting."}
                 </p>
               </div>
-              <div className="mt-5 max-w-[48ch] text-[14.5px] leading-[1.58] text-[#2c3f37]">
+              <div className="mt-6 max-w-[48ch] border-t border-[#11241d]/14 pt-5 text-[14.5px] leading-[1.6] text-[#2c3f37]">
                 <p className="font-semibold text-[#11241d]">
                   {lang === "id" ? "Retreat Partners, Denpasar, Bali" : "Retreat Partners, Denpasar, Bali"}
                 </p>
@@ -452,8 +472,6 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
 
         {pageIndex === 0 ? (
           <>
-            {renderStorySection(1)}
-            <BlueprintStudio lang={lang} contactHref={ctaHref} />
             <AuthorityLede
               pageIndex={0}
               lang={lang}
@@ -461,6 +479,9 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
               markSvg={markSvgRaw}
               paragraphsHtml={p.intro.slice(1).map((t) => formatInlineHtml(t, 0, lang))}
             />
+            {renderStorySection(1)}
+            {renderStorySection(2)}
+            {p.sampleDay && <SampleDaySection data={p.sampleDay} />}
             {renderStorySection(0)}
             {p.compare && (
               <CompareSection
@@ -469,8 +490,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
                 noteHtml={formatInlineHtml(p.compare.note, 0, lang)}
               />
             )}
-            {renderStorySection(2)}
-            {p.sampleDay && <SampleDaySection data={p.sampleDay} />}
+            <ConceptStoriesSection lang={lang} />
             {p.scope && (
               <ScopeBentoSection
                 eyebrow={p.scope.title}
@@ -481,7 +501,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
               />
             )}
             {renderStorySection(3)}
-            <ConceptStoriesSection lang={lang} />
+            <BlueprintStudio lang={lang} contactHref={ctaHref} />
           </>
         ) : (
           <>
@@ -493,7 +513,7 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
               paragraphsHtml={p.intro.slice(1).map((t) => formatInlineHtml(t, pageIndex, lang))}
             />
             {pageIndex === 4 && <BlueprintStudio lang={lang} contactHref={ctaHref} />}
-            {ord.map((j) => renderStorySection(j))}
+            {ord.map((j, idx) => renderStorySection(j, idx))}
             {pageIndex === 1 && <WhiteLabelTermsSection lang={lang} />}
           </>
         )}

@@ -158,85 +158,11 @@
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
   --radius-xl: var(--radius-xl);
-
-  --animate-marquee: marquee var(--duration, 38s) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration, 38s) linear infinite;
-  --animate-aurora: aurora 60s linear infinite;
-  --animate-shimmer-slide: shimmer-slide var(--speed, 3s) ease-in-out infinite alternate;
-  --animate-spin-around: spin-around calc(var(--speed, 3s) * 2) infinite linear;
-  --animate-spotlight: spotlight 2.2s ease 0.25s 1 forwards;
-  @keyframes marquee {
-  from {
-    transform: translateX(0);
-    }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-    }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-    }
-  }
-  @keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-    }
-  15%, 35% {
-    transform: translateZ(0) rotate(90deg);
-    }
-  65%, 85% {
-    transform: translateZ(0) rotate(270deg);
-    }
-  100% {
-    transform: translateZ(0) rotate(360deg);
-    }
-  }
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-100% - var(--gap, 2.5rem))); }
-}
-@keyframes marquee-vertical {
-  from { transform: translateY(0); }
-  to { transform: translateY(calc(-100% - var(--gap, 2.5rem))); }
-}
-@keyframes aurora {
-  from { background-position: 50% 50%, 50% 50%; }
-  to { background-position: 350% 50%, 350% 50%; }
-}
-@keyframes shimmer-slide {
-  to { transform: translate(calc(100cqw - 100%), 0); }
-}
-@keyframes spin-around {
-  0% { transform: translateZ(0) rotate(0); }
-  15%, 35% { transform: translateZ(0) rotate(90deg); }
-  65%, 85% { transform: translateZ(0) rotate(270deg); }
-  100% { transform: translateZ(0) rotate(360deg); }
-}
-@keyframes spotlight {
-  0% { opacity: 0; transform: translate(-72%, -62%) scale(0.5); }
-  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
-}
 @keyframes rp-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
-}
-@keyframes rp-hero-breathe {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.82; }
-  50% { transform: translate3d(0, 7px, 0); opacity: 1; }
-}
-@keyframes rp-border-beam {
-  100% { offset-distance: 100%; }
 }
 
 @layer base {
@@ -355,11 +281,9 @@
     z-index: 10;
   }
 
-  /* Sticky full-screen hero: next section curtains over the pinned photograph */
+  /* Full-viewport architectural hero: clean normal flow, zero sticky bleed-through */
   .rp-hero {
-    --hero-progress: 0;
-    position: sticky;
-    top: 0;
+    position: relative;
     z-index: 1;
     isolation: isolate;
     display: flex;
@@ -367,9 +291,8 @@
     justify-content: space-between;
     overflow: hidden;
     min-height: 100vh;
-    height: 100vh;
-    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(14px, 3vh, 40px));
-    padding-bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(16px, 4.5vh, 60px));
+    padding-bottom: calc(clamp(14px, 2.8vh, 30px) + env(safe-area-inset-bottom, 0px));
     background: #0b1511;
     color: #f6f2ea;
   }
@@ -377,14 +300,6 @@
   @supports (min-height: 100svh) {
     .rp-hero {
       min-height: 100svh;
-      height: 100svh;
-    }
-  }
-
-  @supports (min-height: 100dvh) {
-    .rp-hero {
-      min-height: 100dvh;
-      height: 100dvh;
     }
   }
 
@@ -402,67 +317,34 @@
     height: 100%;
     width: 100%;
     object-fit: cover;
-    transform: translate3d(0, calc(var(--hero-progress, 0) * 14%), 0)
-      scale(calc(1.04 + var(--hero-progress, 0) * 0.06));
     transform-origin: 52% center;
-    will-change: transform;
-    backface-visibility: hidden;
   }
 
   .rp-hero-scrim {
     background:
-      linear-gradient(180deg, rgba(6, 17, 13, 0.62) 0%, rgba(6, 17, 13, 0.14) 32%, rgba(6, 17, 13, 0.22) 58%, rgba(8, 20, 16, 0.86) 100%),
-      linear-gradient(96deg, rgba(7, 19, 15, 0.72) 0%, rgba(7, 19, 15, 0.36) 48%, rgba(7, 19, 15, 0.1) 88%);
-  }
-
-  .rp-hero-veil {
-    background: #06110d;
-    opacity: calc(var(--hero-progress, 0) * 0.42);
-    will-change: opacity;
-  }
-
-  .rp-hero-frame {
-    pointer-events: none;
-    position: absolute;
-    inset: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 18px) clamp(18px, 2.8vw, 40px)
-      calc(20px + env(safe-area-inset-bottom, 0px));
-    z-index: 4;
-    display: none;
-    border: 1px solid rgba(242, 237, 228, 0.16);
-    border-radius: 4px;
-  }
-
-  @media (min-width: 1024px) {
-    .rp-hero-frame {
-      display: block;
-    }
-  }
-
-  .rp-hero-copy {
-    transform: translate3d(0, calc(var(--hero-progress, 0) * -22px), 0);
-    opacity: calc(1 - var(--hero-progress, 0) * 0.78);
-    will-change: transform, opacity;
+      linear-gradient(180deg, rgba(6, 16, 12, 0.56) 0%, rgba(6, 16, 12, 0.18) 32%, rgba(6, 16, 12, 0.34) 64%, rgba(6, 16, 12, 0.88) 100%),
+      linear-gradient(96deg, rgba(6, 16, 12, 0.72) 0%, rgba(6, 16, 12, 0.36) 52%, rgba(6, 16, 12, 0.1) 90%);
   }
 
   .rp-hero-kicker {
-    margin-bottom: clamp(10px, 1.6vh, 18px);
+    margin-bottom: clamp(10px, 1.8vh, 20px);
     font-size: var(--hero-kicker);
     letter-spacing: 0.18em;
   }
 
   .rp-hero-title,
   .rp-hero h1 {
-    max-width: min(20ch, 100%);
+    max-width: min(19ch, 100%);
     font-size: var(--hero-title);
     line-height: 0.96;
     letter-spacing: -0.04em;
   }
 
   .rp-hero-lead {
-    margin: clamp(14px, 2vh, 24px) 0 clamp(20px, 2.8vh, 30px);
+    margin: clamp(16px, 2.2vh, 26px) 0 clamp(22px, 3vh, 34px);
     max-width: min(46ch, 100%);
     font-size: var(--hero-lead);
-    line-height: 1.5;
+    line-height: 1.54;
     color: rgba(246, 242, 234, 0.94);
   }
 
@@ -474,38 +356,30 @@
   }
 
   .rp-hero-cta {
-    min-height: 54px;
+    min-height: 52px;
     padding-inline: 1.65rem;
-    font-size: 1.03125rem;
-  }
-
-  .rp-hero-secondary {
-    min-height: 54px;
     font-size: 1rem;
   }
 
-  .rp-hero-edge {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: clamp(14px, 2.4vh, 26px);
-    padding-top: 4px;
+  .rp-hero-secondary {
+    min-height: 52px;
+    font-size: 0.96875rem;
   }
 
-  .rp-hero-cue {
-    animation: rp-hero-breathe 2.4s var(--ease-in-out-sine) infinite;
-    will-change: transform, opacity;
+  .rp-hero-edge {
+    margin-top: clamp(28px, 5vh, 52px);
+    border-top: 1px solid rgba(242, 237, 228, 0.22);
+    padding-top: clamp(14px, 2.2vh, 22px);
   }
 
   @media (max-width: 767px) {
     .rp-hero {
-      --hero-title: clamp(2.25rem, 8.8vw, 3rem);
+      --hero-title: clamp(2.15rem, 8.8vw, 2.95rem);
       --hero-lead: clamp(1rem, 4.1vw, 1.125rem);
       --hero-kicker: 0.75rem;
     }
     .rp-hero-scrim {
-      background: linear-gradient(180deg, rgba(6, 17, 13, 0.72) 0%, rgba(6, 17, 13, 0.56) 48%, rgba(8, 20, 16, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(6, 16, 12, 0.68) 0%, rgba(6, 16, 12, 0.54) 50%, rgba(6, 16, 12, 0.9) 100%);
     }
     .rp-hero-title,
     .rp-hero h1 {
@@ -515,8 +389,8 @@
     }
     .rp-hero-lead {
       max-width: 100%;
-      margin: 12px 0 18px;
-      line-height: 1.48;
+      margin: 14px 0 20px;
+      line-height: 1.5;
     }
     .rp-hero-actions {
       gap: 10px;
@@ -524,35 +398,14 @@
     .rp-hero-cta,
     .rp-hero-secondary {
       min-height: 48px;
-      padding-inline: 1.35rem;
-      font-size: 0.96875rem;
+      padding-inline: 1.25rem;
+      font-size: 0.95rem;
     }
   }
 
-  @media (max-width: 430px) {
+  @media (max-width: 360px) {
     .rp-hero {
-      --hero-title: clamp(2.1rem, 8.6vw, 2.65rem);
-    }
-    .rp-hero-actions .rp-hero-cta,
-    .rp-hero-actions .rp-hero-secondary {
-      min-height: 46px;
-      padding-inline: 1.2rem;
-    }
-  }
-
-  @media (max-height: 700px) {
-    .rp-hero {
-      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
-      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-      --hero-title: clamp(2rem, 7.2vw, 3rem);
-      --hero-lead: clamp(0.95rem, 2.6vw, 1.1rem);
-    }
-    .rp-hero-lead {
-      margin: 10px 0 14px;
-      line-height: 1.42;
-    }
-    .rp-hero-edge {
-      margin-top: 10px;
+      --hero-title: clamp(1.95rem, 8.6vw, 2.35rem);
     }
   }
 

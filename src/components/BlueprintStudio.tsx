@@ -2,9 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Calendar, Compass, Users } from "lucide-react";
-import { BorderBeam } from "@/components/ui/border-beam";
-import Magnet from "@/components/Magnet";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { SectionEyebrow, WhatsAppIcon } from "@/components/BrandPrimitives";
 import { cn } from "@/lib/utils";
 import {
@@ -223,6 +221,7 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
   const [focusKey, setFocusKey] = useState<FocusKey>("exec");
   const [lengthKey, setLengthKey] = useState<LengthKey>("three");
   const [addons, setAddons] = useState<AddonKey[]>([]);
+  const [addonsOpen, setAddonsOpen] = useState(false);
 
   const organiserItems = BLUEPRINT_ORGANISER_KEYS.map((k) => ({
     k,
@@ -263,7 +262,7 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
     active: T,
     onChange: (k: T) => void
   ) => (
-    <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-2.5">
+    <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-2">
       {items.map((it, idx) => {
         const checked = it.k === active;
         return (
@@ -281,10 +280,10 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
               onChange(next.k);
             }}
             className={cn(
-              "inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 py-2 text-[13.5px] font-medium transition-[background-color,color,border-color,transform,box-shadow] duration-200 active:scale-[0.97] sm:text-[14px]",
+              "inline-flex min-h-[44px] items-center justify-center rounded-full border px-4 py-2 text-[13.5px] font-medium transition-[background-color,color,border-color] duration-200 sm:text-[14px]",
               checked
-                ? "border-[#d6e69c] bg-[#d6e69c] font-semibold text-[#0b1511] shadow-[0_8px_22px_-6px_rgba(214,230,156,0.42)]"
-                : "border-[#f2ede4]/20 bg-[#0b1511]/55 text-[#f2ede4] hover:border-[#d6e69c]/60 hover:bg-[#193128]"
+                ? "border-[#d6e69c] bg-[#d6e69c] font-semibold text-[#0b1511]"
+                : "border-[#f2ede4]/22 bg-transparent text-[#f2ede4] hover:border-[#d6e69c]/65 hover:bg-[#193128]/60"
             )}
           >
             {it.label}
@@ -303,14 +302,10 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
   return (
     <section
       id="blueprint"
-      className="rp-grain rp-dark-surface border-y border-[#f2ede4]/12 bg-[#0b1511] py-[var(--section-py)] text-[#f2ede4]"
-      style={{
-        backgroundImage:
-          "radial-gradient(ellipse 68% 52% at 86% 12%, rgba(33,68,54,0.34) 0%, transparent 72%), radial-gradient(ellipse 52% 42% at 8% 88%, rgba(28,56,44,0.28) 0%, transparent 72%)",
-      }}
+      className="rp-dark-surface border-y border-[#f2ede4]/12 bg-[#0b1511] py-[var(--section-py)] text-[#f2ede4]"
     >
       <div className="rp-wrap">
-        <div className="mb-10 grid items-end gap-6 border-b border-[#f2ede4]/14 pb-8 lg:mb-14 lg:grid-cols-[1.25fr_0.95fr] lg:gap-16 lg:pb-10">
+        <div className="mb-10 grid items-end gap-6 border-b border-[#f2ede4]/16 pb-8 lg:mb-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pb-10">
           <div>
             <SectionEyebrow dark ruled>
               {cfg.eyebrow}
@@ -319,89 +314,81 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
               {cfg.titleA} <em className="text-[#e8f3bd] italic">{cfg.titleEm}</em>
             </h2>
           </div>
-          <p className="max-w-[52ch] text-[16px] leading-[1.6] text-[#cfc7ba] lg:text-[17px]">
+          <p className="max-w-[52ch] text-[16px] leading-[1.62] text-[#cfc7ba] lg:text-[17px]">
             {cfg.intro}
           </p>
         </div>
 
-        <div className="grid items-start gap-7 lg:grid-cols-[0.92fr_1.18fr] lg:gap-10">
-          <div className="relative overflow-hidden rounded-2xl border border-[#f2ede4]/16 bg-gradient-to-b from-[#162a22]/90 to-[#10201a]/90 p-5 shadow-[var(--shadow-lg)] sm:p-7">
-            <BorderBeam
-              size={140}
-              duration={10}
-              colorFrom="#d6e69c"
-              colorTo="#2d5a47"
-              borderWidth={1.5}
-              className="opacity-75"
-            />
-            <div className="relative z-10 flex flex-col gap-6">
-              <div className="flex flex-col gap-3">
-                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.organiserLabel}</span>
-                {renderRadioPills(cfg.organiserLabel, organiserItems, organiserKey, setOrganiserKey)}
-              </div>
-              <div className="flex flex-col gap-3">
-                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.groupLabel}</span>
-                {renderRadioPills(cfg.groupLabel, groupItems, groupKey, setGroupKey)}
-              </div>
-              <div className="flex flex-col gap-3">
-                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.focusLabel}</span>
-                {renderRadioPills(cfg.focusLabel, focusItems, focusKey, setFocusKey)}
-              </div>
-              <div className="flex flex-col gap-3">
-                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.lengthLabel}</span>
-                {renderRadioPills(cfg.lengthLabel, lengthItems, lengthKey, setLengthKey)}
-              </div>
+        <div className="grid items-start gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
+          {/* Left column: configuration controls separated by calm hairlines */}
+          <div className="flex flex-col divide-y divide-[#f2ede4]/14">
+            <div className="flex flex-col gap-3 pb-6">
+              <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.organiserLabel}</span>
+              {renderRadioPills(cfg.organiserLabel, organiserItems, organiserKey, setOrganiserKey)}
+            </div>
+            <div className="flex flex-col gap-3 py-6">
+              <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.groupLabel}</span>
+              {renderRadioPills(cfg.groupLabel, groupItems, groupKey, setGroupKey)}
+            </div>
+            <div className="flex flex-col gap-3 py-6">
+              <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.focusLabel}</span>
+              {renderRadioPills(cfg.focusLabel, focusItems, focusKey, setFocusKey)}
+            </div>
+            <div className="flex flex-col gap-3 pt-6">
+              <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.lengthLabel}</span>
+              {renderRadioPills(cfg.lengthLabel, lengthItems, lengthKey, setLengthKey)}
             </div>
           </div>
 
-          <div aria-live="polite" className="flex flex-col gap-6">
-            <div className="grid gap-3.5 sm:grid-cols-3">
+          {/* Right column: live specification strip + unboxed sample day */}
+          <div aria-live="polite" className="flex flex-col gap-8">
+            <div className="grid gap-5 border-y border-[#f2ede4]/16 py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-[#f2ede4]/14">
               {[
-                { icon: Users, label: cfg.specLabels[0], text: g.team },
-                { icon: Compass, label: cfg.specLabels[1], text: g.space },
-                { icon: Calendar, label: cfg.specLabels[2], text: length.ops },
-              ].map(({ icon: Icon, label, text }) => (
+                { label: cfg.specLabels[0], text: g.team },
+                { label: cfg.specLabels[1], text: g.space },
+                { label: cfg.specLabels[2], text: length.ops },
+              ].map(({ label, text }, idx) => (
                 <div
                   key={label}
-                  className="flex flex-col gap-2.5 rounded-xl border border-[#f2ede4]/14 bg-[#13251e]/75 p-4"
+                  className={cn(
+                    "flex flex-col gap-2",
+                    idx === 0 ? "sm:pr-5" : idx === 1 ? "sm:px-5" : "sm:pl-5"
+                  )}
                 >
-                  <div className="flex items-center gap-2 text-[#d6e69c]">
-                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden="true" />
-                    <span className="rp-label text-[10px]">{label}</span>
-                  </div>
-                  <strong className="text-[14.5px] leading-[1.42] font-medium text-[#f2ede4]">
+                  <span className="rp-label text-[10px] text-[#d6e69c]">{label}</span>
+                  <strong className="text-[14.5px] leading-[1.45] font-normal text-[#f2ede4]">
                     {text}
                   </strong>
                 </div>
               ))}
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl border border-[#f2ede4]/14 bg-[#0f1d18]/85 p-5 sm:p-7">
+            <div>
               <span className="rp-label mb-4 text-[10.5px] text-[#d6e69c]">
                 {cfg.timelineTitle}
               </span>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.ol
                   key={`${groupKey}-${focusKey}-${lengthKey}`}
-                  initial={prefersReduced ? false : { opacity: 0.4, y: 6 }}
+                  initial={prefersReduced ? false : { opacity: 0.45, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                  exit={prefersReduced ? undefined : { opacity: 0, y: -3 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="divide-y divide-[#f2ede4]/12"
+                  className="divide-y divide-[#f2ede4]/12 border-t border-[#f2ede4]/14"
                 >
                   {f.flow.map(([time, title, desc]) => (
                     <li
                       key={time}
-                      className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-3.5 first:pt-1 last:pb-1 sm:grid-cols-[68px_minmax(0,1fr)]"
+                      className="grid grid-cols-[56px_minmax(0,1fr)] items-baseline gap-4 py-3.5 sm:grid-cols-[68px_minmax(0,1fr)]"
                     >
                       <span className="font-mono text-[13px] font-semibold tracking-[0.04em] text-[#e8f3bd] tabular-nums">
                         {time}
                       </span>
                       <div>
-                        <strong className="mb-0.5 block font-serif text-[18px] leading-[1.25] font-normal text-[#f2ede4]">
+                        <strong className="mb-0.5 block font-serif text-[18.5px] leading-[1.25] font-normal text-[#f2ede4]">
                           {title}
                         </strong>
-                        <p className="text-[14.5px] leading-[1.52] text-[#cfc7ba]">{desc}</p>
+                        <p className="text-[14.5px] leading-[1.54] text-[#cfc7ba]">{desc}</p>
                       </div>
                     </li>
                   ))}
@@ -411,54 +398,75 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
           </div>
         </div>
 
-        <div className="mt-7 rounded-2xl border border-[#f2ede4]/16 bg-[#13251e]/75 p-5 sm:p-7">
-          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.addonsLabel}</span>
-            <p className="text-[13.5px] text-[#cfc7ba]">{cfg.addonsNote}</p>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {ADDON_KEYS.map((key) => {
-              const checked = addons.includes(key);
-              return (
-                <label
-                  key={key}
-                  className={cn(
-                    "flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-[1.4] transition-[background-color,border-color]",
-                    checked
-                      ? "border-[#d6e69c] bg-[#d6e69c]/12 text-[#f2ede4]"
-                      : "border-[#f2ede4]/16 bg-[#0b1511]/40 text-[#f2ede4] hover:border-[#d6e69c]/50"
-                  )}
-                >
-                  <input
-                    type="checkbox"
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#d6e69c]"
-                    checked={checked}
-                    onChange={() => toggleAddon(key)}
-                  />
-                  <span>{ADDON_LABELS[lang][key]}</span>
-                </label>
-              );
-            })}
-          </div>
+        {/* Collapsible optional add-ons disclosure */}
+        <div className="mt-10 border-y border-[#f2ede4]/16">
+          <button
+            type="button"
+            aria-expanded={addonsOpen}
+            aria-controls="blueprint-addons-panel"
+            onClick={() => setAddonsOpen((open) => !open)}
+            className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-[#e8f3bd]"
+          >
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="rp-label text-[10.5px] text-[#d6e69c]">
+                {cfg.addonsLabel}
+                {addons.length > 0 && ` (${addons.length})`}
+              </span>
+              <span className="text-[13.5px] text-[#cfc7ba]">{cfg.addonsNote}</span>
+            </div>
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 shrink-0 text-[#d6e69c] transition-transform duration-200",
+                addonsOpen && "rotate-180"
+              )}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </button>
+
+          {addonsOpen && (
+            <div id="blueprint-addons-panel" className="grid gap-2.5 pb-6 pt-1 sm:grid-cols-2 lg:grid-cols-3">
+              {ADDON_KEYS.map((key) => {
+                const checked = addons.includes(key);
+                return (
+                  <label
+                    key={key}
+                    className={cn(
+                      "flex min-h-[46px] cursor-pointer items-start gap-3 rounded-[4px] border px-3.5 py-2.5 text-[14px] leading-[1.4] transition-[background-color,border-color]",
+                      checked
+                        ? "border-[#d6e69c] bg-[#d6e69c]/10 text-[#f2ede4]"
+                        : "border-[#f2ede4]/16 bg-transparent text-[#f2ede4] hover:border-[#d6e69c]/50"
+                    )}
+                  >
+                    <input
+                      type="checkbox"
+                      className="mt-1 h-4 w-4 shrink-0 accent-[#d6e69c]"
+                      checked={checked}
+                      onChange={() => toggleAddon(key)}
+                    />
+                    <span>{ADDON_LABELS[lang][key]}</span>
+                  </label>
+                );
+              })}
+            </div>
+          )}
         </div>
 
-        <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-          <Magnet padding={40} magnetStrength={4} maxOffset={7} wrapperClassName="w-full sm:w-auto">
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] px-6 py-3 text-[15px] font-semibold text-[#0b1511] no-underline shadow-[0_10px_28px_-8px_rgba(214,230,156,0.4)] transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.97] sm:w-auto"
-            >
-              <WhatsAppIcon className="h-[18px] w-[18px]" />
-              <span>{cfg.waBtn}</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </a>
-          </Magnet>
+        <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-[#d6e69c] px-7 py-3 text-[15px] font-semibold text-[#0b1511] no-underline transition-colors duration-200 hover:bg-[#e8f3bd] sm:w-auto"
+          >
+            <WhatsAppIcon className="h-[18px] w-[18px]" />
+            <span>{cfg.waBtn}</span>
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
+          </a>
 
           <a
             href={contactBriefHref}
@@ -468,10 +476,11 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
           </a>
         </div>
-        <div className="mt-5 grid gap-3 text-[14.5px] leading-[1.55] text-[#cfc7ba]">
-          <p className="max-w-[62ch]">{cfg.quoteNote}</p>
-          <p className="max-w-[62ch]">{cfg.villaNote}</p>
-          <p className="max-w-[68ch]">{cfg.companyNote}</p>
+
+        <div className="mt-6 grid gap-2.5 text-[14px] leading-[1.58] text-[#cfc7ba]">
+          <p className="max-w-[64ch]">{cfg.quoteNote}</p>
+          <p className="max-w-[64ch]">{cfg.villaNote}</p>
+          <p className="max-w-[70ch] text-[#a9a295]">{cfg.companyNote}</p>
         </div>
       </div>
     </section>

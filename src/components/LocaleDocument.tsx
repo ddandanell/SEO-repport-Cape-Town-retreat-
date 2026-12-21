@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import Script from "next/script";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { SereneScrollReveal } from "@/components/SereneScrollReveal";
-import { RpScrollProgress } from "@/components/RpScrollProgress";
 import "@/app/globals.css";
 
 const newsreader = localFont({
@@ -35,7 +34,6 @@ export function LocaleDocument({ lang, children }: { lang: "en" | "id"; children
   return (
     <html lang={lang} className={`${newsreader.variable} ${dmSans.variable}`}>
       <body id="top" className="font-sans antialiased">
-        <RpScrollProgress />
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-N6JQRMCF"
