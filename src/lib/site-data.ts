@@ -225,7 +225,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       onThisPage: "On this page",
       faq: "FAQ",
       find: "Find your retreat",
-      gather: "A different way to gather",
+      gather: "How we support your retreat",
       faqLabel: "Frequently asked questions",
       faqTitle: "Good to",
       faqTitleEm: "know.",
@@ -236,12 +236,12 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       compare: "How retreats run",
       bpJump: "Blueprint",
       coords: "8.68° S, 115.23° E",
-      footerLine: "The team behind your retreat.",
+      footerLine: "Your on-the-ground operational partner in Bali.",
       office: "Bali office",
       footerNav: "Footer",
       privacy: "Privacy & imagery",
       privacyText:
-        'When you send the enquiry form, your name, email, phone number, villa details and message reach our Denpasar office at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, so we can reply. We use those details only to discuss your retreat. WhatsApp messages you choose to send are covered by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. To ask for a copy of your details, or to have them deleted, call or WhatsApp +62 896-7407-2020, or write to hello@retreatpartners.id. Photographs on this site are AI-generated editorial visualisations of villa settings and activities in Bali. They show the kind of space a programme can occupy, and they are not pictures of a confirmed guest property. Guests arrange their own accommodation.',
+        'When you send the enquiry form, your name, email, phone number, villa details, group details and message reach our Denpasar office at Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, so we can reply. We use those details only to discuss your retreat. WhatsApp messages you choose to send are covered by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">privacy policy</a>. To ask for a copy of your details, or to have them deleted, call or WhatsApp +62 896-7407-2020, or write to hello@retreatpartners.id. Photographs on this site are AI-generated editorial visualisations of villa settings and activities in Bali. They show the kind of space a programme can occupy, and they are not pictures of a confirmed guest property. Guests arrange their own accommodation.',
       top: "Back to top",
       waChat: "Chat on WhatsApp",
       waUs: "WhatsApp us",
@@ -251,8 +251,8 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       callAria: "Call Retreat Partners at ",
       waText:
         "[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I'm interested in planning a villa retreat in Bali. Date: not sure yet. Guests: not sure yet. Area: not sure yet. I'd like help choosing the right setup and getting pricing.",
-      formType: "What are you planning?",
-      formOptions: ["General enquiry", "Villa partnership", "Corporate offsite", "Private villa retreat"],
+      formType: "Who are you planning for?",
+      formOptions: ["Retreat host or teacher", "Studio or gym", "Travel agency", "Company offsite", "Villa partner", "Private group", "General enquiry"],
       formName: "Your name",
       formEmail: "Email",
       formPhone: "Phone / WhatsApp",
@@ -262,13 +262,13 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       areaPh: "e.g. Ubud or still deciding",
       dates: "Preferred dates",
       datesPh: "Dates or month",
-      guests: "Expected guests",
-      guestsPh: "If known",
+      guests: "Paying guests (6–25)",
+      guestsPh: "6 to 25",
       notes: "What matters most to you?",
-      notesPh: "Tell us about the space and your plans",
+      notesPh: "Tell us about the group, the space, and your plans",
       website: "Website",
       formNote:
-        "We’ll email the Retreat Partners team with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call ",
+        "We’ll email the Retreat Partners team with these details. Dietary needs are welcome. Please keep medical details and sensitive guest information out of this first message. You can also write on WhatsApp or call ",
       send: "Send inquiry",
       lang: "Language",
     },
@@ -323,7 +323,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       onThisPage: "Di halaman ini",
       faq: "Tanya jawab",
       find: "Temukan retreat Anda",
-      gather: "Cara lain untuk berkumpul",
+      gather: "Cara kami mendukung retreat Anda",
       faqLabel: "Pertanyaan yang sering diajukan",
       faqTitle: "Perlu",
       faqTitleEm: "diketahui.",
@@ -334,12 +334,12 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       compare: "Cara retreat berjalan",
       bpJump: "Rancangan",
       coords: "8.68° S, 115.23° E",
-      footerLine: "Tim di balik retreat Anda.",
+      footerLine: "Mitra operasional Anda di lapangan di Bali.",
       office: "Kantor Bali",
       footerNav: "Footer",
       privacy: "Privasi & gambar",
       privacyText:
-        'Jika Anda mengirim formulir, nama, email, nomor telepon, detail vila, dan pesan Anda sampai di kantor kami di Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, agar kami dapat membalas. Kami memakai detail itu hanya untuk membahas retreat Anda. Pesan WhatsApp yang Anda pilih untuk dikirim mengikuti <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Untuk meminta salinan data Anda, atau meminta penghapusan, telepon atau WhatsApp +62 896-7407-2020, atau tulis ke hello@retreatpartners.id. Foto di situs ini adalah visualisasi editorial buatan AI tentang suasana vila dan aktivitas di Bali. Gambar itu menunjukkan jenis ruang yang dapat dipakai sebuah program, dan bukan foto properti tamu yang sudah dikonfirmasi. Tamu mengatur akomodasi sendiri.',
+        'Jika Anda mengirim formulir, nama, email, nomor telepon, detail vila, detail kelompok, dan pesan Anda sampai di kantor kami di Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, agar kami dapat membalas. Kami memakai detail itu hanya untuk membahas retreat Anda. Pesan WhatsApp yang Anda pilih untuk dikirim mengikuti <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noreferrer">kebijakan privasi</a> WhatsApp. Untuk meminta salinan data Anda, atau meminta penghapusan, telepon atau WhatsApp +62 896-7407-2020, atau tulis ke hello@retreatpartners.id. Foto di situs ini adalah visualisasi editorial buatan AI tentang suasana vila dan aktivitas di Bali. Gambar itu menunjukkan jenis ruang yang dapat dipakai sebuah program, dan bukan foto properti tamu yang sudah dikonfirmasi. Tamu mengatur akomodasi sendiri.',
       top: "Kembali ke atas",
       waChat: "Chat di WhatsApp",
       waUs: "WhatsApp kami",
@@ -349,8 +349,8 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       callAria: "Telepon Retreat Partners di ",
       waText:
         "[Retreat Partners] Halo Retreat Partners (retreatpartners.id), saya tertarik merencanakan retreat vila di Bali. Tanggal: belum pasti. Jumlah tamu: belum pasti. Area: belum pasti. Saya ingin bantuan memilih pengaturan yang tepat dan mendapatkan harga.",
-      formType: "Apa yang sedang Anda rencanakan?",
-      formOptions: ["Pertanyaan umum", "Kemitraan vila", "Offsite korporat", "Retreat vila pribadi"],
+      formType: "Untuk siapa Anda merencanakan?",
+      formOptions: ["Penyelenggara atau guru retreat", "Studio atau gym", "Agen perjalanan", "Offsite perusahaan", "Mitra vila", "Kelompok pribadi", "Pertanyaan umum"],
       formName: "Nama Anda",
       formEmail: "Email",
       formPhone: "Telepon / WhatsApp",
@@ -360,13 +360,13 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       areaPh: "mis. Ubud atau masih memilih",
       dates: "Tanggal yang diinginkan",
       datesPh: "Tanggal atau bulan",
-      guests: "Perkiraan tamu",
-      guestsPh: "Jika sudah diketahui",
+      guests: "Tamu yang membayar (6–25)",
+      guestsPh: "6 sampai 25",
       notes: "Apa yang paling penting bagi Anda?",
-      notesPh: "Ceritakan ruang dan rencana Anda",
+      notesPh: "Ceritakan kelompok, ruang, dan rencana Anda",
       website: "Situs web",
       formNote:
-        "Kami akan mengirim detail ini ke tim Retreat Partners melalui email. Mohon jangan sertakan informasi kesehatan dan detail tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ",
+        "Kami akan mengirim detail ini ke tim Retreat Partners melalui email. Kebutuhan diet boleh disebutkan. Mohon jangan sertakan detail medis dan informasi tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ",
       send: "Kirim pertanyaan",
       lang: "Bahasa",
     },
@@ -447,8 +447,8 @@ export function buildStructuredData(i: number, lang: Lang): Record<string, unkno
   const languages = ["English", "Indonesian"];
   const orgDescription =
     lang === "id"
-      ? "Retreat Partners membantu membangun dan menjalankan retreat vila custom di Bali. Kami ada di lapangan, dan setiap retreat punya manajer proyek serta tim sendiri. Kami bekerja dengan pengelola vila, perusahaan, dan kelompok pribadi, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien."
-      : "Retreat Partners helps build and run custom villa retreats in Bali. We are on the ground ourselves, and every retreat gets its own project manager and team. We work with villa managers, companies and private groups, covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client's villa.";
+      ? "Retreat Partners adalah mitra operasional di lapangan di Bali bagi penyelenggara retreat. Klien memimpin retreat dan membawa kelompoknya. Kami mengoordinasikan mitra spesialis untuk chef pribadi, pelatih, transportasi, logistik, dan pencocokan vila. Kantor kami di Denpasar."
+      : "Retreat Partners is the on-the-ground operational partner in Bali for retreat organisers. The client leads the retreat and brings the group. We coordinate specialist partners for private chefs, trainers, transport, logistics and villa matching. Our office is in Denpasar.";
   const disambiguating =
     lang === "id"
       ? "Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com)."
@@ -535,9 +535,9 @@ export function buildStructuredData(i: number, lang: Lang): Record<string, unkno
               "@type": "Service",
               provider: identity,
               areaServed: "Bali, Indonesia",
-              serviceType: lang === "id" ? "Paket wellness vila white-label" : "White-label villa wellness packages",
+              serviceType: lang === "id" ? "Paket wellness vila dengan nama Anda" : "Villa wellness packages under your name",
               description: L.pages[1].description,
-              name: lang === "id" ? "Paket wellness vila white-label" : "White-label villa wellness packages",
+              name: lang === "id" ? "Paket wellness vila dengan nama Anda" : "Villa wellness packages under your name",
               url: base + L.routes[1],
             },
           },
@@ -621,13 +621,13 @@ export function buildStructuredData(i: number, lang: Lang): Record<string, unkno
     const serviceTypes =
       lang === "id"
         ? [
-            "Paket wellness vila white-label",
+            "Paket wellness vila dengan nama Anda",
             "Corporate retreat di vila pribadi",
             "Wellness retreat pribadi di vila Bali",
             "Hari wellness di dalam vila",
           ]
         : [
-            "White-label villa wellness packages",
+            "Villa wellness packages under your name",
             "Corporate retreats at a private villa",
             "Private wellness retreats in Bali villas",
             "In-villa wellness days",

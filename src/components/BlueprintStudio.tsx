@@ -1,12 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Calendar, Compass, Users } from "lucide-react";
 import { BorderBeam } from "@/components/ui/border-beam";
 import Magnet from "@/components/Magnet";
 import { SectionEyebrow, WhatsAppIcon } from "@/components/BrandPrimitives";
 import { cn } from "@/lib/utils";
+import {
+  ADDON_KEYS,
+  ADDON_LABELS,
+  BLUEPRINT_ORGANISER_KEYS,
+  FOCUS_LABELS,
+  GROUP_KEYS,
+  GROUP_LABELS,
+  LENGTH_KEYS,
+  LENGTH_LABELS,
+  FOCUS_KEYS,
+  ORGANISER_LABELS,
+  buildContactQuery,
+  withContactQuery,
+  type AddonKey,
+  type FocusKey,
+  type GroupKey,
+  type LengthKey,
+  type OrganiserKey,
+} from "@/lib/enquiry-options";
 
 interface BlueprintStudioProps {
   lang: "en" | "id";
@@ -16,60 +35,79 @@ interface BlueprintStudioProps {
 const DATA = {
   en: {
     eyebrow: "Live Villa Retreat Blueprint",
-    titleA: "Design your villa",
-    titleEm: "running order.",
+    titleA: "Plan the retreat",
+    titleEm: "you will lead.",
     intro:
-      "Pick your group size, focus, and pace. See a simple day plan, then send it to our Bali team and we will help you build the retreat.",
-    groupLabel: "Group size",
-    focusLabel: "Retreat focus",
-    cadenceLabel: "Cadence",
-    specLabels: ["On-site crew", "Villa footprint", "Planning cadence"],
-    timelineTitle: "Sample day running order",
+      "You lead the retreat and bring your group. Retreat Partners is your on-the-ground operational partner in Bali. We coordinate private chefs, trainers, transport, and on-site support so the days run smoothly. If you have not booked a villa yet, we can help match a location for 6 to 25 guests. Every quote shows what's included and what's extra.",
+    organiserLabel: "Who are you planning for?",
+    groupLabel: "How many guests?",
+    focusLabel: "What kind of retreat?",
+    lengthLabel: "How long?",
+    addonsLabel: "Add-ons",
+    addonsNote: "Agreed per booking. No prices here.",
+    specLabels: ["Who supports the day", "Villa spaces that fit the group", "How we prepare the stay"],
+    timelineTitle: "A sample day",
+    quoteNote:
+      "You stay the host of the retreat. We coordinate the Bali operations behind it. Every quote shows what's included and what's extra.",
+    villaNote:
+      "No villa booked yet? We work with villa management companies across Bali and can help match a space that fits a small, medium, or larger group of 6 to 25 guests.",
+    companyNote:
+      "Retreat Partners is based in Denpasar, Bali. Office: Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226. WhatsApp or phone +62 896-7407-2020. Email hello@retreatpartners.id. We reply in English and Indonesian.",
     waBtn: "Send this brief on WhatsApp",
     contactLink: "Or send via the contact form",
     waPrefix: "[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I would like to plan a Bali villa retreat: ",
     waSuffix: ". Please share the next planning step.",
+    noneSelected: "None selected",
     groups: [
-      { k: "small", label: "6 to 10 guests", team: "Lead coordinator backed by our Bali operations crew, trainers & kitchen support", space: "Single shaded bale & main dining terrace" },
-      { k: "mid", label: "11 to 18 guests", team: "Dedicated lead coordinator backed by our Bali operations crew, trainers & private kitchen team", space: "Main lawn, shaded deck & breakout lounge" },
-      { k: "large", label: "19 to 25 guests", team: "Lead coordinator backed by our full on-site crew, trainers, facilitators & kitchen team", space: "Full estate lawn, dual decks & service kitchen" },
+      {
+        k: "small" as const,
+        team: "Lead coordinator backed by our Bali operations team, trainers and kitchen support",
+        space: "One shaded pavilion and the main dining terrace",
+      },
+      {
+        k: "mid" as const,
+        team: "Dedicated lead coordinator backed by our Bali operations team, trainers and private kitchen team",
+        space: "Main lawn, shaded deck and a quieter lounge",
+      },
+      {
+        k: "large" as const,
+        team: "Lead coordinator backed by our full on-site team, trainers, facilitators and kitchen team",
+        space: "Full estate lawn, two decks and the service kitchen",
+      },
     ],
-    cadences: [
-      { k: "day", label: "Single Day", ops: "Pre-arrival villa walkthrough + live day sheet" },
-      { k: "three", label: "3-Day Retreat", ops: "Site walkthrough, daily call sheet & evening reset" },
-      { k: "five", label: "5-Day Immersion", ops: "Full-week run sheet, villa staff brief & daily recalibration" },
+    lengths: [
+      { k: "day" as const, ops: "Villa walkthrough before arrival, then a live plan for the day" },
+      { k: "three" as const, ops: "Villa walkthrough, a daily plan, and an evening reset" },
+      { k: "five" as const, ops: "A full stay plan, a brief for villa staff, and a daily check-in" },
     ],
     focuses: [
       {
-        k: "exec",
-        label: "Executive Offsite",
+        k: "exec" as const,
         flow: [
           ["07:00", "Breathwork & guided movement", "Private session on the shaded deck before peak sun."],
           ["08:30", "Private chef breakfast", "Fresh table service timed to the exact end of morning movement."],
-          ["10:00", "Leadership strategy block", "Quiet enclosed salon set up with refreshments and zero transfers."],
+          ["10:00", "Leadership working session", "Quiet enclosed room set up with refreshments, with no travel between venues."],
           ["13:00", "Long-table villa lunch", "Unhurried mid-day service with open pool and garden time."],
-          ["17:30", "Recovery & dusk dinner", "Guided mobility reset followed by a private chef dinner on the terrace."],
+          ["17:30", "Recovery and evening dinner", "Guided mobility session followed by a private chef dinner on the terrace."],
         ],
       },
       {
-        k: "perf",
-        label: "Performance & Training",
+        k: "perf" as const,
         flow: [
           ["06:45", "Strength & conditioning", "Structured lawn session led by private Bali coaches."],
           ["08:30", "Recovery breakfast by private chef", "High-protein seasonal plates served straight after training."],
           ["10:30", "Mobility & technique clinic", "Small-group movement lab on the shaded pavilion."],
-          ["13:30", "Villa lunch & pool recovery", "Dedicated mid-day rest with zero road transfers."],
-          ["17:00", "Down-regulation & evening table", "Guided breathwork reset followed by a relaxed group dinner."],
+          ["13:30", "Villa lunch and pool recovery", "Dedicated mid-day rest, with no travel between venues."],
+          ["17:00", "Evening wind-down and dinner", "Guided breathwork followed by a relaxed group dinner."],
         ],
       },
       {
-        k: "rest",
-        label: "Restorative & Culinary",
+        k: "rest" as const,
         flow: [
           ["07:30", "Unhurried morning yoga", "Slow guided flow and breathwork on the shaded deck."],
           ["09:00", "Private chef breakfast", "Warm plates, local fruit, and coffee at your group pace."],
           ["11:30", "Open garden & recovery hours", "Unscheduled pool time, reading, or coordinated spa care."],
-          ["14:00", "Shaded bale lunch", "Light seasonal dishes served beside the pool terrace."],
+          ["14:00", "Shaded pavilion lunch", "Light seasonal dishes served beside the pool terrace."],
           ["18:00", "Dusk long-table dinner", "Multi-course private chef dinner lit across the garden."],
         ],
       },
@@ -77,33 +115,54 @@ const DATA = {
   },
   id: {
     eyebrow: "Studio Rancangan Retreat Vila",
-    titleA: "Rancang urutan hari",
-    titleEm: "vila Anda.",
+    titleA: "Rencanakan retreat",
+    titleEm: "yang akan Anda pimpin.",
     intro:
-      "Pilih jumlah tamu, fokus, dan ritme. Lihat rencana hari yang sederhana, lalu kirim ke tim Bali kami. Kami bantu wujudkan retreat-nya.",
-    groupLabel: "Jumlah tamu",
-    focusLabel: "Fokus program",
-    cadenceLabel: "Durasi",
-    specLabels: ["Kru di lokasi", "Tata ruang vila", "Ritme operasional"],
-    timelineTitle: "Contoh urutan harian",
+      "Anda memimpin retreat dan membawa kelompok Anda. Retreat Partners adalah mitra operasional Anda di lapangan di Bali. Kami mengoordinasikan chef pribadi, pelatih, transportasi, dan dukungan di lokasi agar hari-hari berjalan lancar. Jika vila belum dipesan, kami dapat membantu mencocokkan lokasi untuk 6 sampai 25 tamu. Setiap penawaran menunjukkan apa yang termasuk dan apa yang ekstra.",
+    organiserLabel: "Untuk siapa Anda merencanakan?",
+    groupLabel: "Berapa tamu?",
+    focusLabel: "Retreat seperti apa?",
+    lengthLabel: "Berapa lama?",
+    addonsLabel: "Tambahan",
+    addonsNote: "Disepakati per pemesanan. Tidak ada harga di sini.",
+    specLabels: ["Siapa yang mendukung hari itu", "Ruang vila yang cocok untuk kelompok", "Cara kami menyiapkan masa inap"],
+    timelineTitle: "Contoh satu hari",
+    quoteNote:
+      "Anda tetap menjadi tuan rumah retreat. Kami mengoordinasikan operasional Bali di belakangnya. Setiap penawaran menunjukkan apa yang termasuk dan apa yang ekstra.",
+    villaNote:
+      "Belum memesan vila? Kami bekerja dengan beberapa perusahaan pengelola vila di Bali dan dapat membantu mencocokkan ruang yang cocok untuk kelompok kecil, sedang, atau lebih besar, 6 sampai 25 tamu.",
+    companyNote:
+      "Retreat Partners berbasis di Denpasar, Bali. Kantor: Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226. WhatsApp atau telepon +62 896-7407-2020. Email hello@retreatpartners.id. Kami membalas dalam bahasa Inggris dan Indonesia.",
     waBtn: "Kirim brief ini di WhatsApp",
     contactLink: "Atau lengkapi formulir kontak",
     waPrefix: "[Retreat Partners] Halo Retreat Partners (retreatpartners.id), saya ingin merancang retreat vila: ",
     waSuffix: ". Mohon bantu langkah perencanaan berikutnya.",
+    noneSelected: "Belum dipilih",
     groups: [
-      { k: "small", label: "6 hingga 10 tamu", team: "Koordinator utama didukung kru operasional Bali, pelatih & dukungan dapur", space: "Satu bale teduh & teras makan utama" },
-      { k: "mid", label: "11 hingga 18 tamu", team: "Koordinator utama didukung kru operasional Bali, pelatih & tim dapur pribadi", space: "Halaman utama, dek teduh & ruang kerja tertutup" },
-      { k: "large", label: "19 hingga 25 tamu", team: "Koordinator utama didukung kru lengkap di lokasi, pelatih, fasilitator & tim dapur", space: "Halaman estate penuh, dua dek & dapur layanan" },
+      {
+        k: "small" as const,
+        team: "Koordinator utama didukung tim operasional Bali, pelatih, dan dukungan dapur",
+        space: "Satu paviliun teduh dan teras makan utama",
+      },
+      {
+        k: "mid" as const,
+        team: "Koordinator utama didukung tim operasional Bali, pelatih, dan tim dapur pribadi",
+        space: "Halaman utama, dek teduh, dan ruang duduk yang lebih tenang",
+      },
+      {
+        k: "large" as const,
+        team: "Koordinator utama didukung tim lengkap di lokasi, pelatih, fasilitator, dan tim dapur",
+        space: "Halaman estate penuh, dua dek, dan dapur layanan",
+      },
     ],
-    cadences: [
-      { k: "day", label: "Satu Hari", ops: "Survei vila pra-acara + run sheet hari penuh" },
-      { k: "three", label: "Retreat 3 Hari", ops: "Survei vila, run sheet harian & reset sore" },
-      { k: "five", label: "Imersi 5 Hari", ops: "Jadwal mingguan penuh, brief staf vila & kalibrasi harian" },
+    lengths: [
+      { k: "day" as const, ops: "Cek vila sebelum tamu tiba, lalu rencana langsung untuk hari itu" },
+      { k: "three" as const, ops: "Cek vila, rencana harian, dan reset di sore hari" },
+      { k: "five" as const, ops: "Rencana menginap penuh, brief staf vila, dan cek harian" },
     ],
     focuses: [
       {
-        k: "exec",
-        label: "Offsite Eksekutif",
+        k: "exec" as const,
         flow: [
           ["07:00", "Latihan mobilitas & napas", "Sesi privat di dek teduh sebelum matahari tinggi."],
           ["08:30", "Sarapan chef pribadi", "Hidangan segar tersaji tepat waktu di meja utama."],
@@ -113,24 +172,22 @@ const DATA = {
         ],
       },
       {
-        k: "perf",
-        label: "Performa & Latihan",
+        k: "perf" as const,
         flow: [
           ["06:45", "Latihan kekuatan & kondisi", "Sesi terstruktur di halaman vila bersama pelatih privat."],
           ["08:30", "Sarapan pemulihan chef pribadi", "Menu tinggi protein dan buah lokal disajikan langsung."],
           ["10:30", "Workshop gerak & postur", "Klinik teknik kelompok kecil di paviliun teduh."],
-          ["13:30", "Makan siang & istirahat kolam", "Jeda pemulihan penuh tanpa perpindahan kendaraan."],
+          ["13:30", "Makan siang dan istirahat kolam", "Jeda pemulihan di vila, tanpa perlu pindah tempat."],
           ["17:00", "Pemulihan napas & makan malam", "Sesi pendinginan terpandu sebelum makan malam meja panjang."],
         ],
       },
       {
-        k: "rest",
-        label: "Restoratif & Kuliner",
+        k: "rest" as const,
         flow: [
           ["07:30", "Yoga lambat di dek teduh", "Gerakan tenang dan pernapasan mengikuti angin pagi."],
           ["09:00", "Sarapan santai chef pribadi", "Sajian hangat dan kopi Bali tanpa jadwal terburu-buru."],
           ["11:30", "Sesi pemulihan & waktu bebas", "Waktu tenang di kolam, baca, atau pijat terkoordinasi."],
-          ["14:00", "Makan siang taman", "Hidangan musiman ringan di bawah naungan bale."],
+          ["14:00", "Makan siang taman", "Hidangan musiman ringan di bawah naungan paviliun."],
           ["18:00", "Makan malam meja panjang senja", "Menu chef pribadi beberapa hidangan di teras vila."],
         ],
       },
@@ -138,35 +195,53 @@ const DATA = {
   },
 } as const;
 
-/**
- * Upgraded Live Villa Retreat Blueprint Studio:
- * - Recipe #15: Magic UI BorderBeam perimeter light trace in warm lime & gilt
- * - Recipe #11: Motion AnimatePresence smooth state transitions
- * - Recipe #5: Magnetic WhatsApp brief CTA
- * - Default state renders directly in SSR HTML so JS-off sees full running order!
- */
 export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
   const cfg = DATA[lang];
   const prefersReduced = useReducedMotion();
-  const [groupKey, setGroupKey] = useState("mid");
-  const [focusKey, setFocusKey] = useState("exec");
-  const [cadenceKey, setCadenceKey] = useState("three");
+  const [organiserKey, setOrganiserKey] = useState<OrganiserKey>("host");
+  const [groupKey, setGroupKey] = useState<GroupKey>("mid");
+  const [focusKey, setFocusKey] = useState<FocusKey>("exec");
+  const [lengthKey, setLengthKey] = useState<LengthKey>("three");
+  const [addons, setAddons] = useState<AddonKey[]>([]);
+
+  const organiserItems = BLUEPRINT_ORGANISER_KEYS.map((k) => ({
+    k,
+    label: ORGANISER_LABELS[lang][k],
+  }));
+  const groupItems = GROUP_KEYS.map((k) => ({ k, label: GROUP_LABELS[lang][k] }));
+  const focusItems = FOCUS_KEYS.map((k) => ({ k, label: FOCUS_LABELS[lang][k] }));
+  const lengthItems = LENGTH_KEYS.map((k) => ({ k, label: LENGTH_LABELS[lang][k] }));
 
   const g = cfg.groups.find((item) => item.k === groupKey) || cfg.groups[1];
   const f = cfg.focuses.find((item) => item.k === focusKey) || cfg.focuses[0];
-  const c = cfg.cadences.find((item) => item.k === cadenceKey) || cfg.cadences[1];
+  const length = cfg.lengths.find((item) => item.k === lengthKey) || cfg.lengths[1];
+  const addonLabels = addons.map((key) => ADDON_LABELS[lang][key]);
 
-  const waMsg =
-    lang === "id"
-      ? `${cfg.waPrefix}${g.label}, fokus ${f.label}, durasi ${c.label}${cfg.waSuffix}`
-      : `${cfg.waPrefix}${g.label}, focus ${f.label}, cadence ${c.label}${cfg.waSuffix}`;
+  const waMsg = useMemo(() => {
+    const extras = addonLabels.length ? addonLabels.join("; ") : cfg.noneSelected;
+    if (lang === "id") {
+      return `${cfg.waPrefix}untuk ${ORGANISER_LABELS.id[organiserKey]}, ${GROUP_LABELS.id[groupKey]}, fokus ${FOCUS_LABELS.id[focusKey]}, lama ${LENGTH_LABELS.id[lengthKey]}, tambahan: ${extras}${cfg.waSuffix}`;
+    }
+    return `${cfg.waPrefix}planning for ${ORGANISER_LABELS.en[organiserKey]}, ${GROUP_LABELS.en[groupKey]}, focus ${FOCUS_LABELS.en[focusKey]}, length ${LENGTH_LABELS.en[lengthKey]}, add-ons: ${extras}${cfg.waSuffix}`;
+  }, [addonLabels, cfg, focusKey, groupKey, lang, lengthKey, organiserKey]);
+
   const waHref = `https://wa.me/6289674072020?text=${encodeURIComponent(waMsg)}`;
+  const contactBriefHref = withContactQuery(
+    contactHref,
+    buildContactQuery({
+      organiser: organiserKey,
+      group: groupKey,
+      focus: focusKey,
+      length: lengthKey,
+      addons,
+    })
+  );
 
-  const renderRadioPills = (
+  const renderRadioPills = <T extends string>(
     name: string,
-    items: readonly { k: string; label: string }[],
-    active: string,
-    onChange: (k: string) => void
+    items: readonly { k: T; label: string }[],
+    active: T,
+    onChange: (k: T) => void
   ) => (
     <div role="radiogroup" aria-label={name} className="flex flex-wrap gap-2.5">
       {items.map((it, idx) => {
@@ -199,6 +274,12 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
     </div>
   );
 
+  const toggleAddon = (key: AddonKey) => {
+    setAddons((current) =>
+      current.includes(key) ? current.filter((item) => item !== key) : ADDON_KEYS.filter((item) => item === key || current.includes(item))
+    );
+  };
+
   return (
     <section
       id="blueprint"
@@ -218,13 +299,12 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
               {cfg.titleA} <em className="text-[#e8f3bd] italic">{cfg.titleEm}</em>
             </h2>
           </div>
-          <p className="max-w-[48ch] text-[16px] leading-[1.6] text-[#cfc7ba] lg:text-[17px]">
+          <p className="max-w-[52ch] text-[16px] leading-[1.6] text-[#cfc7ba] lg:text-[17px]">
             {cfg.intro}
           </p>
         </div>
 
         <div className="grid items-start gap-7 lg:grid-cols-[0.92fr_1.18fr] lg:gap-10">
-          {/* Controls Panel */}
           <div className="relative overflow-hidden rounded-2xl border border-[#f2ede4]/16 bg-gradient-to-b from-[#162a22]/90 to-[#10201a]/90 p-5 shadow-[var(--shadow-lg)] sm:p-7">
             <BorderBeam
               size={140}
@@ -236,27 +316,30 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
             />
             <div className="relative z-10 flex flex-col gap-6">
               <div className="flex flex-col gap-3">
+                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.organiserLabel}</span>
+                {renderRadioPills(cfg.organiserLabel, organiserItems, organiserKey, setOrganiserKey)}
+              </div>
+              <div className="flex flex-col gap-3">
                 <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.groupLabel}</span>
-                {renderRadioPills(cfg.groupLabel, cfg.groups, groupKey, setGroupKey)}
+                {renderRadioPills(cfg.groupLabel, groupItems, groupKey, setGroupKey)}
               </div>
               <div className="flex flex-col gap-3">
                 <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.focusLabel}</span>
-                {renderRadioPills(cfg.focusLabel, cfg.focuses, focusKey, setFocusKey)}
+                {renderRadioPills(cfg.focusLabel, focusItems, focusKey, setFocusKey)}
               </div>
               <div className="flex flex-col gap-3">
-                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.cadenceLabel}</span>
-                {renderRadioPills(cfg.cadenceLabel, cfg.cadences, cadenceKey, setCadenceKey)}
+                <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.lengthLabel}</span>
+                {renderRadioPills(cfg.lengthLabel, lengthItems, lengthKey, setLengthKey)}
               </div>
             </div>
           </div>
 
-          {/* Live Readout Panel */}
           <div aria-live="polite" className="flex flex-col gap-6">
             <div className="grid gap-3.5 sm:grid-cols-3">
               {[
                 { icon: Users, label: cfg.specLabels[0], text: g.team },
                 { icon: Compass, label: cfg.specLabels[1], text: g.space },
-                { icon: Calendar, label: cfg.specLabels[2], text: c.ops },
+                { icon: Calendar, label: cfg.specLabels[2], text: length.ops },
               ].map(({ icon: Icon, label, text }) => (
                 <div
                   key={label}
@@ -279,7 +362,7 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
               </span>
               <AnimatePresence mode="wait" initial={false}>
                 <motion.ol
-                  key={`${groupKey}-${focusKey}-${cadenceKey}`}
+                  key={`${groupKey}-${focusKey}-${lengthKey}`}
                   initial={prefersReduced ? false : { opacity: 0.4, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
@@ -305,34 +388,70 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
                 </motion.ol>
               </AnimatePresence>
             </div>
-
-            <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
-              <Magnet padding={40} magnetStrength={4} maxOffset={7} wrapperClassName="w-full sm:w-auto">
-                <a
-                  href={waHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] px-6 py-3 text-[15px] font-semibold text-[#0b1511] no-underline shadow-[0_10px_28px_-8px_rgba(214,230,156,0.4)] transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.97] sm:w-auto"
-                >
-                  <WhatsAppIcon className="h-[18px] w-[18px]" />
-                  <span>{cfg.waBtn}</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </a>
-              </Magnet>
-
-              <a
-                href={contactHref}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 text-[14.5px] font-medium text-[#f2ede4] underline decoration-[#f2ede4]/45 underline-offset-[6px] transition-colors hover:text-[#e8f3bd] hover:decoration-[#e8f3bd]"
-              >
-                <span>{cfg.contactLink}</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-              </a>
-            </div>
           </div>
+        </div>
+
+        <div className="mt-7 rounded-2xl border border-[#f2ede4]/16 bg-[#13251e]/75 p-5 sm:p-7">
+          <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+            <span className="rp-label text-[10.5px] text-[#d6e69c]">{cfg.addonsLabel}</span>
+            <p className="text-[13.5px] text-[#cfc7ba]">{cfg.addonsNote}</p>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {ADDON_KEYS.map((key) => {
+              const checked = addons.includes(key);
+              return (
+                <label
+                  key={key}
+                  className={cn(
+                    "flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-[1.4] transition-[background-color,border-color]",
+                    checked
+                      ? "border-[#d6e69c] bg-[#d6e69c]/12 text-[#f2ede4]"
+                      : "border-[#f2ede4]/16 bg-[#0b1511]/40 text-[#f2ede4] hover:border-[#d6e69c]/50"
+                  )}
+                >
+                  <input
+                    type="checkbox"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[#d6e69c]"
+                    checked={checked}
+                    onChange={() => toggleAddon(key)}
+                  />
+                  <span>{ADDON_LABELS[lang][key]}</span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+          <Magnet padding={40} magnetStrength={4} maxOffset={7} wrapperClassName="w-full sm:w-auto">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] px-6 py-3 text-[15px] font-semibold text-[#0b1511] no-underline shadow-[0_10px_28px_-8px_rgba(214,230,156,0.4)] transition-[background-color,transform] duration-200 hover:bg-[#e8f3bd] active:scale-[0.97] sm:w-auto"
+            >
+              <WhatsAppIcon className="h-[18px] w-[18px]" />
+              <span>{cfg.waBtn}</span>
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+            </a>
+          </Magnet>
+
+          <a
+            href={contactBriefHref}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 text-[14.5px] font-medium text-[#f2ede4] underline decoration-[#f2ede4]/45 underline-offset-[6px] transition-colors hover:text-[#e8f3bd] hover:decoration-[#e8f3bd]"
+          >
+            <span>{cfg.contactLink}</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+          </a>
+        </div>
+        <div className="mt-5 grid gap-3 text-[14.5px] leading-[1.55] text-[#cfc7ba]">
+          <p className="max-w-[62ch]">{cfg.quoteNote}</p>
+          <p className="max-w-[62ch]">{cfg.villaNote}</p>
+          <p className="max-w-[68ch]">{cfg.companyNote}</p>
         </div>
       </div>
     </section>
