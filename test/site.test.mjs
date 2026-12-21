@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
 import {readFile} from 'node:fs/promises'
 import test from 'node:test'
 import {validatePages} from '../validate-pages.mjs'
@@ -7,6 +8,11 @@ const files = JSON.parse(await readFile(new URL('../public-files.json', import.m
 const sitemap = await readFile(new URL('../web/sitemap.xml', import.meta.url), 'utf8')
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname)
 
+const cssBytes = await readFile(new URL('../web/style.css', import.meta.url))
+const jsBytes = await readFile(new URL('../web/assets/retreat.js', import.meta.url))
+const cssHash = createHash('sha256').update(cssBytes).digest('hex').slice(0, 10)
+const jsHash = createHash('sha256').update(jsBytes).digest('hex').slice(0, 10)
+
 test('public manifest covers all 14 canonical routes and validates SEO/schema/assets', async () => {
   assert.equal(routes.length, 14)
   assert.equal(files.filter(f => f.endsWith('index.html')).length, 14)
@@ -14,9 +20,32 @@ test('public manifest covers all 14 canonical routes and validates SEO/schema/as
   for (const pathname of routes) {
     const rel = pathname === '/' ? 'index.html' : pathname.slice(1) + 'index.html'
     assert.ok(files.includes(rel), `manifest missing ${rel}`)
-    pages.set(pathname, await readFile(new URL('../web/' + rel, import.meta.url), 'utf8'))
+    const html = await readFile(new URL('../web/' + rel, import.meta.url), 'utf8')
+    pages.set(pathname, html)
+
+    // Verify cache-busted asset hashes match actual file bytes
+    assert.ok(html.includes(`/style.css?v=${cssHash}`), `${rel} missing fresh style.css hash`)
+    assert.ok(html.includes(`/assets/retreat.js?v=${jsHash}`), `${rel} missing fresh retreat.js hash`)
+
+    // Verify in-hero proof ribbon, header/footer home brand links, and upgraded editorial footer
+    assert.match(html, /class="hero-proof"/)
+    assert.match(html, /class="wrap footer-bottom"/)
+    assert.match(html, /class="back-top" href="#top"/)
+    const logos = [...html.matchAll(/<a class="brand" href="([^"]+)">/g)]
+    assert.equal(logos.length, 2, `${rel} must have header and footer brand links`)
+    const expectedHome = rel === 'id/index.html' ? '/id/' : '/'
+    assert.ok(logos.every(([, href]) => href === expectedHome), `${rel} brand links must point to ${expectedHome}`)
   }
   validatePages(pages, files)
+})
+
+test('CSS includes cross-document view transitions, fixed glass header, full-screen hero, and reduced-motion safety', () => {
+  const css = cssBytes.toString('utf8')
+  assert.match(css, /@view-transition\{navigation:auto\}/)
+  assert.match(css, /header\.is-scrolled/)
+  assert.match(css, /\.hero-proof/)
+  assert.match(css, /\.footer-bottom/)
+  assert.match(css, /@media \(prefers-reduced-motion:reduce\)/)
 })
 
 test('serverless API handlers load cleanly', async () => {
