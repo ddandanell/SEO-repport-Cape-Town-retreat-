@@ -179,13 +179,13 @@ export function HeroCinematic({
         <div aria-hidden="true" className="rp-hero-frame" />
 
         <div className="rp-wrap rp-hero-copy relative z-10 my-auto">
-          <SectionEyebrow dark ruled className="mb-4 text-[10.5px] sm:mb-5 sm:text-[11px]">
+          <SectionEyebrow dark ruled className="rp-hero-kicker">
             {tag}
           </SectionEyebrow>
 
-          <h1 className="max-w-[14ch] font-serif font-[360] tracking-[-0.042em] text-[#f6f2ea]">
+          <h1 className="rp-hero-title font-serif font-[360] tracking-[-0.046em] text-[#f6f2ea]">
             {titleLineA}{" "}
-            <em className="mt-0.5 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
+            <em className="mt-1 block font-[340] text-[#e8f3bd] italic">{titleLineB}</em>
           </h1>
 
           <InlineHtml
@@ -198,7 +198,7 @@ export function HeroCinematic({
             <Magnet padding={55} magnetStrength={4} maxOffset={8}>
               <a
                 href={ctaHref}
-                className="group relative inline-flex min-h-[52px] items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] px-7 py-3 text-[15px] font-semibold text-[#0b1511] no-underline shadow-[0_12px_32px_-8px_rgba(214,230,156,0.45)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#e8f3bd] hover:shadow-[0_16px_40px_-8px_rgba(232,243,189,0.5)] active:scale-[0.97]"
+                className="rp-hero-cta group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-[#d6e69c] py-3.5 font-semibold text-[#0b1511] no-underline shadow-[0_12px_32px_-8px_rgba(214,230,156,0.45)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-[#e8f3bd] hover:shadow-[0_16px_40px_-8px_rgba(232,243,189,0.5)] active:scale-[0.97]"
               >
                 <span
                   aria-hidden="true"
@@ -216,7 +216,7 @@ export function HeroCinematic({
             {secondaryLabel && secondaryHref && (
               <Link
                 href={secondaryHref}
-                className="rp-link-u inline-flex min-h-[48px] items-center px-1 text-[15px] font-semibold text-[#f6f2ea] hover:text-[#e8f3bd]"
+                className="rp-hero-secondary rp-link-u inline-flex items-center px-1 font-semibold text-[#f6f2ea] hover:text-[#e8f3bd]"
               >
                 {secondaryLabel}
               </Link>

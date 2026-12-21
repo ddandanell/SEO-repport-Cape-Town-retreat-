@@ -35,7 +35,7 @@ export function StoryScrollEffects({ sectionId }: { sectionId: string }) {
             {
               clipPath: "inset(0% 0% 0% 0% round 14px)",
               scale: 1,
-              duration: 0.72,
+              duration: 0.92,
               ease: "power3.out",
               clearProps: "clipPath,transform",
               scrollTrigger: {
@@ -50,11 +50,11 @@ export function StoryScrollEffects({ sectionId }: { sectionId: string }) {
         const rows = section.querySelectorAll("[data-story-step]");
         if (rows.length > 0) {
           gsap.from(rows, {
-            y: 16,
-            opacity: 0.85,
-            duration: 0.48,
-            stagger: 0.07,
-            ease: "power2.out",
+            y: 14,
+            opacity: 0.88,
+            duration: 0.7,
+            stagger: 0.08,
+            ease: "power3.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: section,

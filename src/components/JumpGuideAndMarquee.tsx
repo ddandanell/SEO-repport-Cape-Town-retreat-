@@ -91,7 +91,7 @@ export function JumpGuideAndMarquee({
             <a
               key={j.href}
               href={j.href}
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#11241d]/[0.06] px-4 text-[13.5px] font-medium text-[#11241d] no-underline transition-colors hover:bg-[#11241d]/[0.12] lg:rounded-none lg:bg-transparent lg:px-1 lg:py-4 lg:text-[14px] lg:hover:bg-transparent lg:hover:underline lg:hover:underline-offset-4"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#11241d]/[0.06] px-4 text-[13.5px] font-medium text-[#11241d] no-underline transition-[background-color,transform,color] duration-200 hover:bg-[#11241d]/[0.12] active:scale-[0.97] lg:rounded-none lg:bg-transparent lg:px-1 lg:py-4 lg:text-[14px] lg:hover:bg-transparent lg:hover:underline lg:hover:underline-offset-4"
             >
               {j.label}
             </a>

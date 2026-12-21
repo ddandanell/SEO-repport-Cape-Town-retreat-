@@ -165,7 +165,7 @@ export function FaqSection({
         <div className="divide-y divide-[#11241d]/14 border-y border-[#11241d]/14">
           {items.map((f, idx) => (
             <details key={idx} className="group">
-              <summary className="flex min-h-[60px] items-center justify-between gap-5 py-5 text-[17px] leading-[1.38] font-medium text-[#11241d] transition-colors hover:text-[#1d4637]">
+              <summary className="flex min-h-[60px] items-center justify-between gap-5 py-5 text-[17px] leading-[1.38] font-medium text-[#11241d] transition-[color,transform] duration-200 hover:text-[#1d4637] active:scale-[0.995]">
                 <InlineHtml html={f.qHtml} />
                 <span
                   aria-hidden="true"
