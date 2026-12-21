@@ -77,17 +77,11 @@ export function HeroCinematic({
     if (!hero) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const cssScrollTimeline =
-      typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()");
     let raf = 0;
     let listening = false;
 
     const setProgress = (value: number) => {
       hero.style.setProperty("--hero-progress", value.toFixed(4));
-    };
-
-    const clearInlineProgress = () => {
-      hero.style.removeProperty("--hero-progress");
     };
 
     const update = () => {
@@ -112,7 +106,7 @@ export function HeroCinematic({
     };
 
     const start = () => {
-      if (cssScrollTimeline || listening) return;
+      if (listening) return;
       listening = true;
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
@@ -133,11 +127,6 @@ export function HeroCinematic({
     const io = new IntersectionObserver(
       (entries) => {
         const visible = entries.some((entry) => entry.isIntersecting);
-        if (cssScrollTimeline) {
-          if (reduceMotion.matches) setProgress(0);
-          else clearInlineProgress();
-          return;
-        }
         if (visible && !reduceMotion.matches) start();
         else {
           stop();
@@ -152,18 +141,15 @@ export function HeroCinematic({
       if (reduceMotion.matches) {
         stop();
         setProgress(0);
-      } else if (cssScrollTimeline) {
-        clearInlineProgress();
       } else {
         start();
       }
     };
 
-    if (cssScrollTimeline && !reduceMotion.matches) clearInlineProgress();
-    else setProgress(0);
+    setProgress(0);
     io.observe(hero);
     reduceMotion.addEventListener("change", onMotionChange);
-    if (!cssScrollTimeline && !reduceMotion.matches) start();
+    if (!reduceMotion.matches) start();
 
     return () => {
       io.disconnect();
