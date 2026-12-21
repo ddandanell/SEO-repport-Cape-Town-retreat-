@@ -13,3 +13,7 @@ dist
 out
 node_modules
 .site-build-*
+*.test.mjs
+test/
+serve.mjs
+ui/
