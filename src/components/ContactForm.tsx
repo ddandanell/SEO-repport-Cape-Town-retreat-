@@ -65,7 +65,7 @@ export function ContactForm({
         sending: "Mengirim…",
         pending: "Mengirim pertanyaan Retreat Partners Anda…",
         fail: "Kami tidak dapat mengirim pertanyaan Anda.",
-        sent: "Terima kasih. Pertanyaan Retreat Partners Anda sudah sampai di meja Denpasar, dan kami akan membalas melalui email.",
+        sent: "Terima kasih. Pesan Anda sudah sampai ke tim Retreat Partners, dan kami akan membalas melalui email.",
         retry: "Kami tidak dapat mengirim pertanyaan Anda. Silakan coba lagi, atau tulis di WhatsApp.",
       }
     : {
@@ -80,7 +80,7 @@ export function ContactForm({
         sending: "Sending…",
         pending: "Sending your Retreat Partners inquiry…",
         fail: "We could not send your inquiry.",
-        sent: "Thank you. Your Retreat Partners inquiry is with the Denpasar desk, and we’ll reply by email.",
+        sent: "Thank you. Your message is with the Retreat Partners team, and we’ll reply by email.",
         retry: "We could not send your inquiry. Please try again, or write on WhatsApp.",
       };
 
