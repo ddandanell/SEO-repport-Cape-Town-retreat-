@@ -158,6 +158,7 @@ export interface LocaleConfig {
     formEmail: string;
     formPhone: string;
     optional: string;
+    required: string;
     phonePh: string;
     area: string;
     areaPh: string;
@@ -216,7 +217,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       open: "Open menu",
       close: "Close menu",
       touch: "Get in touch",
-      villaManagers: "For villa managers",
+      villaManagers: "Trusted by Bali villa management companies",
       explore: "Explore",
       exploreGuide: "this guide",
       exploreRetreats: "retreats",
@@ -257,6 +258,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       formEmail: "Email",
       formPhone: "Phone / WhatsApp",
       optional: "optional",
+      required: "required",
       phonePh: "+62 or your country code",
       area: "Villa name or area in Bali",
       areaPh: "e.g. Ubud or still deciding",
@@ -314,7 +316,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       open: "Buka menu",
       close: "Tutup menu",
       touch: "Hubungi kami",
-      villaManagers: "Untuk pengelola vila",
+      villaManagers: "Dipercaya perusahaan manajemen vila di Bali",
       explore: "Jelajahi",
       exploreGuide: "panduan ini",
       exploreRetreats: "retreat",
@@ -355,6 +357,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       formEmail: "Email",
       formPhone: "Telepon / WhatsApp",
       optional: "opsional",
+      required: "wajib",
       phonePh: "+62 atau kode negara Anda",
       area: "Nama vila atau area di Bali",
       areaPh: "mis. Ubud atau masih memilih",

@@ -219,16 +219,8 @@ export function SiteHeader({
                   {ui.office} · {ui.place}
                 </SheetDescription>
 
-                {/* Sheet Top Bar */}
-                <div className="flex items-center justify-between border-b border-[#f2ede4]/10 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top,0px))]">
-                  <Link
-                    href={homeHref}
-                    onClick={() => setOpen(false)}
-                    className="inline-flex min-h-[44px] items-center gap-2 font-serif text-[18px] tracking-[-0.035em] text-[#f6f2ea] no-underline"
-                  >
-                    <BrandMark svgMarkup={markSvg} className="h-[24px] w-[28px] text-[#d6e69c]" />
-                    <span>Retreat Partners</span>
-                  </Link>
+                {/* Sheet Top Bar: close only, so the header logo stays the single brand mark */}
+                <div className="flex items-center justify-end px-4 pb-2 pt-[max(12px,env(safe-area-inset-top,0px))]">
                   <SheetClose asChild>
                     <button
                       type="button"
@@ -253,21 +245,13 @@ export function SiteHeader({
                       aria-current={k === pageIndex ? "page" : undefined}
                       style={{ ["--nav-i" as string]: k }}
                       className={cn(
-                        "rp-nav-item flex min-h-[48px] items-center justify-between rounded-lg border-b border-[#f2ede4]/10 px-1 py-2 no-underline",
+                        "rp-nav-item flex min-h-[48px] items-center rounded-lg px-1 py-2 font-sans text-[16.5px] font-medium leading-snug tracking-[0.01em] no-underline",
                         k === pageIndex
                           ? "text-[#d6e69c]"
                           : "text-[#f2ede4] hover:text-[#e8f3bd]"
                       )}
                     >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10px] tracking-[0.16em] text-[#d6e69c]/70">
-                          0{k + 1}
-                        </span>
-                        <span className="font-serif text-[19px] leading-tight tracking-[-0.02em]">
-                          {name}
-                        </span>
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 opacity-50" strokeWidth={1.6} aria-hidden="true" />
+                      {name}
                     </Link>
                   ))}
 

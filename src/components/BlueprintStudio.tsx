@@ -53,6 +53,8 @@ const DATA = {
       "No villa booked yet? We work with villa management companies across Bali and can help match a space that fits a small, medium, or larger group of 6 to 25 guests.",
     companyNote:
       "Retreat Partners is based in Denpasar, Bali. Office: Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226. WhatsApp or phone +62 896-7407-2020. Email hello@retreatpartners.id. We reply in English and Indonesian.",
+    briefLabel: "Your brief",
+    addonCount: (n: number) => (n === 1 ? "1 add-on" : `${n} add-ons`),
     waBtn: "Send this brief on WhatsApp",
     contactLink: "Or send via the contact form",
     waPrefix: "[Retreat Partners] Hi Retreat Partners (retreatpartners.id), I would like to plan a Bali villa retreat: ",
@@ -133,6 +135,8 @@ const DATA = {
       "Belum memesan vila? Kami bekerja dengan beberapa perusahaan pengelola vila di Bali dan dapat membantu mencocokkan ruang yang cocok untuk kelompok kecil, sedang, atau lebih besar, 6 sampai 25 tamu.",
     companyNote:
       "Retreat Partners berbasis di Denpasar, Bali. Kantor: Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226. WhatsApp atau telepon +62 896-7407-2020. Email hello@retreatpartners.id. Kami membalas dalam bahasa Inggris dan Indonesia.",
+    briefLabel: "Brief Anda",
+    addonCount: (n: number) => (n === 1 ? "1 tambahan" : `${n} tambahan`),
     waBtn: "Kirim brief ini di WhatsApp",
     contactLink: "Atau lengkapi formulir kontak",
     waPrefix: "[Retreat Partners] Halo Retreat Partners (retreatpartners.id), saya ingin merancang retreat vila: ",
@@ -216,6 +220,12 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
   const f = cfg.focuses.find((item) => item.k === focusKey) || cfg.focuses[0];
   const length = cfg.lengths.find((item) => item.k === lengthKey) || cfg.lengths[1];
   const addonLabels = addons.map((key) => ADDON_LABELS[lang][key]);
+  const briefSummary = [
+    ORGANISER_LABELS[lang][organiserKey],
+    GROUP_LABELS[lang][groupKey],
+    LENGTH_LABELS[lang][lengthKey],
+    cfg.addonCount(addons.length),
+  ].join(" · ");
 
   const waMsg = useMemo(() => {
     const extras = addonLabels.length ? addonLabels.join("; ") : cfg.noneSelected;
@@ -402,8 +412,9 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
               return (
                 <label
                   key={key}
+                  data-checked={checked ? "true" : "false"}
                   className={cn(
-                    "flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-[1.4] transition-[background-color,border-color]",
+                    "rp-addon-row flex min-h-[48px] cursor-pointer items-start gap-3 rounded-xl border px-3.5 py-3 text-[14px] leading-[1.4]",
                     checked
                       ? "border-[#d6e69c] bg-[#d6e69c]/12 text-[#f2ede4]"
                       : "border-[#f2ede4]/16 bg-[#0b1511]/40 text-[#f2ede4] hover:border-[#d6e69c]/50"
@@ -411,10 +422,21 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
                 >
                   <input
                     type="checkbox"
-                    className="mt-1 h-4 w-4 shrink-0 accent-[#d6e69c]"
+                    className="sr-only"
                     checked={checked}
                     onChange={() => toggleAddon(key)}
                   />
+                  <span className="rp-addon-check mt-0.5" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
+                      <path
+                        d="M3.5 8.2 6.4 11l6.1-6.4"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <span>{ADDON_LABELS[lang][key]}</span>
                 </label>
               );
@@ -422,7 +444,15 @@ export function BlueprintStudio({ lang, contactHref }: BlueprintStudioProps) {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+        <p
+          className="mt-6 rounded-xl border border-[#f2ede4]/14 bg-[#13251e]/75 px-4 py-3 text-[14.5px] leading-[1.5] text-[#f2ede4]"
+          aria-live="polite"
+        >
+          <span className="font-semibold text-[#d6e69c]">{cfg.briefLabel}: </span>
+          {briefSummary}
+        </p>
+
+        <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
           <Magnet padding={40} magnetStrength={4} maxOffset={7} wrapperClassName="w-full sm:w-auto">
             <a
               href={waHref}
