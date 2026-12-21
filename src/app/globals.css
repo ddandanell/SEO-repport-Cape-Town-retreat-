@@ -96,7 +96,7 @@
   --text-3xl: clamp(2rem, 1.55rem + 2vw, 3.5rem);
   --text-4xl: clamp(2.5rem, 1.85rem + 3.4vw, 4.75rem);
   --text-display: clamp(3.4rem, 1.35rem + 7.4vw, 8.75rem);
-  --hero-title: clamp(3.35rem, 1.05rem + 8.8vw, 8.85rem);
+  --hero-title: clamp(5.6rem, 12vw, 10.8rem);
   --hero-lead: clamp(1.2rem, 1.04rem + 0.72vw, 1.625rem);
   --hero-kicker: clamp(0.75rem, 0.7rem + 0.22vw, 0.875rem);
   --leading-tight: 0.95;
@@ -364,11 +364,11 @@
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     overflow: hidden;
     min-height: 100vh;
     height: 100vh;
-    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(14px, 3vh, 40px));
+    padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + clamp(8px, 1.5vh, 18px));
     padding-bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
     background: #0b1511;
     color: #f6f2ea;
@@ -439,27 +439,33 @@
   }
 
   .rp-hero-copy {
+    margin-top: clamp(2px, 0.8vh, 10px);
+    margin-bottom: auto;
     transform: translate3d(0, calc(var(--hero-progress, 0) * -22px), 0);
     opacity: calc(1 - var(--hero-progress, 0) * 0.78);
     will-change: transform, opacity;
   }
 
   .rp-hero-kicker {
-    margin-bottom: clamp(14px, 2.2vh, 22px);
+    margin-bottom: clamp(10px, 1.6vh, 16px);
     font-size: var(--hero-kicker);
     letter-spacing: 0.18em;
   }
 
   .rp-hero-title,
   .rp-hero h1 {
-    max-width: min(16.5ch, 100%);
+    max-width: min(18ch, 100%);
     font-size: var(--hero-title);
-    line-height: 0.9;
-    letter-spacing: -0.046em;
+    line-height: 0.92;
+    letter-spacing: -0.052em;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    text-wrap: pretty;
   }
 
   .rp-hero-lead {
-    margin: clamp(18px, 2.6vh, 30px) 0 clamp(22px, 3.2vh, 36px);
+    margin: clamp(14px, 2vh, 22px) 0 clamp(18px, 2.4vh, 28px);
     max-width: min(38ch, 100%);
     font-size: var(--hero-lead);
     line-height: 1.46;
@@ -500,14 +506,20 @@
 
   @media (max-width: 767px) {
     .rp-hero {
-      --hero-title: clamp(3.05rem, 13.6vw, 3.7rem);
+      --hero-title: clamp(4.05rem, 17.4vw, 5.15rem);
       --hero-lead: clamp(1.1875rem, 4.8vw, 1.3125rem);
       --hero-kicker: 0.78125rem;
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 8px);
+    }
+    .rp-hero-copy {
+      margin-top: 2px;
     }
     .rp-hero-title,
     .rp-hero h1 {
       max-width: 100%;
-      line-height: 0.92;
+      line-height: 0.94;
+      letter-spacing: -0.048em;
+      text-wrap: balance;
     }
     .rp-hero-lead {
       max-width: 34ch;
@@ -522,7 +534,7 @@
 
   @media (max-width: 430px) {
     .rp-hero {
-      --hero-title: clamp(3.05rem, 14.1vw, 3.5rem);
+      --hero-title: clamp(4.05rem, 17.35vw, 4.7rem);
     }
     .rp-hero-actions .rp-hero-cta {
       min-height: 52px;
@@ -530,16 +542,23 @@
     }
   }
 
-  @media (max-height: 700px) {
+  @media (max-height: 700px) and (orientation: landscape) {
     .rp-hero {
-      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 10px);
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 8px);
       padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-      --hero-title: clamp(2.35rem, 8.8vw, 3.4rem);
-      --hero-lead: clamp(1.02rem, 2.8vw, 1.2rem);
+      --hero-title: clamp(2.9rem, 8.4vw, 4.6rem);
     }
     .rp-hero-lead {
-      margin: 12px 0 16px;
-      line-height: 1.42;
+      margin: 10px 0 14px;
+    }
+    .rp-hero-edge {
+      margin-top: 10px;
+    }
+  }
+
+  @media (max-height: 700px) and (orientation: portrait) {
+    .rp-hero-lead {
+      margin: 10px 0 14px;
     }
     .rp-hero-edge {
       margin-top: 10px;
