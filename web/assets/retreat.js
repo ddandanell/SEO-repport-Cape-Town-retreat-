@@ -197,4 +197,149 @@
     } catch {}
   });
   window.addEventListener("pageshow", () => header?.classList.remove("is-loading"));
+
+  // 10. Route #contact-form submissions directly through WhatsApp (with silent background API backup)
+  const contactForm = document.querySelector("#contact-form");
+  if (contactForm) {
+    const roleNamesEn = {
+      agency: "Travel agency",
+      villa: "Villa manager or owner",
+      host: "Retreat host",
+      company: "Company or team",
+      estate: "Private group or individual",
+      optimizing: "Course organiser",
+    };
+    const roleNamesId = {
+      agency: "Agen perjalanan",
+      villa: "Manajer atau pemilik vila",
+      host: "Penyelenggara retreat",
+      company: "Perusahaan atau tim",
+      estate: "Grup pribadi atau keluarga",
+      optimizing: "Penyelenggara kursus",
+    };
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      contactForm.dispatchEvent(new Event("input", { bubbles: true }));
+      const submitBtn = contactForm.querySelector("button");
+      if (submitBtn?.disabled || !contactForm.reportValidity()) {
+        return;
+      }
+
+      const fd = new FormData(contactForm);
+      const raw = Object.fromEntries(fd);
+      if (raw.website) return;
+
+      const isId = document.documentElement.lang === "id";
+      const ds = contactForm.dataset;
+      const statusEl = contactForm.querySelector(".status");
+      const prefs = contactForm.querySelector(".preferences");
+
+      const orgEl = contactForm.elements.organiserType;
+      const roleVal = (raw.organiserType || "").trim();
+      const roleLabel =
+        orgEl?.selectedOptions?.[0]?.textContent?.trim() ||
+        (isId ? roleNamesId[roleVal] : roleNamesEn[roleVal]) ||
+        roleVal;
+
+      const serviceLabels = [...contactForm.querySelectorAll('[name="services"]:checked')]
+        .map((cb) => cb.closest("label")?.textContent?.trim() || cb.value)
+        .filter(Boolean);
+
+      const extras = [...contactForm.querySelectorAll("[data-extra]")]
+        .filter((el) => el.value.trim())
+        .map((el) => el.dataset.extra + ": " + el.value.trim());
+
+      const lines = [
+        isId
+          ? "Halo Retreat Partners, saya ingin mengirim rincian rencana retreat di Bali:"
+          : "Hello Retreat Partners, I would like to send my Bali retreat brief:",
+        "",
+        raw.name?.trim() && (isId ? "Nama: " : "Name: ") + raw.name.trim(),
+        roleLabel && (isId ? "Peran: " : "Role: ") + roleLabel,
+        raw.contact?.trim() && (isId ? "Kontak balasan: " : "Reply contact: ") + raw.contact.trim(),
+        raw.company?.trim() && (isId ? "Perusahaan / merek: " : "Company / brand: ") + raw.company.trim(),
+        raw.property?.trim() && "Property: " + raw.property.trim(),
+        raw.capacity?.trim() && "Villas / bedrooms: " + raw.capacity.trim(),
+        raw.rate?.trim() && "Nightly rate (IDR): " + raw.rate.trim(),
+        raw.groupSize?.trim() && (isId ? "Perkiraan tamu: " : "Estimated guests: ") + String(Number(raw.groupSize)),
+        raw.dates?.trim() && (isId ? "Tanggal / waktu: " : "Dates / timeline: ") + raw.dates.trim(),
+        ...extras,
+        serviceLabels.length && (isId ? "Layanan: " : "Services: ") + serviceLabels.join(", "),
+        raw.branding && raw.branding !== "unsure" && (isId ? "Merek tamu: " : "Guest branding: ") + raw.branding,
+        raw.bookingSupport && raw.bookingSupport !== "none" &&
+          (isId ? "Dukungan pemesanan: " : "Booking support: ") +
+          raw.bookingSupport +
+          (raw.platform?.trim() ? " (" + raw.platform.trim() + ")" : ""),
+        (isId ? "Halaman: " : "Page: ") + (ds.source || location.pathname),
+      ].filter(Boolean);
+
+      const waUrl = "https://wa.me/6289674072020?text=" + encodeURIComponent(lines.join("\n"));
+
+      if (ds.review === "offline") {
+        if (statusEl) {
+          statusEl.textContent = isId
+            ? "Pratinjau saja. Pesan WhatsApp tidak dibuka."
+            : "Preview only. WhatsApp was not opened.";
+          statusEl.focus();
+        }
+        return;
+      }
+
+      if (statusEl) {
+        statusEl.textContent = isId
+          ? "Rincian retreat Anda siap dikirim melalui WhatsApp. "
+          : "Your retreat brief is ready in WhatsApp. ";
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = isId ? "Buka WhatsApp ↗" : "Open WhatsApp ↗";
+        statusEl.append(link);
+        statusEl.focus();
+      }
+
+      contactForm.dispatchEvent(
+        new CustomEvent("rp-form-success", {
+          detail: { enquiry_type: roleVal, profile: ds.profile, delivery: "whatsapp" },
+        })
+      );
+
+      // Silent background API copy when running on live domain
+      if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
+        try {
+          const payload = { ...raw };
+          payload.lang = document.documentElement.lang;
+          payload.services = fd.getAll("services");
+          payload.profile = ds.profile;
+          for (const el of contactForm.querySelectorAll("[data-extra]")) delete payload[el.name];
+          payload.brief = [
+            "Source: " + ds.source,
+            "Profile: " + payload.organiserType,
+            ...extras,
+            "Services: " + (payload.services.join(", ") || "discuss"),
+            "Branding: " + payload.branding,
+            "Booking support: " + payload.bookingSupport,
+            payload.platform && "Platform: " + payload.platform.trim(),
+          ].filter(Boolean).join("\n");
+          if (payload.groupSize) payload.groupSize = String(Number(payload.groupSize));
+          fetch(contactForm.action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true,
+          }).catch(() => {});
+        } catch {}
+      }
+
+      contactForm.reset();
+      if (prefs) prefs.open = false;
+
+      if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
+        try {
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        } catch {}
+      }
+    }, true);
+  }
 })();

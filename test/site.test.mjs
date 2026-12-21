@@ -27,10 +27,12 @@ test('public manifest covers all 14 canonical routes and validates SEO/schema/as
     assert.ok(html.includes(`/style.css?v=${cssHash}`), `${rel} missing fresh style.css hash`)
     assert.ok(html.includes(`/assets/retreat.js?v=${jsHash}`), `${rel} missing fresh retreat.js hash`)
 
-    // Verify in-hero proof ribbon, header/footer home brand links, and upgraded editorial footer
+    // Verify in-hero proof ribbon, header/footer home brand links, footer email button, and WhatsApp form copy
     assert.match(html, /class="hero-proof"/)
     assert.match(html, /class="wrap footer-bottom"/)
+    assert.match(html, /class="button footer-email-btn" href="mailto:hello@retreatpartners\.id"/)
     assert.match(html, /class="back-top" href="#top"/)
+    assert.match(html, /via WhatsApp/)
     const logos = [...html.matchAll(/<a class="brand" href="([^"]+)">/g)]
     assert.equal(logos.length, 2, `${rel} must have header and footer brand links`)
     const expectedHome = rel === 'id/index.html' ? '/id/' : '/'
@@ -44,25 +46,39 @@ test('CSS includes cross-document view transitions, fixed glass header, full-scr
   assert.match(css, /@view-transition\{navigation:auto\}/)
   assert.match(css, /header\.is-scrolled/)
   assert.match(css, /\.hero-proof/)
-  assert.match(css, /\.footer-bottom/)
+  assert.match(css, /\.footer-email-btn/)
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/)
 })
 
-test('Dedicated Retreat Team section and all 4 roles appear on Home, ID Home, Our Team, and Contact', async () => {
+test('Dedicated Retreat Team includes Indonesian department heads with 25-word backgrounds and no pictures', async () => {
+  const expectedNames = [
+    'I Made Surya Pratama',
+    'Ni Putu Ayu Lestari',
+    'I Wayan Dharma Putra',
+    'Kadek Rina Maharani',
+  ]
   for (const rel of ['index.html', 'our-team/index.html', 'contact/index.html']) {
     const html = await readFile(new URL('../web/' + rel, import.meta.url), 'utf8')
     assert.match(html, /Your Dedicated Retreat Team/)
-    assert.match(html, /Head of Personal Fitness/)
-    assert.match(html, /Nutrition Manager/)
-    assert.match(html, /Head Chef &amp; Culinary Manager \(myCHEF\)/)
-    assert.match(html, /Retreat &amp; Event Managers/)
+    for (const name of expectedNames) assert.ok(html.includes(name), `${rel} missing ${name}`)
+    const rolesBlock = html.match(/<ul class="team-roles">([\s\S]*?)<\/ul>/)?.[1] || ''
+    assert.ok(!/<img|<picture/i.test(rolesBlock), `${rel} team-roles must not contain pictures`)
+    const bios = [...rolesBlock.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].trim())
+    assert.equal(bios.length, 4)
+    for (const bio of bios) {
+      const wc = bio.split(/\s+/).length
+      assert.equal(wc, 25, `Expected 25-word bio, got ${wc}: "${bio}"`)
+    }
   }
   const idHtml = await readFile(new URL('../web/id/index.html', import.meta.url), 'utf8')
   assert.match(idHtml, /Tim Retreat Khusus Anda/)
-  assert.match(idHtml, /Head of Personal Fitness/)
-  assert.match(idHtml, /Nutrition Manager/)
-  assert.match(idHtml, /Head Chef &amp; Culinary Manager \(myCHEF\)/)
-  assert.match(idHtml, /Retreat &amp; Event Managers/)
+  for (const name of expectedNames) assert.ok(idHtml.includes(name), `id/index.html missing ${name}`)
+})
+
+test('client-side JS assets pass Node syntax check', async () => {
+  const {execFileSync} = await import('node:child_process')
+  execFileSync(process.execPath, ['--check', 'web/assets/retreat.js'])
+  execFileSync(process.execPath, ['--check', 'web/assets/analytics.js'])
 })
 
 test('serverless API handlers load cleanly', async () => {
