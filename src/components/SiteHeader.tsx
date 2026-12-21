@@ -77,6 +77,11 @@ export function SiteHeader({
     };
   }, []);
 
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    return () => document.body.classList.remove("menu-open");
+  }, [open]);
+
   const desktopNavIndices = [1, 2, 3, 4, 5];
 
   return (
@@ -191,7 +196,7 @@ export function SiteHeader({
                   aria-label={open ? ui.close : ui.open}
                   aria-expanded={open}
                   className={cn(
-                    "inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border transition-colors lg:hidden",
+                    "inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border transition-[background-color,transform,border-color] duration-200 active:scale-[0.96] lg:hidden",
                     stuck
                       ? "border-[#11241d]/18 bg-[#11241d]/5 text-[#11241d] hover:bg-[#11241d]/10"
                       : "border-[#f2ede4]/24 bg-[#f2ede4]/8 text-[#f6f2ea] hover:bg-[#f2ede4]/16"
@@ -206,7 +211,8 @@ export function SiteHeader({
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="rp-dark-surface flex h-[100dvh] w-[min(90vw,390px)] flex-col justify-between border-l border-[#f2ede4]/14 bg-[#0b1511] p-0 text-[#f6f2ea] [&>button]:hidden"
+                overlayClassName="rp-nav-overlay"
+                className="rp-nav-sheet rp-dark-surface flex h-[100dvh] w-[min(84vw,332px)] flex-col justify-between border-l border-[#f2ede4]/12 bg-[#0b1511] p-0 text-[#f6f2ea] shadow-none [&>button]:hidden"
               >
                 <SheetTitle className="sr-only">{ui.menu}</SheetTitle>
                 <SheetDescription className="sr-only">
@@ -214,22 +220,22 @@ export function SiteHeader({
                 </SheetDescription>
 
                 {/* Sheet Top Bar */}
-                <div className="flex items-center justify-between border-b border-[#f2ede4]/12 px-5 pb-4 pt-[max(16px,env(safe-area-inset-top,0px))]">
+                <div className="flex items-center justify-between border-b border-[#f2ede4]/10 px-4 pb-3 pt-[max(12px,env(safe-area-inset-top,0px))]">
                   <Link
                     href={homeHref}
                     onClick={() => setOpen(false)}
-                    className="inline-flex min-h-[44px] items-center gap-2 font-serif text-[22px] tracking-[-0.04em] text-[#f6f2ea] no-underline"
+                    className="inline-flex min-h-[44px] items-center gap-2 font-serif text-[18px] tracking-[-0.035em] text-[#f6f2ea] no-underline"
                   >
-                    <BrandMark svgMarkup={markSvg} className="h-[28px] w-[32px] text-[#d6e69c]" />
+                    <BrandMark svgMarkup={markSvg} className="h-[24px] w-[28px] text-[#d6e69c]" />
                     <span>Retreat Partners</span>
                   </Link>
                   <SheetClose asChild>
                     <button
                       type="button"
                       aria-label={ui.close}
-                      className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#f2ede4]/22 bg-[#f2ede4]/8 text-[#f6f2ea]"
+                      className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#f2ede4]/18 bg-[#f2ede4]/8 text-[#f6f2ea] transition-[background-color,transform] duration-200 active:scale-[0.96]"
                     >
-                      <X className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                      <X className="h-[18px] w-[18px]" strokeWidth={1.7} aria-hidden="true" />
                     </button>
                   </SheetClose>
                 </div>
@@ -237,7 +243,7 @@ export function SiteHeader({
                 {/* Sheet Scrollable Links */}
                 <nav
                   aria-label={ui.menu}
-                  className="flex flex-1 flex-col overflow-y-auto px-5 py-4"
+                  className="flex flex-1 flex-col overflow-y-auto px-4 py-2"
                 >
                   {names.map((name, k) => (
                     <Link
@@ -245,32 +251,36 @@ export function SiteHeader({
                       href={routes[k]}
                       onClick={() => setOpen(false)}
                       aria-current={k === pageIndex ? "page" : undefined}
+                      style={{ ["--nav-i" as string]: k }}
                       className={cn(
-                        "flex min-h-[54px] items-center justify-between border-b border-[#f2ede4]/12 py-3 no-underline transition-colors",
+                        "rp-nav-item flex min-h-[48px] items-center justify-between rounded-lg border-b border-[#f2ede4]/10 px-1 py-2 no-underline",
                         k === pageIndex
                           ? "text-[#d6e69c]"
                           : "text-[#f2ede4] hover:text-[#e8f3bd]"
                       )}
                     >
-                      <span className="flex items-baseline gap-3.5">
-                        <span className="font-mono text-[11px] tracking-[0.14em] text-[#d6e69c]/75">
+                      <span className="flex items-baseline gap-3">
+                        <span className="font-mono text-[10px] tracking-[0.16em] text-[#d6e69c]/70">
                           0{k + 1}
                         </span>
-                        <span className="font-serif text-[24px] leading-tight tracking-[-0.02em]">
+                        <span className="font-serif text-[19px] leading-tight tracking-[-0.02em]">
                           {name}
                         </span>
                       </span>
-                      <ArrowRight className="h-4 w-4 opacity-60" strokeWidth={1.6} aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 opacity-50" strokeWidth={1.6} aria-hidden="true" />
                     </Link>
                   ))}
 
-                  <div className="mt-6 flex items-center gap-2">
+                  <div
+                    className="rp-nav-item mt-4 flex items-center gap-2"
+                    style={{ ["--nav-i" as string]: names.length }}
+                  >
                     <a
                       href={enHref}
                       hrefLang="en"
                       lang="en"
                       className={cn(
-                        "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border text-xs font-semibold tracking-[0.14em] no-underline",
+                        "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border text-[11px] font-semibold tracking-[0.14em] no-underline transition-[background-color,transform] duration-200 active:scale-[0.97]",
                         lang === "en"
                           ? "border-[#d6e69c] bg-[#d6e69c] text-[#0b1511]"
                           : "border-[#f2ede4]/20 text-[#f2ede4]"
@@ -283,7 +293,7 @@ export function SiteHeader({
                       hrefLang="id"
                       lang="id"
                       className={cn(
-                        "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border text-xs font-semibold tracking-[0.14em] no-underline",
+                        "inline-flex min-h-[44px] flex-1 items-center justify-center rounded-full border text-[11px] font-semibold tracking-[0.14em] no-underline transition-[background-color,transform] duration-200 active:scale-[0.97]",
                         lang === "id"
                           ? "border-[#d6e69c] bg-[#d6e69c] text-[#0b1511]"
                           : "border-[#f2ede4]/20 text-[#f2ede4]"
@@ -295,23 +305,23 @@ export function SiteHeader({
                 </nav>
 
                 {/* Sheet Bottom Thumb-Zone Actions */}
-                <div className="border-t border-[#f2ede4]/12 bg-[#0f1f19] px-5 pt-4 pb-[max(18px,env(safe-area-inset-bottom,0px))]">
-                  <p className="mb-3 font-mono text-[10px] tracking-[0.14em] text-[#cfc7ba] uppercase">
+                <div className="border-t border-[#f2ede4]/10 bg-[#0f1f19] px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom,0px))]">
+                  <p className="mb-2.5 font-mono text-[10px] tracking-[0.14em] text-[#cfc7ba] uppercase">
                     {ui.place} · {phone}
                   </p>
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="grid grid-cols-2 gap-2">
                     <a
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-3 text-sm font-semibold text-white no-underline hover:bg-[#187a41]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#1f8f4e] px-3 text-[13px] font-semibold text-white no-underline transition-[background-color,transform] duration-200 hover:bg-[#187a41] active:scale-[0.97]"
                     >
                       <WhatsAppIcon />
                       <span>{ui.waUs}</span>
                     </a>
                     <a
                       href={telHref}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#f2ede4]/24 bg-[#162c23] px-3 text-sm font-semibold text-[#f6f2ea] no-underline hover:bg-[#1e3d31]"
+                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-[#f2ede4]/24 bg-[#162c23] px-3 text-[13px] font-semibold text-[#f6f2ea] no-underline transition-[background-color,transform] duration-200 hover:bg-[#1e3d31] active:scale-[0.97]"
                     >
                       <Phone className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
                       <span>{ui.call}</span>

@@ -3,6 +3,7 @@ import type { Viewport } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { SereneScrollReveal } from "@/components/SereneScrollReveal";
 import { RpScrollProgress } from "@/components/RpScrollProgress";
 import "@/app/globals.css";
 
@@ -44,7 +45,10 @@ export function LocaleDocument({ lang, children }: { lang: "en" | "id"; children
             title="Google Tag Manager"
           />
         </noscript>
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          <SereneScrollReveal />
+          {children}
+        </SmoothScrollProvider>
         <Script src="/assets/gtm.js" strategy="lazyOnload" />
         <Script src="/assets/analytics.js" strategy="lazyOnload" />
       </body>
