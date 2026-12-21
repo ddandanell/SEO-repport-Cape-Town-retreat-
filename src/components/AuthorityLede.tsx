@@ -12,8 +12,8 @@ interface AuthorityLedeProps {
 
 /**
  * Editorial authority lede + Recipe #12 (Magic UI NumberTicker semantics, SSR-safe):
- * All stats are strictly factual values directly grounded in site copy (6–25 guests,
- * 7 Bali regions, 1 Denpasar desk, 100% private villa).
+ * All stats are strictly factual values directly grounded in site copy (6-25 guests,
+ * 7 Bali regions, 1 project manager per retreat, 100% private villa).
  */
 export function AuthorityLede({
   pageIndex,
@@ -27,13 +27,13 @@ export function AuthorityLede({
       ? [
           { value: 25, prefix: "6–", suffix: "", label: "Tamu per retreat vila pribadi" },
           { value: 7, prefix: "", suffix: "", label: "Area utama di Bali" },
-          { value: 1, prefix: "", suffix: "", label: "Kontak pimpinan di Denpasar" },
+          { value: 1, prefix: "", suffix: "", label: "Manajer proyek untuk setiap retreat" },
           { value: 100, prefix: "", suffix: "%", label: "Eksklusif di vila Anda sendiri" },
         ]
       : [
           { value: 25, prefix: "6–", suffix: "", label: "Guests per private-villa retreat" },
           { value: 7, prefix: "", suffix: "", label: "Primary Bali areas covered" },
-          { value: 1, prefix: "", suffix: "", label: "Dedicated Denpasar lead contact" },
+          { value: 1, prefix: "", suffix: "", label: "Project manager for every retreat" },
           { value: 100, prefix: "", suffix: "%", label: "Private inside your booked villa" },
         ];
 

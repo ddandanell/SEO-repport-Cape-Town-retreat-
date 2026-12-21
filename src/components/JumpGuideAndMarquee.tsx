@@ -21,7 +21,7 @@ const MARQUEE_EN = [
   "Uluwatu",
   "Sanur",
   "Nusa Dua",
-  "Denpasar Operations Desk",
+  "On the ground in Bali",
   "PersonalFitness.id",
   "myCHEF",
 ];
@@ -34,7 +34,7 @@ const MARQUEE_ID = [
   "Uluwatu",
   "Sanur",
   "Nusa Dua",
-  "Meja Operasional Denpasar",
+  "Tim di lapangan di Bali",
   "PersonalFitness.id",
   "myCHEF",
 ];

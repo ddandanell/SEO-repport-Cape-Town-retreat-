@@ -184,22 +184,22 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
     routes,
     names: ["Home", "Villa partners", "Corporate retreats", "Private retreats", "Programmes", "Our team", "Contact"],
     tags: [
-      "Retreat planning in Bali",
-      "White-label villa partnerships",
-      "Company offsites",
-      "Private wellness retreats",
-      "In-villa programmes",
-      "People & operations",
-      "Denpasar planning desk",
+      "Custom villa retreats in Bali",
+      "For villa owners and partners",
+      "For companies and teams",
+      "For friends, families, and hosts",
+      "Custom for 6 to 25 guests",
+      "Hands-on in Bali",
+      "Talk with our Bali team",
     ],
     titles: [
-      ["Bali retreats,", "beautifully run."],
-      ["Your villas.", "Your name."],
-      ["Corporate retreats", "in Bali."],
-      ["A Bali retreat", "just for you."],
-      ["A wellness day", "at your villa."],
-      ["The team behind", "your retreat."],
-      ["Tell us about", "your plans."],
+      ["Custom retreats", "in Bali."],
+      ["Your villa.", "A full retreat."],
+      ["Bring your team", "to Bali."],
+      ["Your people.", "Your villa."],
+      ["Made around", "your group."],
+      ["We love", "this work."],
+      ["Tell us what", "you want."],
     ],
     jumps: [
       ["Villa spaces", "Ways to retreat", "How we work", "Bali locations"],
@@ -268,7 +268,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       notesPh: "Tell us about the space and your plans",
       website: "Website",
       formNote:
-        "We’ll email the Retreat Partners desk with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call ",
+        "We’ll email the Retreat Partners team with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call ",
       send: "Send inquiry",
       lang: "Language",
     },
@@ -282,22 +282,22 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
     routes: routesId,
     names: ["Beranda", "Partner vila", "Corporate retreat", "Retreat pribadi", "Program", "Tim kami", "Kontak"],
     tags: [
-      "Perencanaan retreat di Bali",
-      "Kemitraan vila white-label",
-      "Offsite perusahaan",
-      "Wellness retreat pribadi",
-      "Program di dalam vila",
-      "Orang & operasional",
-      "Meja perencanaan Denpasar",
+      "Retreat vila custom di Bali",
+      "Untuk pemilik dan mitra vila",
+      "Untuk perusahaan dan tim",
+      "Untuk sahabat, keluarga, dan tuan rumah",
+      "Custom untuk 6 sampai 25 tamu",
+      "Turun langsung di Bali",
+      "Bicara dengan tim Bali kami",
     ],
     titles: [
-      ["Retreat Bali,", "dijalankan dengan rapi."],
-      ["Vila Anda.", "Nama Anda."],
-      ["Corporate retreat", "di Bali."],
-      ["Retreat Bali", "hanya untuk Anda."],
-      ["Hari wellness", "di vila Anda."],
-      ["Tim di balik", "retreat Anda."],
-      ["Ceritakan", "rencana Anda."],
+      ["Retreat custom", "di Bali."],
+      ["Vila Anda.", "Retreat lengkap."],
+      ["Ajak tim Anda", "ke Bali."],
+      ["Orang Anda.", "Vila Anda."],
+      ["Dibuat untuk", "grup Anda."],
+      ["Kami suka", "kerja ini."],
+      ["Ceritakan apa", "yang Anda mau."],
     ],
     jumps: [
       ["Ruang vila", "Cara retreat", "Cara kami bekerja", "Lokasi Bali"],
@@ -366,7 +366,7 @@ export const LOCALES: Record<Lang, LocaleConfig> = {
       notesPh: "Ceritakan ruang dan rencana Anda",
       website: "Situs web",
       formNote:
-        "Kami akan mengirim detail ini ke meja Retreat Partners melalui email. Mohon jangan sertakan informasi kesehatan dan detail tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ",
+        "Kami akan mengirim detail ini ke tim Retreat Partners melalui email. Mohon jangan sertakan informasi kesehatan dan detail tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ",
       send: "Kirim pertanyaan",
       lang: "Bahasa",
     },
@@ -447,8 +447,8 @@ export function buildStructuredData(i: number, lang: Lang): Record<string, unkno
   const languages = ["English", "Indonesian"];
   const orgDescription =
     lang === "id"
-      ? "Retreat Partners adalah perencana retreat Bali yang berbasis di Denpasar. Kami merencanakan dan menjalankan retreat vila pribadi untuk pengelola vila, perusahaan, dan kelompok pribadi. Satu kontak meja Denpasar memegang brief, didukung tim operasional Bali yang besar dan mapan serta jaringan mitra, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien."
-      : "Retreat Partners is a Denpasar-based Bali retreat planner that plans and runs private-villa retreats for villa managers, companies and private groups. One Denpasar desk contact holds the brief, backed by a large, established Bali operations team and partner network covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client's villa.";
+      ? "Retreat Partners membantu membangun dan menjalankan retreat vila custom di Bali. Kami ada di lapangan, dan setiap retreat punya manajer proyek serta tim sendiri. Kami bekerja dengan pengelola vila, perusahaan, dan kelompok pribadi, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien."
+      : "Retreat Partners helps build and run custom villa retreats in Bali. We are on the ground ourselves, and every retreat gets its own project manager and team. We work with villa managers, companies and private groups, covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client's villa.";
   const disambiguating =
     lang === "id"
       ? "Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com)."

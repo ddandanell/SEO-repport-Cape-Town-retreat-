@@ -7,8 +7,8 @@ const locales={
  en:{
   lang:'en', og:'en_US', ogAlt:'id_ID', prefix:'', pages, routes,
   names:['Home','Villa partners','Corporate retreats','Private retreats','Programmes','Our team','Contact'],
-  tags:['Retreat planning in Bali','White-label villa partnerships','Company offsites','Private wellness retreats','In-villa programmes','People & operations','Denpasar planning desk'],
-  titles:[['Bali retreats,','beautifully run.'],['Your villas.','Your name.'],['Corporate retreats','in Bali.'],['A Bali retreat','just for you.'],['A wellness day','at your villa.'],['The team behind','your retreat.'],['Tell us about','your plans.']],
+  tags:['Custom villa retreats in Bali','For villa owners and partners','For companies and teams','For friends, families, and hosts','Custom for 6 to 25 guests','Hands-on in Bali','Talk with our Bali team'],
+  titles:[['Custom retreats','in Bali.'],['Your villa.','A full retreat.'],['Bring your team','to Bali.'],['Your people.','Your villa.'],['Made around','your group.'],['We love','this work.'],['Tell us what','you want.']],
   jumps:[
    ['Villa spaces','Ways to retreat','How we work','Bali locations'],
    ['White label','Guest services','Operations','Pilot process'],
@@ -37,15 +37,15 @@ const locales={
    phonePh:'+62 or your country code', area:'Villa name or area in Bali', areaPh:'e.g. Ubud or still deciding',
    dates:'Preferred dates', datesPh:'Dates or month', guests:'Expected guests', guestsPh:'If known',
    notes:'What matters most to you?', notesPh:'Tell us about the space and your plans', website:'Website',
-   formNote:'We’ll email the Retreat Partners desk with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call ',
+   formNote:'We’ll email the Retreat Partners team with these details. Please keep health information and sensitive guest details out of this first message. You can also write on WhatsApp or call ',
    send:'Send inquiry', lang:'Language'
   }
  },
  id:{
   lang:'id', og:'id_ID', ogAlt:'en_US', prefix:'/id', pages:pagesId, routes:routesId,
   names:['Beranda','Partner vila','Corporate retreat','Retreat pribadi','Program','Tim kami','Kontak'],
-  tags:['Perencanaan retreat di Bali','Kemitraan vila white-label','Offsite perusahaan','Wellness retreat pribadi','Program di dalam vila','Orang & operasional','Meja perencanaan Denpasar'],
-  titles:[['Retreat Bali,','dijalankan dengan rapi.'],['Vila Anda.','Nama Anda.'],['Corporate retreat','di Bali.'],['Retreat Bali','hanya untuk Anda.'],['Hari wellness','di vila Anda.'],['Tim di balik','retreat Anda.'],['Ceritakan','rencana Anda.']],
+  tags:['Retreat vila custom di Bali','Untuk pemilik dan mitra vila','Untuk perusahaan dan tim','Untuk sahabat, keluarga, dan tuan rumah','Custom untuk 6 sampai 25 tamu','Turun langsung di Bali','Bicara dengan tim Bali kami'],
+  titles:[['Retreat custom','di Bali.'],['Vila Anda.','Retreat lengkap.'],['Ajak tim Anda','ke Bali.'],['Orang Anda.','Vila Anda.'],['Dibuat untuk','grup Anda.'],['Kami suka','kerja ini.'],['Ceritakan apa','yang Anda mau.']],
   jumps:[
    ['Ruang vila','Cara retreat','Cara kami bekerja','Lokasi Bali'],
    ['White label','Layanan tamu','Operasional','Proses uji coba'],
@@ -74,7 +74,7 @@ const locales={
    phonePh:'+62 atau kode negara Anda', area:'Nama vila atau area di Bali', areaPh:'mis. Ubud atau masih memilih',
    dates:'Tanggal yang diinginkan', datesPh:'Tanggal atau bulan', guests:'Perkiraan tamu', guestsPh:'Jika sudah diketahui',
    notes:'Apa yang paling penting bagi Anda?', notesPh:'Ceritakan ruang dan rencana Anda', website:'Situs web',
-   formNote:'Kami akan mengirim detail ini ke meja Retreat Partners melalui email. Mohon jangan sertakan informasi kesehatan dan detail tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ',
+   formNote:'Kami akan mengirim detail ini ke tim Retreat Partners melalui email. Mohon jangan sertakan informasi kesehatan dan detail tamu yang sensitif dalam pesan pertama ini. Anda juga dapat menulis di WhatsApp atau menelepon ',
    send:'Kirim pertanyaan', lang:'Bahasa'
   }
  }
@@ -125,8 +125,8 @@ function metadata(i,base,v,live,lang){
  const heroAlt=lang==='id'&&images[i][0].altId?images[i][0].altId:images[i][0].alt;
  const languages=['English','Indonesian'];
  const orgDescription=lang==='id'
-  ?'Retreat Partners adalah perencana retreat Bali yang berbasis di Denpasar. Kami merencanakan dan menjalankan retreat vila pribadi untuk pengelola vila, perusahaan, dan kelompok pribadi. Satu kontak meja Denpasar memegang brief, didukung tim operasional Bali yang besar dan mapan serta jaringan mitra, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien.'
-  :'Retreat Partners is a Denpasar-based Bali retreat planner that plans and runs private-villa retreats for villa managers, companies and private groups. One Denpasar desk contact holds the brief, backed by a large, established Bali operations team and partner network covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client\'s villa.';
+  ?'Retreat Partners membantu membangun dan menjalankan retreat vila custom di Bali. Kami ada di lapangan, dan setiap retreat punya manajer proyek serta tim sendiri. Kami bekerja dengan pengelola vila, perusahaan, dan kelompok pribadi, termasuk pelatih PersonalFitness.id, chef pribadi, yoga, dan aktivitas tim di vila klien.'
+  :'Retreat Partners helps build and run custom villa retreats in Bali. We are on the ground ourselves, and every retreat gets its own project manager and team. We work with villa managers, companies and private groups, covering PersonalFitness.id trainers, private chefs, yoga and team activities at the client\'s villa.';
  const disambiguating=lang==='id'
   ?'Retreat Partners (retreatpartners.id), yang berbasis di Denpasar, merencanakan retreat vila pribadi. Perusahaan ini tidak berafiliasi dengan Bali Retreat Partners (baliretreatpartners.com).'
   :'Retreat Partners (retreatpartners.id), based in Denpasar, plans private-villa retreats. It is not affiliated with Bali Retreat Partners (baliretreatpartners.com).';
@@ -285,7 +285,7 @@ function blueprint(lang){
  const cfg=isId?{
   eyebrow:'Studio Rancangan Retreat Vila',
   title:'Rancang urutan hari <em>vila Anda.</em>',
-  intro:'Pilih ukuran grup, fokus, dan durasi. Lihat kru operasional di lokasi, pemetaan ruang vila, dan jadwal harian yang langsung siap dikirim ke meja Denpasar kami.',
+  intro:'Pilih jumlah tamu, fokus, dan ritme. Lihat rencana hari yang sederhana, lalu kirim ke tim Bali kami. Kami bantu wujudkan retreat-nya.',
   groupLabel:'Jumlah tamu',
   focusLabel:'Fokus program',
   cadenceLabel:'Durasi',
@@ -308,7 +308,7 @@ function blueprint(lang){
  }:{
   eyebrow:'Live Villa Retreat Blueprint',
   title:'Design your villa <em>running order.</em>',
-  intro:'Select your group size, focus, and cadence. Preview your on-site operations crew, villa footprint, and daily flow, then send the exact brief straight to our Denpasar desk.',
+  intro:'Pick your group size, focus, and pace. See a simple day plan, then send it to our Bali team and we will help you build the retreat.',
   groupLabel:'Group size',
   focusLabel:'Retreat focus',
   cadenceLabel:'Cadence',

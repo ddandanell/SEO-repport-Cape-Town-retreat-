@@ -19,7 +19,7 @@ const DATA = {
     titleA: "Design your villa",
     titleEm: "running order.",
     intro:
-      "Select your group size, focus, and cadence. Preview your on-site operations crew, villa footprint, and daily flow, then send the exact brief straight to our Denpasar desk.",
+      "Pick your group size, focus, and pace. See a simple day plan, then send it to our Bali team and we will help you build the retreat.",
     groupLabel: "Group size",
     focusLabel: "Retreat focus",
     cadenceLabel: "Cadence",
@@ -80,7 +80,7 @@ const DATA = {
     titleA: "Rancang urutan hari",
     titleEm: "vila Anda.",
     intro:
-      "Pilih ukuran grup, fokus, dan durasi. Lihat kru operasional di lokasi, pemetaan ruang vila, dan jadwal harian yang langsung siap dikirim ke meja Denpasar kami.",
+      "Pilih jumlah tamu, fokus, dan ritme. Lihat rencana hari yang sederhana, lalu kirim ke tim Bali kami. Kami bantu wujudkan retreat-nya.",
     groupLabel: "Jumlah tamu",
     focusLabel: "Fokus program",
     cadenceLabel: "Durasi",
