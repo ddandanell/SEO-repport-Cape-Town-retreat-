@@ -134,7 +134,7 @@
   // 8. Below-the-fold scroll-reveal choreography (never touches hero or initial viewport)
   if (!reduced.matches && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(
-      ".section h2, .pathrow, .specialty, .commercial > div, .stages li, .steps li, .time, .leadrole, .branches a, .formats > div, .handover .wrap > *, .copy > h3, .copy > img"
+      ".section h2, .pathrow, .specialty, .team-roles li, .commercial > div, .stages li, .steps li, .time, .leadrole, .branches a, .formats > div, .handover .wrap > *, .copy > h3, .copy > img"
     );
     const fold = window.innerHeight * 0.92;
     const rev = new IntersectionObserver((entries) => {

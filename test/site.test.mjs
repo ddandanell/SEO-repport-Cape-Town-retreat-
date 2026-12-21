@@ -48,6 +48,23 @@ test('CSS includes cross-document view transitions, fixed glass header, full-scr
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/)
 })
 
+test('Dedicated Retreat Team section and all 4 roles appear on Home, ID Home, Our Team, and Contact', async () => {
+  for (const rel of ['index.html', 'our-team/index.html', 'contact/index.html']) {
+    const html = await readFile(new URL('../web/' + rel, import.meta.url), 'utf8')
+    assert.match(html, /Your Dedicated Retreat Team/)
+    assert.match(html, /Head of Personal Fitness/)
+    assert.match(html, /Nutrition Manager/)
+    assert.match(html, /Head Chef &amp; Culinary Manager \(myCHEF\)/)
+    assert.match(html, /Retreat &amp; Event Managers/)
+  }
+  const idHtml = await readFile(new URL('../web/id/index.html', import.meta.url), 'utf8')
+  assert.match(idHtml, /Tim Retreat Khusus Anda/)
+  assert.match(idHtml, /Head of Personal Fitness/)
+  assert.match(idHtml, /Nutrition Manager/)
+  assert.match(idHtml, /Head Chef &amp; Culinary Manager \(myCHEF\)/)
+  assert.match(idHtml, /Retreat &amp; Event Managers/)
+})
+
 test('serverless API handlers load cleanly', async () => {
   const contact = await import('../api/contact.js')
   const inbound = await import('../api/inbound.js')
