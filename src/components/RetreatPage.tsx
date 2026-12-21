@@ -390,6 +390,37 @@ export function RetreatPage({ pageIndex, lang }: { pageIndex: number; lang: Lang
                 html={formatInlineHtml(p.intro[1] || p.intro[0], pageIndex, lang)}
                 className="rp-prose mt-5 max-w-[44ch] text-[16.5px] leading-[1.6] text-[#2c3f37]"
               />
+              <div className="mt-6 max-w-[48ch] rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-5">
+                <p className="text-[13px] font-semibold tracking-[0.08em] text-[#224e3e] uppercase">
+                  {lang === "id" ? "Yang perlu diceritakan" : "What to tell us"}
+                </p>
+                <p className="mt-2 text-[15.5px] leading-[1.58] text-[#2c3f37]">
+                  {lang === "id"
+                    ? "Anda memimpin retreat dan membawa kelompok Anda. Kami adalah mitra operasional di lapangan di Bali: kami mengoordinasikan chef, pelatih, transportasi, dan dukungan di lokasi. Jika Anda membagikan tamu yang membayar, tuan rumah atau staf, apa yang sudah dipesan, tanggal, dan batas belanja jika ada, kami bisa cepat kembali dengan satu total yang jelas. Jika vila belum dipesan, kami dapat membantu mencocokkan lokasi untuk 6 sampai 25 tamu. Setiap penawaran menunjukkan apa yang termasuk dan apa yang ekstra."
+                    : "You lead the retreat and bring your group. We are your on-the-ground operational partner in Bali, coordinating chefs, trainers, transport, and on-site support. Sharing paying guests, hosts or staff, what's already booked, dates, and any spending limit helps us come back fast with one clear total. If you have not booked a villa yet, we can help match a location for 6 to 25 guests. Every quote shows what's included and what's extra."}
+                </p>
+              </div>
+              <div className="mt-5 max-w-[48ch] text-[14.5px] leading-[1.58] text-[#2c3f37]">
+                <p className="font-semibold text-[#11241d]">
+                  {lang === "id" ? "Retreat Partners, Denpasar, Bali" : "Retreat Partners, Denpasar, Bali"}
+                </p>
+                <p className="mt-1">
+                  Jl. Tukad Barito Timur III No.16, Panjer, Denpasar Selatan, Kota Denpasar, Bali 80226
+                </p>
+                <p className="mt-1">
+                  {lang === "id" ? "WhatsApp atau telepon " : "WhatsApp or phone "}
+                  <a href={TEL_HREF} className="font-semibold text-[#11241d] underline">
+                    {PHONE}
+                  </a>
+                  {lang === "id" ? ". Email " : ". Email "}
+                  <a href={MAIL_HREF} className="font-semibold text-[#11241d] underline">
+                    {EMAIL}
+                  </a>
+                  {lang === "id"
+                    ? ". Kami membalas dalam bahasa Inggris dan Indonesia."
+                    : ". We reply in English and Indonesian."}
+                </p>
+              </div>
             </div>
 
             <ContactForm

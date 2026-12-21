@@ -5,6 +5,38 @@ import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
+import {
+  ADDON_KEYS,
+  ADDON_LABELS,
+  BOOKED_KEYS,
+  BOOKED_LABELS,
+  DEPOSIT_KEYS,
+  DEPOSIT_LABELS,
+  FOCUS_KEYS,
+  FOCUS_LABELS,
+  GROUP_KEYS,
+  GROUP_LABELS,
+  HASH_ORGANISER,
+  LENGTH_KEYS,
+  LENGTH_LABELS,
+  MEAL_KEYS,
+  MEAL_LABELS,
+  ORGANISER_KEYS,
+  ORGANISER_LABELS,
+  ROOM_KEYS,
+  ROOM_LABELS,
+  isKey,
+  parseAddonKeys,
+  type AddonKey,
+  type BookedKey,
+  type DepositKey,
+  type FocusKey,
+  type GroupKey,
+  type LengthKey,
+  type MealKey,
+  type OrganiserKey,
+  type RoomKey,
+} from "@/lib/enquiry-options";
 
 interface ContactFormProps {
   lang: "en" | "id";
@@ -36,11 +68,11 @@ interface ContactFormProps {
   };
 }
 
-/**
- * Contact Inquiry Form rebuilt with shadcn/ui Input, Textarea, and Button.
- * Preserves exact field IDs/names, honeypot, /api/contact POST, GTM custom events,
- * and >= 16px input text (prevents iOS auto-zoom).
- */
+const fieldClass =
+  "h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal";
+const selectClass =
+  "min-h-[48px] w-full rounded-[10px] border border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal text-[#11241d] outline-none transition-shadow focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/20";
+
 export function ContactForm({
   lang,
   telHref,
@@ -54,43 +86,92 @@ export function ContactForm({
   const isId = lang === "id";
   const copy = isId
     ? {
-        area: ["Nama vila atau area di Bali", "Portofolio vila atau area di Bali"],
-        notes: [
-          "Apa yang akan membuat ini berhasil bagi Anda?",
-          "Berapa vila? Ceritakan properti uji coba.",
-          "Tujuan lokakarya, waktu, dan preferensi aktivitas",
-          "Yoga, gerak, privasi, atau waktu untuk beristirahat",
-        ],
+        area: "Nama vila atau area di Bali",
+        areaVilla: "Portofolio vila atau area di Bali",
+        notesPh: "Ceritakan kelompok, ruang, dan rencana Anda",
         missing: "Mohon isi nama, email, dan pesan singkat.",
         sending: "Mengirim…",
         pending: "Mengirim pertanyaan Retreat Partners Anda…",
         fail: "Kami tidak dapat mengirim pertanyaan Anda.",
         sent: "Terima kasih. Pesan Anda sudah sampai ke tim Retreat Partners, dan kami akan membalas melalui email.",
         retry: "Kami tidak dapat mengirim pertanyaan Anda. Silakan coba lagi, atau tulis di WhatsApp.",
+        staff: "Tuan rumah atau staf yang juga perlu tempat tidur atau makan",
+        staffPh: "Jika ada",
+        deposit: "Apakah tamu sudah membayar deposit?",
+        booked: "Apa yang sudah dipesan?",
+        villaMatch:
+          "Belum ada vila? Kami bekerja dengan beberapa perusahaan pengelola vila di Bali dan dapat membantu mencocokkan lokasi yang cocok untuk 6 sampai 25 tamu.",
+        meals: "Makan dan kebutuhan diet",
+        mealsNote: "Centang yang relevan.",
+        allergiesPh: "Alergi atau catatan diet singkat",
+        addons: "Tambahan yang dipilih",
+        addonsNote: "Disepakati per pemesanan. Tidak ada harga di sini.",
+        spend: "Batas belanja",
+        spendPh: "Jika ada batas, tulis di sini",
+        spendCovers: "Batas itu untuk apa?",
+        spendCoversPh: "Misalnya makan, aktivitas, atau seluruh program",
+        rooms: "Preferensi kamar",
+        roomsPh: "Pilih jika sudah tahu",
+        approver: "Siapa yang menyetujui?",
+        approverPh: "Nama atau peran, jika sudah jelas",
+        choose: "Pilih jika sudah tahu",
+        fromBlueprint: "Dari rancangan retreat Anda",
+        paying: "Tamu yang membayar (6–25)",
       }
     : {
-        area: ["Villa name or area in Bali", "Villa portfolio or area in Bali"],
-        notes: [
-          "What would make this work for you?",
-          "How many villas? Tell us about the pilot property.",
-          "Workshop goals, timing and activity preferences",
-          "Yoga, movement, privacy or time to rest",
-        ],
+        area: "Villa name or area in Bali",
+        areaVilla: "Villa portfolio or area in Bali",
+        notesPh: "Tell us about the group, the space, and your plans",
         missing: "Please add your name, email and a short message.",
         sending: "Sending…",
         pending: "Sending your Retreat Partners inquiry…",
         fail: "We could not send your inquiry.",
         sent: "Thank you. Your message is with the Retreat Partners team, and we’ll reply by email.",
         retry: "We could not send your inquiry. Please try again, or write on WhatsApp.",
+        staff: "Hosts or staff who also need beds or meals",
+        staffPh: "If any",
+        deposit: "Have guests paid a deposit yet?",
+        booked: "What is already booked?",
+        villaMatch:
+          "No villa yet? We work with villa management companies across Bali and can help match a location that fits 6 to 25 guests.",
+        meals: "Meals and dietary needs",
+        mealsNote: "Tick what applies.",
+        allergiesPh: "Allergies or a short dietary note",
+        addons: "Selected add-ons",
+        addonsNote: "Agreed per booking. No prices here.",
+        spend: "Spending limit",
+        spendPh: "If you have a limit, write it here",
+        spendCovers: "What should that limit cover?",
+        spendCoversPh: "For example meals, activities, or the full programme",
+        rooms: "Room preference",
+        roomsPh: "Choose if you already know",
+        approver: "Who signs off or approves?",
+        approverPh: "Name or role, if known",
+        choose: "Choose if you already know",
+        fromBlueprint: "From your retreat blueprint",
+        paying: "Paying guests (6–25)",
       };
 
-  const [typeIdx, setTypeIdx] = useState(0);
+  const [organiser, setOrganiser] = useState<OrganiserKey>("general");
   const [name, setName] = useState("");
   const [addr, setAddr] = useState("");
   const [phoneVal, setPhoneVal] = useState("");
   const [place, setPlace] = useState("");
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("");
+  const [staff, setStaff] = useState("");
+  const [deposit, setDeposit] = useState<DepositKey | "">("");
+  const [booked, setBooked] = useState<BookedKey | "">("");
+  const [meals, setMeals] = useState<MealKey[]>([]);
+  const [dietary, setDietary] = useState("");
+  const [addons, setAddons] = useState<AddonKey[]>([]);
+  const [spend, setSpend] = useState("");
+  const [spendCovers, setSpendCovers] = useState("");
+  const [rooms, setRooms] = useState<RoomKey | "">("");
+  const [approver, setApprover] = useState("");
+  const [focus, setFocus] = useState<FocusKey | "">("");
+  const [length, setLength] = useState<LengthKey | "">("");
+  const [groupBand, setGroupBand] = useState<GroupKey | "">("");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -100,16 +181,74 @@ export function ContactForm({
   });
 
   useEffect(() => {
-    const syncHash = () => {
-      const idx = ({ "#villa-partners": 1, "#corporate-retreats": 2, "#private-wellness-retreats": 3 } as Record<string, number>)[
-        window.location.hash
-      ];
-      if (idx !== undefined) setTypeIdx(idx);
+    const applyFromLocation = () => {
+      const params = new URLSearchParams(window.location.search);
+      const organiserParam = params.get("organiser") || "";
+      if (isKey(organiserParam, ORGANISER_KEYS)) setOrganiser(organiserParam);
+      else {
+        const hashed = HASH_ORGANISER[window.location.hash];
+        if (hashed) setOrganiser(hashed);
+      }
+
+      const groupParam = params.get("group") || "";
+      if (isKey(groupParam, GROUP_KEYS)) {
+        setGroupBand(groupParam);
+      }
+
+      const focusParam = params.get("focus") || "";
+      if (isKey(focusParam, FOCUS_KEYS)) setFocus(focusParam);
+
+      const lengthParam = params.get("length") || "";
+      if (isKey(lengthParam, LENGTH_KEYS)) setLength(lengthParam);
+
+      const addonParam = parseAddonKeys(params.get("addons"));
+      if (addonParam.length) setAddons(addonParam);
     };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
+    applyFromLocation();
+    window.addEventListener("hashchange", applyFromLocation);
+    window.addEventListener("popstate", applyFromLocation);
+    return () => {
+      window.removeEventListener("hashchange", applyFromLocation);
+      window.removeEventListener("popstate", applyFromLocation);
+    };
   }, []);
+
+  const toggleMeal = (key: MealKey) => {
+    setMeals((current) =>
+      current.includes(key) ? current.filter((item) => item !== key) : MEAL_KEYS.filter((item) => item === key || current.includes(item))
+    );
+  };
+
+  const toggleAddon = (key: AddonKey) => {
+    setAddons((current) =>
+      current.includes(key) ? current.filter((item) => item !== key) : ADDON_KEYS.filter((item) => item === key || current.includes(item))
+    );
+  };
+
+  const resetForm = () => {
+    setOrganiser("general");
+    setName("");
+    setAddr("");
+    setPhoneVal("");
+    setPlace("");
+    setDates("");
+    setGuests("");
+    setStaff("");
+    setDeposit("");
+    setBooked("");
+    setMeals([]);
+    setDietary("");
+    setAddons([]);
+    setSpend("");
+    setSpendCovers("");
+    setRooms("");
+    setApprover("");
+    setFocus("");
+    setLength("");
+    setGroupBand("");
+    setNotes("");
+    setWebsite("");
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -132,9 +271,26 @@ export function ContactForm({
           area: place.trim(),
           dates: dates.trim(),
           groupSize: guests.trim(),
-          type: ui.formOptions[typeIdx],
+          payingGuests: guests.trim(),
+          staffCount: staff.trim(),
+          type: ORGANISER_LABELS[lang][organiser],
+          organiserType: organiser,
+          organiserLabel: ORGANISER_LABELS[lang][organiser],
+          depositStage: deposit,
+          bookedStatus: booked,
+          meals,
+          dietaryNotes: dietary.trim(),
+          addons,
+          spendLimit: spend.trim(),
+          spendCovers: spendCovers.trim(),
+          roomPreference: rooms,
+          approver: approver.trim(),
+          focus,
+          length,
+          groupBand,
           message: notes.trim(),
           website: website.trim(),
+          lang,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -142,17 +298,12 @@ export function ContactForm({
         setStatus({ text: result.error || copy.fail, state: "error" });
         form.dispatchEvent(new CustomEvent("rp-form-error", { detail: { error_type: "server" } }));
       } else {
-        setName("");
-        setAddr("");
-        setPhoneVal("");
-        setPlace("");
-        setDates("");
-        setGuests("");
-        setNotes("");
-        setWebsite("");
+        resetForm();
         setStatus({ text: copy.sent, state: "sent" });
         form.dispatchEvent(
-          new CustomEvent("rp-form-success", { detail: { enquiry_type: ui.formOptions[typeIdx] } })
+          new CustomEvent("rp-form-success", {
+            detail: { enquiry_type: ORGANISER_LABELS[lang][organiser] },
+          })
         );
       }
     } catch {
@@ -162,6 +313,12 @@ export function ContactForm({
       setSubmitting(false);
     }
   };
+
+  const blueprintBits = [
+    groupBand ? (isId ? `Kelompok: ${GROUP_LABELS.id[groupBand]}` : `Group: ${GROUP_LABELS.en[groupBand]}`) : "",
+    focus ? FOCUS_LABELS[lang][focus] : "",
+    length ? LENGTH_LABELS[lang][length] : "",
+  ].filter(Boolean);
 
   return (
     <div className="rounded-2xl border border-[#11241d]/12 bg-[#fffef9] p-5 shadow-[var(--shadow-md)] sm:p-8">
@@ -174,17 +331,26 @@ export function ContactForm({
         onSubmit={handleSubmit}
         className="grid gap-4"
       >
+        {blueprintBits.length > 0 && (
+          <p className="rounded-[10px] border border-[#11241d]/12 bg-[#f6f2ea]/70 px-3.5 py-3 text-[14px] leading-[1.5] text-[#2c3f37]">
+            <strong className="font-semibold text-[#11241d]">{copy.fromBlueprint}: </strong>
+            {blueprintBits.join(" · ")}
+          </p>
+        )}
+
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
           <span>{ui.formType}</span>
           <select
             id="type"
             name="type"
-            value={ui.formOptions[typeIdx]}
-            onChange={(e) => setTypeIdx(e.target.selectedIndex)}
-            className="min-h-[48px] w-full rounded-[10px] border border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal text-[#11241d] outline-none transition-shadow focus-visible:border-[#11241d] focus-visible:ring-2 focus-visible:ring-[#11241d]/20"
+            value={organiser}
+            onChange={(e) => setOrganiser(e.target.value as OrganiserKey)}
+            className={selectClass}
           >
-            {ui.formOptions.map((o) => (
-              <option key={o}>{o}</option>
+            {ORGANISER_KEYS.map((key) => (
+              <option key={key} value={key}>
+                {ORGANISER_LABELS[lang][key]}
+              </option>
             ))}
           </select>
         </label>
@@ -199,7 +365,7 @@ export function ContactForm({
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+            className={fieldClass}
           />
         </label>
 
@@ -214,7 +380,7 @@ export function ContactForm({
             required
             value={addr}
             onChange={(e) => setAddr(e.target.value)}
-            className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+            className={fieldClass}
           />
         </label>
 
@@ -231,12 +397,15 @@ export function ContactForm({
             placeholder={ui.phonePh}
             value={phoneVal}
             onChange={(e) => setPhoneVal(e.target.value)}
-            className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+            className={fieldClass}
           />
         </label>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-          <span id="area-label">{copy.area[typeIdx === 1 ? 1 : 0]}</span>
+          <span id="area-label">
+            {organiser === "villa" ? copy.areaVilla : copy.area}{" "}
+            <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </span>
           <Input
             id="place"
             name="area"
@@ -244,13 +413,15 @@ export function ContactForm({
             placeholder={ui.areaPh}
             value={place}
             onChange={(e) => setPlace(e.target.value)}
-            className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+            className={fieldClass}
           />
         </label>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-            <span>{ui.dates}</span>
+            <span>
+              {ui.dates} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
             <Input
               id="dates"
               name="dates"
@@ -258,24 +429,223 @@ export function ContactForm({
               placeholder={ui.datesPh}
               value={dates}
               onChange={(e) => setDates(e.target.value)}
-              className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+              className={fieldClass}
             />
           </label>
           <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
-            <span>{ui.guests}</span>
+            <span>
+              {copy.paying} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
             <Input
               id="guests"
               name="groupSize"
               type="number"
               inputMode="numeric"
-              min={1}
+              min={6}
+              max={25}
               placeholder={ui.guestsPh}
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="h-12 rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 px-3.5 text-[16px] font-normal"
+              className={fieldClass}
             />
           </label>
         </div>
+
+        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+          <span>
+            {copy.staff} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </span>
+          <Input
+            id="staff"
+            name="staffCount"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={20}
+            placeholder={copy.staffPh}
+            value={staff}
+            onChange={(e) => setStaff(e.target.value)}
+            className={fieldClass}
+          />
+        </label>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>
+              {copy.deposit} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+            <select
+              id="deposit"
+              name="depositStage"
+              value={deposit}
+              onChange={(e) => setDeposit(e.target.value as DepositKey | "")}
+              className={selectClass}
+            >
+              <option value="">{copy.choose}</option>
+              {DEPOSIT_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {DEPOSIT_LABELS[lang][key]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>
+              {copy.booked} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+            <select
+              id="booked"
+              name="bookedStatus"
+              value={booked}
+              onChange={(e) => {
+                const next = e.target.value as BookedKey | "";
+                setBooked(next);
+                if (next === "match") {
+                  setAddons((current) =>
+                    current.includes("villa-match") ? current : ["villa-match", ...current]
+                  );
+                }
+              }}
+              className={selectClass}
+            >
+              <option value="">{copy.choose}</option>
+              {BOOKED_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {BOOKED_LABELS[lang][key]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {(booked === "nothing" || booked === "match") && (
+          <p className="rounded-[10px] border border-[#11241d]/12 bg-[#f6f2ea]/70 px-3.5 py-3 text-[14px] leading-[1.5] text-[#2c3f37]">
+            {copy.villaMatch}
+          </p>
+        )}
+
+        <fieldset className="grid gap-2">
+          <legend className="text-[14px] font-semibold text-[#11241d]">
+            {copy.meals} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </legend>
+          <p className="text-[13px] font-normal text-[#42554c]">{copy.mealsNote}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {MEAL_KEYS.map((key) => (
+              <label
+                key={key}
+                className="flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal text-[#11241d]"
+              >
+                <input
+                  type="checkbox"
+                  className="h-4 w-4 accent-[#11241d]"
+                  checked={meals.includes(key)}
+                  onChange={() => toggleMeal(key)}
+                />
+                <span>{MEAL_LABELS[lang][key]}</span>
+              </label>
+            ))}
+          </div>
+          {meals.includes("allergies") && (
+            <Input
+              id="dietary"
+              name="dietaryNotes"
+              maxLength={180}
+              placeholder={copy.allergiesPh}
+              value={dietary}
+              onChange={(e) => setDietary(e.target.value)}
+              className={fieldClass}
+            />
+          )}
+        </fieldset>
+
+        <fieldset className="grid gap-2">
+          <legend className="text-[14px] font-semibold text-[#11241d]">
+            {copy.addons} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </legend>
+          <p className="text-[13px] font-normal text-[#42554c]">{copy.addonsNote}</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            {ADDON_KEYS.map((key) => (
+              <label
+                key={key}
+                className="flex min-h-[44px] cursor-pointer items-start gap-2.5 rounded-[10px] border border-[#72877a]/70 bg-[#f6f2ea]/40 px-3 py-2 text-[14px] font-normal leading-[1.4] text-[#11241d]"
+              >
+                <input
+                  type="checkbox"
+                  className="mt-1 h-4 w-4 shrink-0 accent-[#11241d]"
+                  checked={addons.includes(key)}
+                  onChange={() => toggleAddon(key)}
+                />
+                <span>{ADDON_LABELS[lang][key]}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+          <span>
+            {copy.rooms} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </span>
+          <select
+            id="rooms"
+            name="roomPreference"
+            value={rooms}
+            onChange={(e) => setRooms(e.target.value as RoomKey | "")}
+            className={selectClass}
+          >
+            <option value="">{copy.roomsPh}</option>
+            {ROOM_KEYS.map((key) => (
+              <option key={key} value={key}>
+                {ROOM_LABELS[lang][key]}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>
+              {copy.spend} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+            <Input
+              id="spend"
+              name="spendLimit"
+              maxLength={80}
+              placeholder={copy.spendPh}
+              value={spend}
+              onChange={(e) => setSpend(e.target.value)}
+              className={fieldClass}
+            />
+          </label>
+          <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+            <span>
+              {copy.spendCovers} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+            </span>
+            <Input
+              id="spend-covers"
+              name="spendCovers"
+              maxLength={120}
+              placeholder={copy.spendCoversPh}
+              value={spendCovers}
+              onChange={(e) => setSpendCovers(e.target.value)}
+              className={fieldClass}
+            />
+          </label>
+        </div>
+
+        <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
+          <span>
+            {copy.approver} <span className="font-normal text-[#42554c]">{ui.optional}</span>
+          </span>
+          <Input
+            id="approver"
+            name="approver"
+            maxLength={80}
+            placeholder={copy.approverPh}
+            value={approver}
+            onChange={(e) => setApprover(e.target.value)}
+            className={fieldClass}
+          />
+        </label>
 
         <label className="grid gap-1.5 text-[14px] font-semibold text-[#11241d]">
           <span>{ui.notes}</span>
@@ -285,7 +655,7 @@ export function ContactForm({
             rows={4}
             maxLength={2000}
             required
-            placeholder={copy.notes[typeIdx]}
+            placeholder={copy.notesPh}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             className="min-h-[116px] rounded-[10px] border-[#72877a] bg-[#f6f2ea]/50 p-3.5 text-[16px] font-normal"
@@ -350,16 +720,10 @@ export function ContactForm({
         >
           {waChat}
         </a>
-        <a
-          href={telHref}
-          className="inline-flex min-h-[44px] items-center text-[#11241d] underline"
-        >
+        <a href={telHref} className="inline-flex min-h-[44px] items-center text-[#11241d] underline">
           {phone}
         </a>
-        <a
-          href={mailHref}
-          className="inline-flex min-h-[44px] items-center text-[#11241d] underline"
-        >
+        <a href={mailHref} className="inline-flex min-h-[44px] items-center text-[#11241d] underline">
           {email}
         </a>
       </div>
