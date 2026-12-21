@@ -235,6 +235,31 @@
   0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.82; }
   50% { transform: translate3d(0, 7px, 0); opacity: 1; }
 }
+@property --hero-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@keyframes rp-hero-scroll {
+  from { --hero-progress: 0; }
+  to { --hero-progress: 1; }
+}
+@keyframes rp-nav-sheet-in {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+@keyframes rp-nav-sheet-out {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(100%, 0, 0); }
+}
+@keyframes rp-nav-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes rp-nav-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
 @keyframes rp-border-beam {
   100% { offset-distance: 100%; }
 }
@@ -245,7 +270,6 @@
     scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 16px);
     scroll-padding-bottom: calc(var(--reach-clearance) + env(safe-area-inset-bottom, 0px));
     -webkit-text-size-adjust: 100%;
-    --hero-progress: 0;
   }
 
   body {
@@ -372,6 +396,19 @@
     padding-bottom: calc(clamp(14px, 2.6vh, 28px) + env(safe-area-inset-bottom, 0px));
     background: #0b1511;
     color: #f6f2ea;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rp-hero {
+        animation-name: rp-hero-scroll;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100dvh;
+      }
+    }
   }
 
   @supports (min-height: 100svh) {
@@ -662,46 +699,45 @@
     outline-offset: 3px;
   }
 
-  /* Mobile navigation drawer: tighter type, GPU slide, blurred veil */
+  /* Mobile navigation drawer: GPU slide, standard blur, quiet sans labels */
   .rp-nav-overlay {
     background: rgba(6, 17, 13, 0.46) !important;
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     opacity: 0;
     animation: none !important;
-    transition: opacity 420ms var(--ease-out-expo), backdrop-filter 420ms var(--ease-out-expo);
+    transition: none;
   }
   .rp-nav-overlay[data-state="open"] {
     opacity: 1;
+    animation: rp-nav-overlay-in 320ms var(--ease-out-expo) both !important;
   }
   .rp-nav-overlay[data-state="closed"] {
     opacity: 0;
-    transition-duration: 280ms;
+    animation: rp-nav-overlay-out 240ms var(--ease-out-expo) both !important;
   }
 
   .rp-nav-sheet {
     animation: none !important;
-    transform: translate3d(104%, 0, 0);
-    opacity: 0.92;
-    transition:
-      transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 360ms var(--ease-out-expo);
-    will-change: transform, opacity;
+    transform: translate3d(100%, 0, 0);
+    opacity: 1;
+    transition: none;
+    will-change: transform;
   }
   .rp-nav-sheet[data-state="open"] {
     transform: translate3d(0, 0, 0);
-    opacity: 1;
+    animation: rp-nav-sheet-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
   }
   .rp-nav-sheet[data-state="closed"] {
-    transform: translate3d(104%, 0, 0);
-    opacity: 0.92;
-    transition-duration: 340ms, 240ms;
+    transform: translate3d(100%, 0, 0);
+    animation: rp-nav-sheet-out 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
   }
 
   .rp-nav-item,
   .rp-nav-sheet a,
   .rp-nav-sheet button {
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .rp-nav-item {
@@ -714,19 +750,23 @@
     transform: scale(0.985);
     background-color: rgba(242, 237, 228, 0.06);
   }
+  .rp-nav-item:focus-visible {
+    outline: 3px solid var(--gilt);
+    outline-offset: 2px;
+  }
 
   .rp-nav-sheet[data-state="open"] .rp-nav-item {
-    animation: rp-nav-item-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(70ms + (var(--nav-i, 0) * 36ms));
+    animation: rp-nav-item-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--nav-i, 0) * 30ms);
   }
 
   /* Native-scroll reveals: content stays visible until JS opts in */
   html.rp-motion .rp-reveal {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 820ms var(--ease-out-expo),
-      transform 820ms var(--ease-out-expo);
+      opacity 700ms var(--ease-out-expo),
+      transform 700ms var(--ease-out-expo);
     transition-delay: var(--reveal-delay, 0ms);
   }
   html.rp-motion .rp-reveal.is-inview {
@@ -743,12 +783,83 @@
 @keyframes rp-nav-item-in {
   from {
     opacity: 0;
-    transform: translate3d(12px, 0, 0);
+    transform: translate3d(8px, 0, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+}
+
+.rp-addon-check {
+  display: inline-flex;
+  height: 22px;
+  width: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1.5px solid rgba(242, 237, 228, 0.38);
+  background: transparent;
+  color: transparent;
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    color 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-out-expo);
+}
+.rp-addon-row {
+  transition:
+    background-color 180ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo),
+    transform 180ms var(--ease-out-expo);
+}
+.rp-addon-row:has(input:checked) .rp-addon-check,
+.rp-addon-row[data-checked="true"] .rp-addon-check {
+  border-color: #d6e69c;
+  background: #d6e69c;
+  color: #0b1511;
+}
+.rp-addon-row:has(input:focus-visible) {
+  outline: 3px solid var(--gilt);
+  outline-offset: 3px;
+}
+.rp-addon-row input:focus-visible {
+  outline: none;
+}
+
+.rp-contact-disclose {
+  border: 1px solid rgba(17, 36, 29, 0.12);
+  border-radius: 12px;
+  background: rgba(246, 242, 234, 0.45);
+  padding: 0 14px;
+}
+.rp-contact-disclose > summary {
+  display: flex;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #11241d;
+}
+.rp-contact-disclose > summary::-webkit-details-marker {
+  display: none;
+}
+.rp-contact-disclose > summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 500;
+  color: #42554c;
+}
+.rp-contact-disclose[open] > summary::after {
+  content: "–";
+}
+.rp-contact-disclose[open] {
+  padding-bottom: 14px;
 }
 
 /* Reduced motion — disable all heavy/ambient/looping motion, show final state */
@@ -784,12 +895,33 @@
   .rp-hero-img {
     transform: scale(1.04) !important;
   }
-  .rp-nav-sheet[data-state="open"] {
+  .rp-hero {
+    animation: none !important;
+  }
+  .rp-nav-sheet[data-state="open"],
+  .rp-nav-sheet[data-state="closed"] {
+    animation: none !important;
     transform: none !important;
     opacity: 1 !important;
   }
+  .rp-nav-sheet[data-state="closed"] {
+    transform: translate3d(100%, 0, 0) !important;
+    opacity: 0 !important;
+  }
+  .rp-nav-overlay[data-state="open"],
+  .rp-nav-overlay[data-state="closed"] {
+    animation: none !important;
+  }
   .rp-nav-overlay[data-state="open"] {
     opacity: 1 !important;
+  }
+  .rp-nav-overlay[data-state="closed"] {
+    opacity: 0 !important;
+  }
+  .rp-nav-sheet[data-state="open"] .rp-nav-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
   .animate-marquee,
   .animate-aurora,
@@ -801,3 +933,9 @@
 }
 
 /* Content is visible by default without JS; no hidden-until-reveal states. */
+
+/* Keep the standard overlay blur after CSS minification. */
+.rp-nav-overlay {
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
