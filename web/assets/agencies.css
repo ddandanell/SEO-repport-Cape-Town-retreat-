@@ -1,0 +1,73 @@
+.hero{min-height:clamp(680px,52vw,830px);padding:164px 0 85px}
+.hero:before{background:linear-gradient(180deg,#08180fc4,transparent 30%),linear-gradient(90deg,#04170ede 0%,#03160ebb 29%,#07160f8f 54%,transparent 82%)}
+.hero h1{font-size:clamp(60px,5.3vw,88px);line-height:1.01;margin:28px 0 22px}
+.hero em{font-size:.93em}
+.hero p{max-width:590px;font-size:clamp(17px,1.27vw,20px)}
+.actions{gap:26px}
+.eyebrow{color:#4d6549}
+.hero .eyebrow,#partnership .eyebrow,#contact .eyebrow{color:var(--gold)}
+.concept p,#sales-kit p{font-size:clamp(17px,1.24vw,20px)}
+.section p+p{margin-top:16px}
+#package{background:var(--linen)}
+.inclusions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 38px;margin-top:38px}
+.inclusions img{aspect-ratio:1.95;object-position:center 54%;margin-bottom:24px}
+.inclusions p a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.inclusions h3,.models h3{font-size:clamp(27px,2.2vw,36px)}
+.inclusions a::before{content:none}
+figure{margin:0;width:100%}
+figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
+.sample{isolation:isolate;position:relative;aspect-ratio:1.15;background:#e9e2d2;overflow:hidden;border-radius:12px;container-type:inline-size}
+.sample:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(40deg,#eadfc2,transparent),linear-gradient(130deg,#ada99366,transparent 50%)}
+.sample>div{position:absolute;width:45%;height:74%;display:flex;flex-direction:column;box-shadow:0 12px 28px -6px #271a0c55}
+.sample small{color:inherit;text-transform:uppercase;letter-spacing:.16em;font-size:1.6cqw;line-height:1.4;font-weight:600}
+.sheet{top:11%;right:9%;background:#fffdf7;transform:rotate(7deg);padding:5cqw 3cqw 3cqw 7cqw}
+.sheet strong{font:450 5cqw/1 var(--serif);margin:5cqw 0 3cqw}
+.sheet span{display:flex;gap:2cqw;border-top:1px solid #70746140;padding:1.3cqw 0;font-size:2cqw}
+.sheet b{font-weight:550;color:#697655}
+.brochure{left:10%;top:14%;transform:rotate(-7deg);background:linear-gradient(0deg,#02160e9e,transparent 40%,#071a1299),url(agency-mobile.avif) 64% center/cover;color:white;justify-content:space-between;padding:4cqw}
+.brochure strong{font:430 10cqw/.95 var(--serif);letter-spacing:-.06em;margin-bottom:9cqw;text-shadow:0 2px 14px #0006}
+.text-link{margin-top:20px;display:inline-flex;align-items:center;gap:16px;min-height:44px;border-bottom:1px solid;font-weight:650}
+#partnership{color:var(--paper);background:var(--ink)}
+#partnership p{color:#e4eae4}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.5%;margin-top:42px}
+.models>div{border-top:1px solid #ffffff45;padding-top:26px}
+#partnership .locations{display:flex;align-items:center;gap:10px;color:var(--gold);margin-top:38px}
+#faq{border-top:1px solid var(--line);align-items:start}
+textarea{display:block;width:100%;font:400 16px/1.5 DM,sans-serif;resize:vertical;min-height:104px;padding:12px 14px;margin-top:6px;color:var(--ink);background:var(--paper);border:0;border-radius:7px}
+textarea::placeholder{color:#637068}
+@media(min-width:681px) and (max-width:1100px){
+ .hero:before{background:linear-gradient(180deg,#08180fac,transparent 32%),linear-gradient(90deg,#03160ed6,#06180da8 56%,#06180d33)}
+ .hero h1{font-size:clamp(47px,5.9vw,65px)}
+ .hero p{max-width:530px}
+ .actions{gap:20px}
+ .actions a{font-size:15px}
+ .hero{min-height:620px;padding:136px 0 74px}
+}
+@media(max-width:900px){
+ .models{gap:26px;grid-template-columns:1fr}
+ .models>div{padding-top:22px}
+ .inclusions{gap:32px 24px}
+ .inclusions img{aspect-ratio:1.5}
+}
+@media(max-width:760px){
+ .inclusions{grid-template-columns:1fr;gap:36px;margin-top:28px}
+ .inclusions img{margin-bottom:20px}
+ .sample{max-width:540px;width:100%;margin:auto}
+ .concept{gap:17px}
+ #sales-kit{display:flex;flex-direction:column-reverse}
+ .models{margin-top:24px}
+ #partnership .locations{font-size:14px;align-items:flex-start}
+}
+@media(max-width:680px){
+ .hero{min-height:clamp(610px,82svh,770px);padding:165px 0 40px}
+ .hero:before{background:linear-gradient(180deg,#07150fbb,#07160e52 16%,#03170dbb 39%,#06180ef2 98%)}
+ .hero h1{font-size:clamp(36px,10.7vw,57px);margin:20px 0 16px}
+ .hero em{display:inline-block;max-width:12em;text-wrap:balance}
+ .hero p{font-size:16px}
+ .hero img{object-position:52% center}
+ .actions{gap:9px 20px;margin-top:20px}
+ .actions .whatsapp{font-size:15px}
+ .actions .button{padding-inline:22px}
+ .actions .whatsapp,.direct .whatsapp{min-height:46px}
+ #contact button{font-size:15px;gap:10px;padding-inline:12px}
+}
