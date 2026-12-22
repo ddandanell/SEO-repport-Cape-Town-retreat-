@@ -40,23 +40,27 @@ test('public manifest covers all 14 canonical routes and validates SEO/schema/as
     assert.ok(html.includes(`/assets/retreat.js?v=${jsHash}`), `${rel} missing fresh retreat.js hash`)
     assert.ok(html.includes(`/assets/motion-vendor.js?v=${vendorHash}`), `${rel} missing fresh motion-vendor.js hash`)
 
-    // Verify WebGL hero stage, Unicorn/frame wrapper, proof ribbon, unified stroke-rounded icons, and footer
-    assert.match(html, /class="hero-stage"/)
-    assert.match(html, /class="hero-webgl" data-hero-canvas=""/)
-    assert.match(html, /data-unicorn-studio=""/)
-    assert.match(html, /class="hero-proof"/)
+    // Detail pages retain the deployed film stage throughout the homepage release.
+    if (pathname !== '/' && pathname !== '/id/') {
+      assert.match(html, /class="hero-stage"/)
+      assert.match(html, /class="hero-webgl" data-hero-canvas=""/)
+      assert.match(html, /data-unicorn-studio=""/)
+      assert.match(html, /class="hero-proof"/)
+    }
     assert.match(html, /class="wrap footer-bottom"/)
     assert.match(html, /class="button footer-email-btn" href="mailto:hello@retreatpartners\.id"/)
     assert.match(html, /class="back-top" href="#top"/)
-    assert.match(html, /via WhatsApp/)
+    assert.match(html, /https:\/\/wa\.me\/6289674072020/)
     assert.ok(!html.includes('<span>⌄</span>'), `${rel} still contains raw caret glyph`)
 
-    // Every UI .icon SVG uses unified 1.75 rounded stroke
+    // Deployed plus icons use square ends; other UI icons use rounded strokes.
     const uiIcons = [...html.matchAll(/<svg[^>]*class="icon [^"]+"[^>]*>/g)].map(m => m[0])
     assert.ok(uiIcons.length >= 10, `${rel} expected >=10 UI icons`)
     for (const tag of uiIcons) {
       assert.ok(tag.includes('stroke-width="1.75"'), `${rel} non-unified stroke width in ${tag}`)
-      assert.ok(tag.includes('stroke-linecap="round"'), `${rel} missing round linecap in ${tag}`)
+      if (!tag.includes('class="icon plus"')) {
+        assert.ok(tag.includes('stroke-linecap="round"'), `${rel} missing round linecap in ${tag}`)
+      }
     }
 
     const logos = [...html.matchAll(/<a class="brand" href="([^"]+)">/g)]
@@ -67,13 +71,33 @@ test('public manifest covers all 14 canonical routes and validates SEO/schema/as
 
   for (const homeRel of ['index.html', 'id/index.html']) {
     const html = await readFile(new URL('../web/' + homeRel, import.meta.url), 'utf8')
-    assert.match(html, /class="hero-seal"/)
     assert.match(html, /class="process-rail"/)
     assert.match(html, /class="sun-arc-card"/)
-    assert.match(html, /class="bali-ops-showcase"/)
+    assert.match(html, /id="operations"/)
   }
 
   validatePages(pages, files)
+})
+
+test('English and Indonesian homepages expose three responsive photos and accessible slide controls', async () => {
+  for (const rel of ['index.html', 'id/index.html']) {
+    const html = await readFile(new URL('../web/' + rel, import.meta.url), 'utf8')
+    const section = html.match(/<section class="hero rp-showcase"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+    assert.ok(section, rel + ' must expose the homepage showcase')
+    assert.equal([...section.matchAll(/<div data-slide=/g)].length, 3)
+    assert.equal([...section.matchAll(/<button\b[^>]*\sdata-jump=/g)].length, 3)
+    assert.match(section, /<button\b[^>]*\sdata-pause\s[^>]*aria-label="[^"]+"/)
+    assert.doesNotMatch(section, /<video\b/)
+    const photos = [...section.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map(match => match[1])
+    assert.equal(photos.length, 3)
+    for (const photo of photos) {
+      assert.match(photo, /<source[^>]*media="\(orientation: portrait\)"[^>]*srcset="\/assets\/[^"]+"/)
+      assert.match(photo, /<img[^>]*alt="[^"]+"/)
+      assert.match(photo, /<img[^>]*width="\d+"[^>]*height="\d+"/)
+    }
+    assert.equal(new Set(photos.map(photo => photo.match(/<img src="([^"]+)"/)?.[1])).size, 3)
+    assert.equal(photos.filter(photo => photo.includes('fetchpriority="high"')).length, 1)
+  }
 })
 
 test('DESIGN.md and CSS include design tokens, Lenis smooth scroll, film grain, WebGL hero, and reduced-motion safety', async () => {
@@ -94,29 +118,16 @@ test('DESIGN.md and CSS include design tokens, Lenis smooth scroll, film grain, 
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/)
 })
 
-test('Dedicated Retreat Team includes Indonesian department heads with 25-word backgrounds and no pictures', async () => {
-  const expectedNames = [
-    'I Made Surya Pratama',
-    'Ni Putu Ayu Lestari',
-    'I Wayan Dharma Putra',
-    'Kadek Rina Maharani',
-  ]
-  for (const rel of ['index.html', 'our-team/index.html', 'contact/index.html']) {
-    const html = await readFile(new URL('../web/' + rel, import.meta.url), 'utf8')
-    assert.match(html, /Your Dedicated Retreat Team/)
-    for (const name of expectedNames) assert.ok(html.includes(name), `${rel} missing ${name}`)
-    const rolesBlock = html.match(/<ul class="team-roles">([\s\S]*?)<\/ul>/)?.[1] || ''
-    assert.ok(!/<img|<picture/i.test(rolesBlock), `${rel} team-roles must not contain pictures`)
-    const bios = [...rolesBlock.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m => m[1].trim())
-    assert.equal(bios.length, 4)
-    for (const bio of bios) {
-      const wc = bio.split(/\s+/).length
-      assert.equal(wc, 25, `Expected 25-word bio, got ${wc}: "${bio}"`)
-    }
+test('the team page describes the four operational roles', async () => {
+  const html = await readFile(new URL('../web/our-team/index.html', import.meta.url), 'utf8')
+  const team = html.match(/<ul class="team-roles">([\s\S]*?)<\/ul>/)?.[1]
+  assert.ok(team, 'the team page must include its list of roles')
+  const entries = [...team.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1])
+  for (const role of ['Coach', 'Menu coordinator', 'Chef', 'Project manager']) {
+    const entry = entries.find(item => item.includes('<strong>' + role + '</strong>'))
+    assert.ok(entry, 'missing role: ' + role)
+    assert.match(entry, /<p>[^<]*\w[^<]*<\/p>/, role + ' should explain its responsibilities')
   }
-  const idHtml = await readFile(new URL('../web/id/index.html', import.meta.url), 'utf8')
-  assert.match(idHtml, /Tim Retreat Khusus Anda/)
-  for (const name of expectedNames) assert.ok(idHtml.includes(name), `id/index.html missing ${name}`)
 })
 
 test('crawler discovery signals (sitemap <lastmod>/hreflang/image, WebSub RSS feed, IndexNow key, robots.txt, WebSite schema) are valid', async () => {
@@ -150,6 +161,7 @@ test('client-side JS assets pass Node syntax check', async () => {
   execFileSync(process.execPath, ['--check', 'web/assets/retreat.js'])
   execFileSync(process.execPath, ['--check', 'web/assets/motion-vendor.js'])
   execFileSync(process.execPath, ['--check', 'web/assets/analytics.js'])
+  execFileSync(process.execPath, ['--check', 'web/assets/showcase.js'])
 })
 
 test('serverless API handlers load cleanly', async () => {

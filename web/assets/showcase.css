@@ -1,0 +1,101 @@
+/* All presentation rules belong to the homepage showcase. */
+.hero.rp-showcase {
+  display: grid;
+  align-items: stretch;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.rp-showcase::before { display: none }
+.rp-showcase [data-slide] {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-items: end;
+  min-width: 0;
+  padding: clamp(100px, 17vh, 180px) 0 clamp(122px, 18vh, 185px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+}
+.rp-showcase [data-slide].is-active { opacity: 1; pointer-events: auto; z-index: 1 }
+.rp-showcase [data-slide] picture,
+.rp-showcase [data-slide] picture img,
+.rp-showcase [data-slide]::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rp-showcase [data-slide] picture { z-index: -2; overflow: hidden }
+.rp-showcase [data-slide] picture img { object-fit: cover; transform: none; animation: none }
+.rp-showcase [data-slide]::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg,rgba(3,19,13,.89) 0%,rgba(3,19,13,.77) 49%,rgba(3,19,13,.62) 70%,rgba(3,19,13,.21)),linear-gradient(0deg,rgba(3,19,13,.68),transparent 58%,rgba(3,19,13,.48));
+}
+.rp-showcase [data-slide] { isolation: isolate }
+.rp-showcase .slide-copy { position: relative; color: var(--paper) }
+.rp-showcase .slide-copy :is(h1,h2) {
+  font-family: var(--serif);
+  color: inherit;
+  font-size: clamp(46px,min(6.4vw,10vh),104px);
+  font-weight: 420;
+  line-height: 1.01;
+  letter-spacing: -.05em;
+  margin: 0 0 .24em;
+  max-width: 16em;
+  animation: none;
+}
+.rp-showcase .slide-copy em { color: var(--gold); font-weight: inherit; display: block }
+.rp-showcase .slide-copy p { color: var(--paper); max-width: 47ch; margin: 0 0 23px; font-size: clamp(16px,1.35vw,21px); line-height: 1.5 }
+.rp-showcase .slide-controls {
+  position: absolute;
+  inset: auto 0 max(22px,env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rp-showcase .slide-controls[hidden], .rp-showcase [data-pause][hidden] { display: none }
+.rp-showcase .slide-controls button {
+  appearance: none;
+  border: 0;
+  color: var(--paper);
+  background: transparent;
+  width: 48px;
+  height: 44px;
+  cursor: pointer;
+}
+.rp-showcase [data-jump]::after { display: block; content: ""; height: 3px; background: currentColor; opacity: .48 }
+.rp-showcase [data-jump][aria-current=true]::after { opacity: 1; background: var(--gold) }
+.rp-showcase .slide-controls [data-pause] { border: 1px solid currentColor; border-radius: 100%; width: 44px; margin-right: 10px }
+.rp-showcase [data-pause] svg { width: 14px; height: 14px; vertical-align: middle; fill: currentColor }
+.rp-showcase :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+@keyframes showcase-zoom { from { transform: scale(1) } to { transform: scale(1.055) } }
+@keyframes showcase-rise { from { opacity: 0; transform: translateY(9px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: no-preference) {
+  .rp-showcase .is-active picture img { animation: showcase-zoom 6.8s ease-out both }
+  .rp-showcase.is-paused .is-active picture img { animation-play-state: paused }
+  .rp-showcase .is-active .slide-copy > * { animation: showcase-rise .5s ease-out both }
+  .rp-showcase .is-active .slide-copy p { animation-delay: .10s }
+  .rp-showcase .is-active .slide-copy a { animation-delay: .18s }
+}
+@media (max-width:760px) {
+  .rp-showcase [data-slide] { padding: 105px 0 112px }
+  .rp-showcase .slide-copy :is(h1,h2) { font-size: clamp(38px,10vw,65px) }
+  .rp-showcase [data-slide]::before { background: linear-gradient(0deg,rgba(3,19,13,.95),rgba(3,19,13,.82) 39%,rgba(3,19,13,.67) 71%,rgba(3,19,13,.45) 88%,rgba(3,19,13,.65)) }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .rp-showcase [data-slide] { padding: 75px 0 63px }
+  .rp-showcase [data-slide]::before { background: linear-gradient(90deg,rgba(3,19,13,.9),rgba(3,19,13,.81) 72%,rgba(3,19,13,.55)) }
+  .rp-showcase .slide-copy :is(h1,h2) { font-size: 31px; margin-bottom: 5px }
+  .rp-showcase .slide-copy em { display: inline }
+  .rp-showcase .slide-copy p { max-width: 70ch; margin-bottom: 8px; font-size: 15px }
+  .rp-showcase .slide-controls { bottom: 5px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rp-showcase [data-slide], .rp-showcase [data-slide] * { animation: none !important; transition: none !important }
+}
