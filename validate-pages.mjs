@@ -35,6 +35,17 @@ export function validatePages(pages,files) {
     const page=schema['@graph'].find(x=>['WebPage','AboutPage','ContactPage'].includes(x['@type']))
     if(page?.url!==url || page?.name!==title || page?.description!==description) fail(path,'schema fields')
     if(!html.includes('id="contact-form"') || html.includes('data-review="offline"') || html.includes('noindex')) fail(path,'public indexing and form')
+    // The homepage exposes the sources to the browser's native media loader.
+    const films=tags(html,'video').filter(v=>v.class==='hero-film')
+    if(films.length!==1) fail(path,'hero film')
+    const home=path==='/' || path==='/id/'
+    const sources=tags(html,'source').filter(s=>s.type==='video/mp4')
+    for(const orientation of ['portrait','landscape']) {
+      const src=home
+        ? sources.find(s=>s.media?.includes('(orientation: '+orientation+')'))?.src
+        : films[0]['data-'+orientation]
+      if(!src?.startsWith('/assets/films/') || !files.includes(src.slice(1))) fail(path,orientation+' film')
+    }
     for (const [,ref] of html.matchAll(/(?:href|src|srcset)="(\/[^"]*|#[^"]*)"/g)){
       const target=new URL(ref,url)
       if(!target.pathname.endsWith('/')){

@@ -98,7 +98,166 @@
   }, { passive: true });
   window.addEventListener("resize", syncScroll, { passive: true });
 
-  // 4. Layered Hero Media Engine: WebGL Golden-Hour Caustics Shader + Frame-Sequence / Unicorn Studio Ready Wrapper
+  // 4. Home starts via native autoplay, even before this module runs.
+  // Other routes wait for the hero to be visible before loading their film.
+  const film = hero?.querySelector(".hero-film");
+  const controls = hero?.querySelector(".film-controls");
+  if (film && controls && film.canPlayType("video/mp4")) {
+    const button = controls.querySelector(".film-toggle");
+    const caption = controls.querySelector(".film-caption");
+    const timeline = controls.querySelector(".film-timeline");
+    const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+    const connection = navigator.connection;
+    const [vertical, horizontal] = film.querySelectorAll("source");
+    const sourceForViewport = () => portrait.matches
+      ? vertical?.src ?? film.dataset.portrait
+      : horizontal?.src ?? film.dataset.landscape;
+    const saveData = () => connection?.saveData || (!vertical && /^(slow-)?2g$/.test(connection?.effectiveType));
+    const indonesian = document.documentElement.lang === "id";
+    const playLabel = indonesian ? "Lanjutkan video latar" : "Resume background video";
+    let userPaused = false;
+    let waitingForGesture = false;
+    const showPoster = () => {
+      hero.classList.remove("has-frame");
+      film.classList.add("awaiting-playback");
+    };
+    showPoster();
+    film.defaultMuted = true;
+    film.muted = true;
+    film.playsInline = true;
+    const pauseLabel = indonesian ? "Jeda video latar" : "Pause background video";
+    const scenes = film.dataset.scenes.split("|").map(cue => {
+      const [frame, label] = cue.split(":");
+      const segment = document.createElement("span");
+      timeline.append(segment);
+      return { start: Number(frame) / 24, label, segment };
+    });
+    let current = -1;
+    const canObserve = "IntersectionObserver" in window;
+    let visible = !canObserve || (film.autoplay && hero.getBoundingClientRect().bottom > 0);
+    // Avoid restarting a request the HTML parser has already made.
+    let activeSource = film.autoplay ? film.currentSrc || sourceForViewport() : "";
+    let requested = !reduced.matches && !saveData();
+    let failed = false;
+    let attempt = 0;
+
+    const updateScene = () => {
+      if (!Number.isFinite(film.duration)) return;
+      const time = film.currentTime;
+      let i = scenes.length - 1;
+      while (i > 0 && time < scenes[i].start) i--;
+      const { start, label, segment } = scenes[i];
+      if (i !== current) {
+        current = i;
+        caption.textContent = label;
+        scenes.forEach(({ segment }, n) => {
+          segment.classList.toggle("complete", n < i);
+          segment.classList.toggle("current", n === i);
+        });
+        if (!reduced.matches) caption.animate?.(
+          [{ opacity: 0, transform: "translateY(4px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 400, easing: "ease-out" }
+        );
+      }
+      const end = scenes[i+1]?.start ?? film.duration;
+      segment.style.setProperty("--played", ((time - start) / (end - start)).toFixed(3));
+    };
+    const setPlaying = playing => {
+      controls.hidden = failed || (!playing && !userPaused);
+      controls.classList.toggle("is-playing", playing);
+      button.setAttribute("aria-label", playing ? pauseLabel : playLabel);
+    };
+    const syncFilm = () => {
+      const id = ++attempt;
+      if (failed || !visible || document.hidden || !requested) {
+        film.pause();
+        return;
+      }
+      const src = sourceForViewport();
+      if (activeSource !== src) {
+        showPoster();
+        activeSource = src;
+        film.src = src;
+      }
+      film.muted = true;
+      if (!film.paused) return;
+      film.play().catch(error => {
+        if (attempt !== id) return;
+        if (!film.paused) return;
+        waitingForGesture = error.name === "NotAllowedError";
+        showPoster();
+        setPlaying(false);
+      });
+    };
+    const onPlaying = () => {
+      if (film.paused) return;
+      if (!requested || !visible || document.hidden) {
+        film.pause();
+        return;
+      }
+      waitingForGesture = false;
+      film.classList.remove("awaiting-playback");
+      hero.classList.add("has-frame");
+      updateScene();
+      setPlaying(true);
+    };
+    film.addEventListener("playing", onPlaying);
+    film.addEventListener("timeupdate", updateScene);
+    film.addEventListener("pause", () => {
+      if (!film.paused) return;
+      if (!userPaused && film.currentTime < 0.1) showPoster();
+      if (!userPaused && requested && visible && !document.hidden) waitingForGesture = true;
+      setPlaying(false);
+    });
+    const onError = event => {
+      // WebKit also reports an error for a source skipped by its media query.
+      if (event && event.target !== film && event.target.src !== activeSource) return;
+      failed = true;
+      film.autoplay = false;
+      controls.hidden = true;
+      showPoster();
+    };
+    film.addEventListener("error", onError, true);
+    button.addEventListener("click", () => {
+      userPaused = !film.paused;
+      requested = !userPaused;
+      syncFilm();
+    });
+    if (canObserve) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncFilm();
+      }).observe(hero);
+    }
+    const respectPreferences = () => {
+      if (reduced.matches || saveData()) {
+        requested = false;
+        syncFilm();
+      }
+    };
+    reduced.addEventListener("change", respectPreferences);
+    connection?.addEventListener?.("change", respectPreferences);
+    portrait.addEventListener("change", syncFilm);
+    document.addEventListener("visibilitychange", syncFilm);
+    window.addEventListener("pageshow", syncFilm);
+    window.addEventListener("pagehide", () => film.pause());
+    // Retry once on a trusted interaction if the browser denied autoplay.
+    const unlock = () => {
+      if (!waitingForGesture || !visible || !requested || document.hidden) return;
+      waitingForGesture = false;
+      syncFilm();
+    };
+    document.addEventListener("touchend", unlock, { passive: true });
+    document.addEventListener("click", unlock);
+    document.addEventListener("keydown", unlock);
+    film.addEventListener("canplay", () => {
+      if (film.paused && !waitingForGesture && requested) syncFilm();
+    });
+    if (film.error || (activeSource && film.currentSrc && film.networkState === film.NETWORK_NO_SOURCE)) onError();
+    if (!failed && !film.paused && film.readyState >= film.HAVE_CURRENT_DATA) onPlaying();
+    syncFilm();
+  }
+
   const heroCanvas = hero?.querySelector("[data-hero-canvas]");
   const embedSlot = hero?.querySelector(".hero-embed-slot");
   if (hero && heroCanvas && !reduced.matches) {
@@ -118,204 +277,207 @@
       }, { passive: true });
     }
 
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        heroVisible = entries[0]?.isIntersecting ?? true;
-      }, { threshold: 0.01 }).observe(hero);
-    }
-
-    // Optional Unicorn Studio embed auto-mounter when data-unicorn-studio is populated
-    const unicornId = embedSlot?.dataset.unicornStudio?.trim();
-    if (unicornId && embedSlot) {
-      embedSlot.hidden = false;
-      const mount = document.createElement("div");
-      mount.setAttribute("data-us-project", unicornId);
-      mount.style.cssText = "width:100%;height:100%";
-      embedSlot.append(mount);
-    }
-
-    // Optional FFmpeg WebP frame-sequence scroll scrubber when data-frame-sequence is populated
-    const seqPattern = embedSlot?.dataset.frameSequence?.trim();
-    const seqCount = Number(embedSlot?.dataset.frameCount || 0);
-    if (seqPattern && seqCount > 1) {
-      const ctx2d = heroCanvas.getContext("2d");
-      heroCanvas.style.mixBlendMode = "normal";
-      heroCanvas.style.opacity = "1";
-      const frames = new Array(seqCount);
-      let currentFrame = 0;
-      const frameUrl = (idx) =>
-        seqPattern.replace("%04d", String(idx + 1).padStart(4, "0"));
-      const drawCover = (img) => {
-        if (!ctx2d || !img || !img.complete || !img.naturalWidth) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.85);
-        const w = Math.round(hero.clientWidth * dpr);
-        const h = Math.round(hero.clientHeight * dpr);
-        if (heroCanvas.width !== w || heroCanvas.height !== h) {
-          heroCanvas.width = w;
-          heroCanvas.height = h;
-        }
-        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-        const dw = img.naturalWidth * scale;
-        const dh = img.naturalHeight * scale;
-        ctx2d.clearRect(0, 0, w, h);
-        ctx2d.drawImage(img, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
-      };
-      const loadFrame = (i) => {
-        if (frames[i]) return;
-        const im = new Image();
-        im.decoding = "async";
-        im.src = frameUrl(i);
-        im.onload = () => { if (i === currentFrame) drawCover(im); };
-        frames[i] = im;
-      };
-      loadFrame(0);
-      const preloadRest = () => { for (let i = 1; i < seqCount; i++) loadFrame(i); };
-      if ("requestIdleCallback" in window) requestIdleCallback(preloadRest);
-      else setTimeout(preloadRest, 250);
-      if (gsap && ScrollTrigger) {
-        ScrollTrigger.create({
-          trigger: hero,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.4,
-          onUpdate: (self) => {
-            currentFrame = Math.min(seqCount - 1, Math.max(0, Math.round(self.progress * (seqCount - 1))));
-            drawCover(frames[currentFrame]);
-          },
-        });
+    // A film replaces the animated canvas. Never run two renderers together.
+    if (!film) {
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+        }, { threshold: 0.01 }).observe(hero);
       }
-    } else {
-      // Interactive WebGL Tropical Golden-Hour Caustics & Horizon Atmosphere Shader (with 2D Canvas fallback)
-      let gl = null;
-      try {
-        gl = heroCanvas.getContext("webgl", {
-          alpha: true,
-          antialias: false,
-          depth: false,
-          stencil: false,
-          premultipliedAlpha: false,
-          powerPreference: "low-power",
-        });
-      } catch {}
 
-      let program = null;
-      let uTime = null;
-      let uRes = null;
-      let uMouse = null;
-      let uScroll = null;
+      // Optional Unicorn Studio embed auto-mounter when data-unicorn-studio is populated
+      const unicornId = embedSlot?.dataset.unicornStudio?.trim();
+      if (unicornId && embedSlot) {
+        embedSlot.hidden = false;
+        const mount = document.createElement("div");
+        mount.setAttribute("data-us-project", unicornId);
+        mount.style.cssText = "width:100%;height:100%";
+        embedSlot.append(mount);
+      }
 
-      if (gl) {
-        const compile = (type, src) => {
-          const sh = gl.createShader(type);
-          gl.shaderSource(sh, src);
-          gl.compileShader(sh);
-          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-            gl.deleteShader(sh);
-            return null;
+      // Optional FFmpeg WebP frame-sequence scroll scrubber when data-frame-sequence is populated
+      const seqPattern = embedSlot?.dataset.frameSequence?.trim();
+      const seqCount = Number(embedSlot?.dataset.frameCount || 0);
+      if (seqPattern && seqCount > 1) {
+        const ctx2d = heroCanvas.getContext("2d");
+        heroCanvas.style.mixBlendMode = "normal";
+        heroCanvas.style.opacity = "1";
+        const frames = new Array(seqCount);
+        let currentFrame = 0;
+        const frameUrl = (idx) =>
+          seqPattern.replace("%04d", String(idx + 1).padStart(4, "0"));
+        const drawCover = (img) => {
+          if (!ctx2d || !img || !img.complete || !img.naturalWidth) return;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.85);
+          const w = Math.round(hero.clientWidth * dpr);
+          const h = Math.round(hero.clientHeight * dpr);
+          if (heroCanvas.width !== w || heroCanvas.height !== h) {
+            heroCanvas.width = w;
+            heroCanvas.height = h;
           }
-          return sh;
+          const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+          const dw = img.naturalWidth * scale;
+          const dh = img.naturalHeight * scale;
+          ctx2d.clearRect(0, 0, w, h);
+          ctx2d.drawImage(img, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
         };
-        const vs = compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}");
-        const fs = compile(gl.FRAGMENT_SHADER, [
-          "precision mediump float;",
-          "uniform vec2 u_res;",
-          "uniform vec2 u_mouse;",
-          "uniform float u_time;",
-          "uniform float u_scroll;",
-          "float wave(vec2 p, float t){",
-          "  float v = sin(p.x * 3.1 + t * 0.55) * cos(p.y * 2.7 - t * 0.42);",
-          "  v += 0.55 * sin((p.x + p.y) * 4.6 - t * 0.72);",
-          "  v += 0.3 * cos(length(p - u_mouse) * 7.5 - t * 1.05);",
-          "  return v;",
-          "}",
-          "void main(){",
-          "  vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));",
-          "  vec2 p = uv;",
-          "  p.x *= u_res.x / max(u_res.y, 1.0);",
-          "  vec2 m = u_mouse;",
-          "  m.x *= u_res.x / max(u_res.y, 1.0);",
-          "  float t = u_time;",
-          "  float w1 = wave(p * 1.15, t);",
-          "  float w2 = wave(p * 1.85 + vec2(w1 * 0.14), t * 0.85);",
-          "  float caustic = smoothstep(0.35, 1.25, w1 + w2 * 0.65);",
-          "  float spot = exp(-3.4 * length(p - vec2(m.x, 1.0 - m.y)));",
-          "  float horizon = smoothstep(0.95, 0.12, uv.y) * (1.0 - u_scroll * 0.45);",
-          "  vec3 champagne = vec3(0.93, 0.83, 0.64);",
-          "  vec3 terracotta = vec3(0.76, 0.46, 0.31);",
-          "  vec3 col = mix(terracotta, champagne, 0.72 + 0.28 * sin(t * 0.25 + uv.x * 2.0));",
-          "  float alpha = (caustic * 0.12 + spot * 0.14) * (0.45 + 0.55 * horizon);",
-          "  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.24));",
-          "}"
-        ].join("\n"));
+        const loadFrame = (i) => {
+          if (frames[i]) return;
+          const im = new Image();
+          im.decoding = "async";
+          im.src = frameUrl(i);
+          im.onload = () => { if (i === currentFrame) drawCover(im); };
+          frames[i] = im;
+        };
+        loadFrame(0);
+        const preloadRest = () => { for (let i = 1; i < seqCount; i++) loadFrame(i); };
+        if ("requestIdleCallback" in window) requestIdleCallback(preloadRest);
+        else setTimeout(preloadRest, 250);
+        if (gsap && ScrollTrigger) {
+          ScrollTrigger.create({
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.4,
+            onUpdate: (self) => {
+              currentFrame = Math.min(seqCount - 1, Math.max(0, Math.round(self.progress * (seqCount - 1))));
+              drawCover(frames[currentFrame]);
+            },
+          });
+        }
+      } else {
+        // Interactive WebGL Tropical Golden-Hour Caustics & Horizon Atmosphere Shader (with 2D Canvas fallback)
+        let gl = null;
+        try {
+          gl = heroCanvas.getContext("webgl", {
+            alpha: true,
+            antialias: false,
+            depth: false,
+            stencil: false,
+            premultipliedAlpha: false,
+            powerPreference: "low-power",
+          });
+        } catch {}
 
-        if (vs && fs) {
-          program = gl.createProgram();
-          gl.attachShader(program, vs);
-          gl.attachShader(program, fs);
-          gl.linkProgram(program);
-          if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
-            gl.useProgram(program);
-            const buf = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-            const loc = gl.getAttribLocation(program, "a");
-            gl.enableVertexAttribArray(loc);
-            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-            uTime = gl.getUniformLocation(program, "u_time");
-            uRes = gl.getUniformLocation(program, "u_res");
-            uMouse = gl.getUniformLocation(program, "u_mouse");
-            uScroll = gl.getUniformLocation(program, "u_scroll");
-          } else {
-            program = null;
+        let program = null;
+        let uTime = null;
+        let uRes = null;
+        let uMouse = null;
+        let uScroll = null;
+
+        if (gl) {
+          const compile = (type, src) => {
+            const sh = gl.createShader(type);
+            gl.shaderSource(sh, src);
+            gl.compileShader(sh);
+            if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+              gl.deleteShader(sh);
+              return null;
+            }
+            return sh;
+          };
+          const vs = compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}");
+          const fs = compile(gl.FRAGMENT_SHADER, [
+            "precision mediump float;",
+            "uniform vec2 u_res;",
+            "uniform vec2 u_mouse;",
+            "uniform float u_time;",
+            "uniform float u_scroll;",
+            "float wave(vec2 p, float t){",
+            "  float v = sin(p.x * 3.1 + t * 0.55) * cos(p.y * 2.7 - t * 0.42);",
+            "  v += 0.55 * sin((p.x + p.y) * 4.6 - t * 0.72);",
+            "  v += 0.3 * cos(length(p - u_mouse) * 7.5 - t * 1.05);",
+            "  return v;",
+            "}",
+            "void main(){",
+            "  vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));",
+            "  vec2 p = uv;",
+            "  p.x *= u_res.x / max(u_res.y, 1.0);",
+            "  vec2 m = u_mouse;",
+            "  m.x *= u_res.x / max(u_res.y, 1.0);",
+            "  float t = u_time;",
+            "  float w1 = wave(p * 1.15, t);",
+            "  float w2 = wave(p * 1.85 + vec2(w1 * 0.14), t * 0.85);",
+            "  float caustic = smoothstep(0.35, 1.25, w1 + w2 * 0.65);",
+            "  float spot = exp(-3.4 * length(p - vec2(m.x, 1.0 - m.y)));",
+            "  float horizon = smoothstep(0.95, 0.12, uv.y) * (1.0 - u_scroll * 0.45);",
+            "  vec3 champagne = vec3(0.93, 0.83, 0.64);",
+            "  vec3 terracotta = vec3(0.76, 0.46, 0.31);",
+            "  vec3 col = mix(terracotta, champagne, 0.72 + 0.28 * sin(t * 0.25 + uv.x * 2.0));",
+            "  float alpha = (caustic * 0.12 + spot * 0.14) * (0.45 + 0.55 * horizon);",
+            "  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.24));",
+            "}"
+          ].join("\n"));
+
+          if (vs && fs) {
+            program = gl.createProgram();
+            gl.attachShader(program, vs);
+            gl.attachShader(program, fs);
+            gl.linkProgram(program);
+            if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+              gl.useProgram(program);
+              const buf = gl.createBuffer();
+              gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+              gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+              const loc = gl.getAttribLocation(program, "a");
+              gl.enableVertexAttribArray(loc);
+              gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+              uTime = gl.getUniformLocation(program, "u_time");
+              uRes = gl.getUniformLocation(program, "u_res");
+              uMouse = gl.getUniformLocation(program, "u_mouse");
+              uScroll = gl.getUniformLocation(program, "u_scroll");
+            } else {
+              program = null;
+            }
           }
         }
-      }
 
-      const ctxFallback = !program ? heroCanvas.getContext("2d") : null;
-      const resizeCanvas = () => {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        const w = Math.max(1, Math.round(hero.clientWidth * (program ? dpr * 0.65 : 0.5)));
-        const h = Math.max(1, Math.round(hero.clientHeight * (program ? dpr * 0.65 : 0.5)));
-        if (heroCanvas.width !== w || heroCanvas.height !== h) {
-          heroCanvas.width = w;
-          heroCanvas.height = h;
-          if (program && gl) gl.viewport(0, 0, w, h);
-        }
-      };
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas, { passive: true });
-
-      const startTs = performance.now();
-      const tickHero = (now) => {
-        if (heroVisible && !document.hidden) {
-          pointerX += (targetX - pointerX) * 0.06;
-          pointerY += (targetY - pointerY) * 0.06;
-          const t = (now - startTs) * 0.001;
-          const w = heroCanvas.width;
-          const h = heroCanvas.height;
-          if (program && gl) {
-            gl.clearColor(0, 0, 0, 0);
-            gl.clear(gl.COLOR_BUFFER_BIT);
-            gl.uniform1f(uTime, t);
-            gl.uniform2f(uRes, w, h);
-            gl.uniform2f(uMouse, pointerX, pointerY);
-            gl.uniform1f(uScroll, scrollProgress);
-            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-          } else if (ctxFallback) {
-            ctxFallback.clearRect(0, 0, w, h);
-            const gx = w * (pointerX * 0.6 + 0.2 + Math.sin(t * 0.5) * 0.06);
-            const gy = h * (pointerY * 0.6 + 0.2 + Math.cos(t * 0.4) * 0.06);
-            const grad = ctxFallback.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.55);
-            grad.addColorStop(0, "rgba(237, 213, 168, 0.18)");
-            grad.addColorStop(0.55, "rgba(198, 122, 87, 0.07)");
-            grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctxFallback.fillStyle = grad;
-            ctxFallback.fillRect(0, 0, w, h);
+        const ctxFallback = !program ? heroCanvas.getContext("2d") : null;
+        const resizeCanvas = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const w = Math.max(1, Math.round(hero.clientWidth * (program ? dpr * 0.65 : 0.5)));
+          const h = Math.max(1, Math.round(hero.clientHeight * (program ? dpr * 0.65 : 0.5)));
+          if (heroCanvas.width !== w || heroCanvas.height !== h) {
+            heroCanvas.width = w;
+            heroCanvas.height = h;
+            if (program && gl) gl.viewport(0, 0, w, h);
           }
-        }
+        };
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+
+        const startTs = performance.now();
+        const tickHero = (now) => {
+          if (heroVisible && !document.hidden) {
+            pointerX += (targetX - pointerX) * 0.06;
+            pointerY += (targetY - pointerY) * 0.06;
+            const t = (now - startTs) * 0.001;
+            const w = heroCanvas.width;
+            const h = heroCanvas.height;
+            if (program && gl) {
+              gl.clearColor(0, 0, 0, 0);
+              gl.clear(gl.COLOR_BUFFER_BIT);
+              gl.uniform1f(uTime, t);
+              gl.uniform2f(uRes, w, h);
+              gl.uniform2f(uMouse, pointerX, pointerY);
+              gl.uniform1f(uScroll, scrollProgress);
+              gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            } else if (ctxFallback) {
+              ctxFallback.clearRect(0, 0, w, h);
+              const gx = w * (pointerX * 0.6 + 0.2 + Math.sin(t * 0.5) * 0.06);
+              const gy = h * (pointerY * 0.6 + 0.2 + Math.cos(t * 0.4) * 0.06);
+              const grad = ctxFallback.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.55);
+              grad.addColorStop(0, "rgba(237, 213, 168, 0.18)");
+              grad.addColorStop(0.55, "rgba(198, 122, 87, 0.07)");
+              grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+              ctxFallback.fillStyle = grad;
+              ctxFallback.fillRect(0, 0, w, h);
+            }
+          }
+          requestAnimationFrame(tickHero);
+        };
         requestAnimationFrame(tickHero);
-      };
-      requestAnimationFrame(tickHero);
+      }
     }
 
     // GSAP ScrollTrigger Hero Scrubbing (Atelier Seal rotation + subtle foreground drift, zero clipping)

@@ -1,4 +1,5 @@
 .codex
+.agents
 .env*
 *.py
 *.md
