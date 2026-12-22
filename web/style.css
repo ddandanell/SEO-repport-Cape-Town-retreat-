@@ -835,10 +835,6 @@ header .button::before,.hero .outline::before,.floating::before{
   display:block;
   margin-bottom:8px;
 }
-.landing #partners #plan::before{content:"01 · DIRECT GROUPS & HOSTS"}
-.landing #partners #offer::before{content:"02 · WHITE-LABEL & VILLA PARTNERS"}
-html[lang="id"] .landing #partners #plan::before{content:"01 · GRUP & PENYELENGGARA"}
-html[lang="id"] .landing #partners #offer::before{content:"02 · MITRA AGEN & VILA"}
 
 .pathrow{
   position:relative;
@@ -1030,9 +1026,6 @@ html[lang="id"] .landing #partners #offer::before{content:"02 · MITRA AGEN & VI
   display:block;
   margin-bottom:10px;
 }
-.commercial>div:nth-child(1)::before{content:"MODEL 01 · FULL WHITE-LABEL"}
-.commercial>div:nth-child(2)::before{content:"MODEL 02 · CO-BRANDED PARTNER"}
-.commercial>div:nth-child(3)::before{content:"MODEL 03 · DIRECT HANDOVER"}
 
 /* Bali Topographic Operations Map Showcase (#about) */
 .bali-ops-showcase{
@@ -1728,3 +1721,74 @@ form label:has(>input[name=name]):not(:has(+label select[name=organiserType],+la
 /* Rotate only the strokes, keeping the focus and click area stationary. */
 details[open] summary svg.plus,.stack details[open] summary svg.plus{transform:none}
 details[open] summary .plus path{transform:rotate(45deg);transform-origin:center;transform-box:fill-box}
+
+/* Make the retreat options, operational handoff and enquiry actions easy to scan. */
+.stages li > span {
+  box-sizing: border-box;
+  min-width: 2.55em;
+  width: max-content;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  align-self: start;
+  text-align: center;
+}
+.stages li { column-gap: 16px }
+.peoplegrid .specialty h3 a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-champagne);
+  text-underline-offset: .19em;
+  text-decoration-thickness: 1px;
+}
+.stack details[open] summary { color: var(--ink-gold-dark) }
+.stack details[open] > p {
+  border-inline-start: 2px solid var(--accent-champagne);
+  padding-inline-start: 15px;
+}
+.entries dt, .model output, .time time { font-variant-numeric: tabular-nums }
+#contact .send-row { row-gap: 10px }
+#contact .preferences[open] {
+  border-block: 1px solid var(--border-on-dark);
+  padding-block: 8px 16px;
+}
+footer nav a:focus-visible, #people a:focus-visible, .floating:focus-visible {
+  outline: 2px solid var(--accent-champagne);
+  outline-offset: 4px;
+}
+@media (hover:hover) and (pointer:fine) {
+  .direct a.whatsapp:is(:hover,:focus-visible) svg,
+  footer a[href*="wa.me/"]:is(:hover,:focus-visible) svg { color: var(--accent-champagne) }
+  .peoplegrid .specialty h3 a:hover { text-decoration-thickness: 2px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .direct a.whatsapp svg, footer a[href*="wa.me/"] svg { transition: transform .2s ease, color .2s ease }
+  .direct a.whatsapp:focus-visible svg, footer a[href*="wa.me/"]:focus-visible svg { transform: translateY(-1px) }
+}
+@media (max-width:520px) {
+  #contact .send-row { display: grid; grid-template-columns: minmax(0,1fr) }
+  #contact form .send-row button { width: 100%; justify-content: center }
+  .stages li > span { font-size: 12px; padding-inline: 5px }
+}
+
+.sequence.named-sequence li::before { content: none }
+.entries.schedule-entries > div,
+.teaching-times > div {
+  display: grid;
+  grid-template-columns: 8ch minmax(0,1fr);
+  column-gap: clamp(14px,2vw,28px);
+  align-items: baseline;
+}
+.entries.schedule-entries dt, .teaching-times time {
+  font: 500 .91em/1.55 var(--font-mono,RPMono,monospace);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-gold-dark);
+}
+.sample blockquote { margin: 0 }
+#nav a[aria-current="page"], footer nav a[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent-champagne);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+.sequence.named-sequence li { padding-inline-start: 0 }
+.entries.schedule-entries:has(time) > div { grid-template-columns: 5.5ch minmax(0,1fr) }

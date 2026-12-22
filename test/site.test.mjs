@@ -10,10 +10,8 @@ const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[
 
 const cssBytes = await readFile(new URL('../web/style.css', import.meta.url))
 const jsBytes = await readFile(new URL('../web/assets/retreat.js', import.meta.url))
-const vendorBytes = await readFile(new URL('../web/assets/motion-vendor.js', import.meta.url))
 const cssHash = createHash('sha256').update(cssBytes).digest('hex').slice(0, 10)
 const jsHash = createHash('sha256').update(jsBytes).digest('hex').slice(0, 10)
-const vendorHash = createHash('sha256').update(vendorBytes).digest('hex').slice(0, 10)
 
 test('public manifest covers all 14 canonical routes and validates SEO/schema/assets', async () => {
   assert.equal(routes.length, 14)
@@ -38,13 +36,12 @@ test('public manifest covers all 14 canonical routes and validates SEO/schema/as
     // Verify cache-busted asset hashes match actual file bytes
     assert.ok(html.includes(`/style.css?v=${cssHash}`), `${rel} missing fresh style.css hash`)
     assert.ok(html.includes(`/assets/retreat.js?v=${jsHash}`), `${rel} missing fresh retreat.js hash`)
-    assert.ok(html.includes(`/assets/motion-vendor.js?v=${vendorHash}`), `${rel} missing fresh motion-vendor.js hash`)
+    assert.doesNotMatch(html, /<script[^>]+src="\/assets\/motion-vendor\.js/, rel + ' should use the lightweight deployed interaction script')
 
     // Detail pages retain the deployed film stage throughout the homepage release.
     if (pathname !== '/' && pathname !== '/id/') {
       assert.match(html, /class="hero-stage"/)
-      assert.match(html, /class="hero-webgl" data-hero-canvas=""/)
-      assert.match(html, /data-unicorn-studio=""/)
+      assert.match(html, /<video[^>]*class="hero-film"/)
       assert.match(html, /class="hero-proof"/)
     }
     assert.match(html, /class="wrap footer-bottom"/)
@@ -125,15 +122,15 @@ test('DESIGN.md and CSS include design tokens, Lenis smooth scroll, film grain, 
   assert.match(css, /@media \(prefers-reduced-motion:reduce\)/)
 })
 
-test('the team page describes the four operational roles', async () => {
+test('the team page identifies the local project manager and both specialist partners', async () => {
   const html = await readFile(new URL('../web/our-team/index.html', import.meta.url), 'utf8')
-  const team = html.match(/<ul class="team-roles">([\s\S]*?)<\/ul>/)?.[1]
-  assert.ok(team, 'the team page must include its list of roles')
-  const entries = [...team.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1])
-  for (const role of ['Coach', 'Menu coordinator', 'Chef', 'Project manager']) {
-    const entry = entries.find(item => item.includes('<strong>' + role + '</strong>'))
-    assert.ok(entry, 'missing role: ' + role)
-    assert.match(entry, /<p>[^<]*\w[^<]*<\/p>/, role + ' should explain its responsibilities')
+  assert.match(html, /<h2>Start with your project manager<\/h2>/)
+  for (const [id, partner] of [['wellness', 'PersonalFitness.id'], ['hospitality', 'myCHEF']]) {
+    const article = [...html.matchAll(/<article id="([^"]+)">([\s\S]*?)<\/article>/g)]
+      .find(([, articleId]) => articleId === id)?.[2]
+    assert.ok(article, 'missing partner section: ' + id)
+    assert.ok(article.includes('<p>' + partner), 'describe the responsibilities of ' + partner)
+    assert.ok(article.includes('Visit ' + partner), 'link to ' + partner)
   }
 })
 

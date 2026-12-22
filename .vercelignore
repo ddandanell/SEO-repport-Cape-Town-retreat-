@@ -18,3 +18,5 @@ node_modules
 test/
 serve.mjs
 ui/
+
+reports/

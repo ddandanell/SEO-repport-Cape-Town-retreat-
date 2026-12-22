@@ -59,7 +59,9 @@
   align-items: center;
   gap: 6px;
 }
-.rp-showcase .slide-controls[hidden], .rp-showcase [data-pause][hidden] { display: none }
+/* Reserve the control row while the carousel initializes so the trust bar stays in place. */
+.rp-showcase .slide-controls[hidden] { display: flex !important; visibility: hidden; pointer-events: none }
+.rp-showcase [data-pause][hidden] { display: none }
 .rp-showcase .slide-controls button {
   appearance: none;
   border: 0;
