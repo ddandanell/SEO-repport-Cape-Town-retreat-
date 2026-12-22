@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+  <defs>
+    <path id="rp-seal-ring" d="M80,80 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/>
+  </defs>
+  <circle cx="80" cy="80" r="76" fill="#0c1d16" fill-opacity="0.72" stroke="#edd5a8" stroke-opacity="0.42" stroke-width="1.2"/>
+  <circle cx="80" cy="80" r="43" stroke="#edd5a8" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2.5 3.5"/>
+  <g stroke="#edd5a8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M80 8v7M80 145v7M8 80h7M145 80h7" stroke-opacity="0.65" stroke-width="1.3"/>
+    <path d="M80 55v9M63 63l5 5M97 63l-5 5M56 79h8M96 79h8" stroke-width="1.5"/>
+    <path d="M68 82a12 12 0 0 1 24 0" stroke-width="1.65"/>
+    <path d="M56 88c5-2.5 11-2.5 16 0s11 2.5 16 0 11-2.5 16 0" stroke-width="1.5"/>
+    <path d="M64 95c4-1.8 8-1.8 12 0s8 1.8 12 0 6-1.4 8-.4" stroke-opacity="0.82" stroke-width="1.4"/>
+  </g>
+  <text fill="#fbf7ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="600" letter-spacing="2.55">
+    <textPath href="#rp-seal-ring" startOffset="2%">DENPASAR · BALI · 08°40'S 115°14'E · ATELIER ·</textPath>
+  </text>
+</svg>

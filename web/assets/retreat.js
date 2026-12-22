@@ -15,7 +15,6 @@
   window.addEventListener("pageshow", startAtTop);
   window.addEventListener("popstate", startAtTop);
 
-  // 2. Smart fixed glass header + passive hero scroll parallax
   const header = document.querySelector("header");
   const hero = document.querySelector(".hero");
   const nav = document.querySelector("#nav");
@@ -24,6 +23,59 @@
   const choices = document.querySelector("#choices");
   const menuwrap = document.querySelector(".menuwrap");
 
+  // 2. Global Lenis Smooth Scroll synchronized with GSAP ScrollTrigger
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  let lenis = null;
+
+  if (!reduced.matches && window.Lenis && gsap && ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new window.Lenis({
+      lerp: 0.095,
+      smoothWheel: true,
+      wheelMultiplier: 0.95,
+      syncTouch: false,
+      autoRaf: false,
+    });
+    window.__rpLenis = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    // Smooth anchor glides via Lenis
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest?.("a[href]");
+      if (!a) return;
+      const rawHref = a.getAttribute("href") || "";
+      let hash = "";
+      if (rawHref.startsWith("#")) {
+        hash = rawHref;
+      } else if (rawHref.includes("#")) {
+        try {
+          const u = new URL(rawHref, location.href);
+          if (u.origin === location.origin && u.pathname === location.pathname) hash = u.hash;
+        } catch {}
+      }
+      if (!hash || hash === "#") return;
+      const target = hash === "#top" ? document.body : document.getElementById(hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      if (nav?.classList.contains("open") && toggle) toggle.click();
+      lenis.scrollTo(hash === "#top" ? 0 : target, {
+        offset: hash === "#top" ? 0 : -84,
+        duration: 1.12,
+      });
+      if (hash !== "#top" && history.pushState) {
+        history.pushState(null, "", hash);
+      }
+    });
+  }
+
+  // 3. Smart fixed glass header + passive hero scroll progress variable
+  let scrollProgress = 0;
   let rafPending = false;
   const syncScroll = () => {
     rafPending = false;
@@ -31,9 +83,9 @@
     if (header) header.classList.toggle("is-scrolled", y > 28);
     if (hero && !reduced.matches) {
       const h = hero.offsetHeight || 1;
-      if (y <= h * 1.15) {
-        const p = Math.max(0, Math.min(1, y / h));
-        hero.style.setProperty("--hero-p", p.toFixed(3));
+      if (y <= h * 1.2) {
+        scrollProgress = Math.max(0, Math.min(1, y / h));
+        hero.style.setProperty("--hero-p", scrollProgress.toFixed(3));
       }
     }
   };
@@ -46,10 +98,289 @@
   }, { passive: true });
   window.addEventListener("resize", syncScroll, { passive: true });
 
-  // 3. Sync body.nav-open backdrop state & outside-backdrop tap-to-close
+  // 4. Layered Hero Media Engine: WebGL Golden-Hour Caustics Shader + Frame-Sequence / Unicorn Studio Ready Wrapper
+  const heroCanvas = hero?.querySelector("[data-hero-canvas]");
+  const embedSlot = hero?.querySelector(".hero-embed-slot");
+  if (hero && heroCanvas && !reduced.matches) {
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+    let targetX = 0.5;
+    let targetY = 0.5;
+    let heroVisible = true;
+
+    if (finePointer.matches) {
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        targetX = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1)));
+        targetY = Math.max(0, Math.min(1, (e.clientY - r.top) / (r.height || 1)));
+        hero.style.setProperty("--px", ((targetX - 0.5) * 2).toFixed(3));
+        hero.style.setProperty("--py", ((targetY - 0.5) * 2).toFixed(3));
+      }, { passive: true });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        heroVisible = entries[0]?.isIntersecting ?? true;
+      }, { threshold: 0.01 }).observe(hero);
+    }
+
+    // Optional Unicorn Studio embed auto-mounter when data-unicorn-studio is populated
+    const unicornId = embedSlot?.dataset.unicornStudio?.trim();
+    if (unicornId && embedSlot) {
+      embedSlot.hidden = false;
+      const mount = document.createElement("div");
+      mount.setAttribute("data-us-project", unicornId);
+      mount.style.cssText = "width:100%;height:100%";
+      embedSlot.append(mount);
+    }
+
+    // Optional FFmpeg WebP frame-sequence scroll scrubber when data-frame-sequence is populated
+    const seqPattern = embedSlot?.dataset.frameSequence?.trim();
+    const seqCount = Number(embedSlot?.dataset.frameCount || 0);
+    if (seqPattern && seqCount > 1) {
+      const ctx2d = heroCanvas.getContext("2d");
+      heroCanvas.style.mixBlendMode = "normal";
+      heroCanvas.style.opacity = "1";
+      const frames = new Array(seqCount);
+      let currentFrame = 0;
+      const frameUrl = (idx) =>
+        seqPattern.replace("%04d", String(idx + 1).padStart(4, "0"));
+      const drawCover = (img) => {
+        if (!ctx2d || !img || !img.complete || !img.naturalWidth) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.85);
+        const w = Math.round(hero.clientWidth * dpr);
+        const h = Math.round(hero.clientHeight * dpr);
+        if (heroCanvas.width !== w || heroCanvas.height !== h) {
+          heroCanvas.width = w;
+          heroCanvas.height = h;
+        }
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx2d.clearRect(0, 0, w, h);
+        ctx2d.drawImage(img, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
+      };
+      const loadFrame = (i) => {
+        if (frames[i]) return;
+        const im = new Image();
+        im.decoding = "async";
+        im.src = frameUrl(i);
+        im.onload = () => { if (i === currentFrame) drawCover(im); };
+        frames[i] = im;
+      };
+      loadFrame(0);
+      const preloadRest = () => { for (let i = 1; i < seqCount; i++) loadFrame(i); };
+      if ("requestIdleCallback" in window) requestIdleCallback(preloadRest);
+      else setTimeout(preloadRest, 250);
+      if (gsap && ScrollTrigger) {
+        ScrollTrigger.create({
+          trigger: hero,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.4,
+          onUpdate: (self) => {
+            currentFrame = Math.min(seqCount - 1, Math.max(0, Math.round(self.progress * (seqCount - 1))));
+            drawCover(frames[currentFrame]);
+          },
+        });
+      }
+    } else {
+      // Interactive WebGL Tropical Golden-Hour Caustics & Horizon Atmosphere Shader (with 2D Canvas fallback)
+      let gl = null;
+      try {
+        gl = heroCanvas.getContext("webgl", {
+          alpha: true,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          premultipliedAlpha: false,
+          powerPreference: "low-power",
+        });
+      } catch {}
+
+      let program = null;
+      let uTime = null;
+      let uRes = null;
+      let uMouse = null;
+      let uScroll = null;
+
+      if (gl) {
+        const compile = (type, src) => {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        };
+        const vs = compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}");
+        const fs = compile(gl.FRAGMENT_SHADER, [
+          "precision mediump float;",
+          "uniform vec2 u_res;",
+          "uniform vec2 u_mouse;",
+          "uniform float u_time;",
+          "uniform float u_scroll;",
+          "float wave(vec2 p, float t){",
+          "  float v = sin(p.x * 3.1 + t * 0.55) * cos(p.y * 2.7 - t * 0.42);",
+          "  v += 0.55 * sin((p.x + p.y) * 4.6 - t * 0.72);",
+          "  v += 0.3 * cos(length(p - u_mouse) * 7.5 - t * 1.05);",
+          "  return v;",
+          "}",
+          "void main(){",
+          "  vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));",
+          "  vec2 p = uv;",
+          "  p.x *= u_res.x / max(u_res.y, 1.0);",
+          "  vec2 m = u_mouse;",
+          "  m.x *= u_res.x / max(u_res.y, 1.0);",
+          "  float t = u_time;",
+          "  float w1 = wave(p * 1.15, t);",
+          "  float w2 = wave(p * 1.85 + vec2(w1 * 0.14), t * 0.85);",
+          "  float caustic = smoothstep(0.35, 1.25, w1 + w2 * 0.65);",
+          "  float spot = exp(-3.4 * length(p - vec2(m.x, 1.0 - m.y)));",
+          "  float horizon = smoothstep(0.95, 0.12, uv.y) * (1.0 - u_scroll * 0.45);",
+          "  vec3 champagne = vec3(0.93, 0.83, 0.64);",
+          "  vec3 terracotta = vec3(0.76, 0.46, 0.31);",
+          "  vec3 col = mix(terracotta, champagne, 0.72 + 0.28 * sin(t * 0.25 + uv.x * 2.0));",
+          "  float alpha = (caustic * 0.12 + spot * 0.14) * (0.45 + 0.55 * horizon);",
+          "  gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.24));",
+          "}"
+        ].join("\n"));
+
+        if (vs && fs) {
+          program = gl.createProgram();
+          gl.attachShader(program, vs);
+          gl.attachShader(program, fs);
+          gl.linkProgram(program);
+          if (gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            gl.useProgram(program);
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const loc = gl.getAttribLocation(program, "a");
+            gl.enableVertexAttribArray(loc);
+            gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+            uTime = gl.getUniformLocation(program, "u_time");
+            uRes = gl.getUniformLocation(program, "u_res");
+            uMouse = gl.getUniformLocation(program, "u_mouse");
+            uScroll = gl.getUniformLocation(program, "u_scroll");
+          } else {
+            program = null;
+          }
+        }
+      }
+
+      const ctxFallback = !program ? heroCanvas.getContext("2d") : null;
+      const resizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = Math.max(1, Math.round(hero.clientWidth * (program ? dpr * 0.65 : 0.5)));
+        const h = Math.max(1, Math.round(hero.clientHeight * (program ? dpr * 0.65 : 0.5)));
+        if (heroCanvas.width !== w || heroCanvas.height !== h) {
+          heroCanvas.width = w;
+          heroCanvas.height = h;
+          if (program && gl) gl.viewport(0, 0, w, h);
+        }
+      };
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      const startTs = performance.now();
+      const tickHero = (now) => {
+        if (heroVisible && !document.hidden) {
+          pointerX += (targetX - pointerX) * 0.06;
+          pointerY += (targetY - pointerY) * 0.06;
+          const t = (now - startTs) * 0.001;
+          const w = heroCanvas.width;
+          const h = heroCanvas.height;
+          if (program && gl) {
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+            gl.uniform1f(uTime, t);
+            gl.uniform2f(uRes, w, h);
+            gl.uniform2f(uMouse, pointerX, pointerY);
+            gl.uniform1f(uScroll, scrollProgress);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+          } else if (ctxFallback) {
+            ctxFallback.clearRect(0, 0, w, h);
+            const gx = w * (pointerX * 0.6 + 0.2 + Math.sin(t * 0.5) * 0.06);
+            const gy = h * (pointerY * 0.6 + 0.2 + Math.cos(t * 0.4) * 0.06);
+            const grad = ctxFallback.createRadialGradient(gx, gy, 0, gx, gy, Math.max(w, h) * 0.55);
+            grad.addColorStop(0, "rgba(237, 213, 168, 0.18)");
+            grad.addColorStop(0.55, "rgba(198, 122, 87, 0.07)");
+            grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctxFallback.fillStyle = grad;
+            ctxFallback.fillRect(0, 0, w, h);
+          }
+        }
+        requestAnimationFrame(tickHero);
+      };
+      requestAnimationFrame(tickHero);
+    }
+
+    // GSAP ScrollTrigger Hero Scrubbing (Atelier Seal rotation + subtle foreground drift, zero clipping)
+    if (gsap && ScrollTrigger) {
+      const sealImg = hero.querySelector(".hero-seal img");
+      if (sealImg) {
+        gsap.to(sealImg, {
+          rotation: 135,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      }
+      const heroCopy = hero.querySelector(".hero-copy");
+      if (heroCopy) {
+        gsap.to(heroCopy, {
+          y: -22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.5,
+          },
+        });
+      }
+    }
+  }
+
+  // 5. GSAP ScrollTrigger 6-Stage Process Rail Scrubbing (#process)
+  if (!reduced.matches && gsap && ScrollTrigger) {
+    const processSec = document.querySelector("#process");
+    const processFill = processSec?.querySelector(".process-fill");
+    const stageItems = processSec ? [...processSec.querySelectorAll(".stages li")] : [];
+    if (processSec && processFill && stageItems.length) {
+      stageItems[0].classList.add("is-active");
+      ScrollTrigger.create({
+        trigger: processSec,
+        start: "top 74%",
+        end: "bottom 56%",
+        scrub: 0.45,
+        onUpdate: (self) => {
+          const p = Math.max(0.08, Math.min(1, self.progress));
+          processFill.style.transform = "scaleX(" + p.toFixed(3) + ")";
+          const activeCount = Math.max(1, Math.ceil(self.progress * stageItems.length));
+          stageItems.forEach((li, idx) => li.classList.toggle("is-active", idx < activeCount));
+        },
+      });
+    }
+  }
+
+  // 6. Sync body.nav-open backdrop state, Lenis pause/resume, & outside-backdrop tap-to-close
   if (nav && toggle) {
+    nav.setAttribute("data-lenis-prevent", "");
     const syncMenuClass = () => {
-      document.body.classList.toggle("nav-open", nav.classList.contains("open"));
+      const isOpen = nav.classList.contains("open");
+      document.body.classList.toggle("nav-open", isOpen);
+      if (lenis) {
+        if (isOpen) lenis.stop();
+        else lenis.start();
+      }
     };
     new MutationObserver(syncMenuClass).observe(nav, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("click", (e) => {
@@ -59,7 +390,7 @@
     });
   }
 
-  // 4. Desktop hover-intent for Ways to retreat megamenu
+  // 7. Desktop hover-intent for Ways to retreat megamenu
   if (menuwrap && ways && choices) {
     let closeTimer = 0;
     let hoverOpenedAt = 0;
@@ -86,7 +417,7 @@
     });
   }
 
-  // 5. Mark active route in header and footer navigation
+  // 8. Mark active route in header and footer navigation
   const normPath = (p) => (p.endsWith("/") ? p : p + "/");
   const curPath = normPath(location.pathname || "/");
   document.querySelectorAll("header nav a[href], footer nav a[href]").forEach((a) => {
@@ -101,18 +432,40 @@
     } catch {}
   });
 
-  // 6. Pointer-tracked radial champagne light on buttons
+  // 9. Pointer-tracked radial champagne light + GSAP Magnetic Pull on Buttons
   if (finePointer.matches) {
     document.querySelectorAll(".button").forEach((btn) => {
+      const xTo = (!reduced.matches && gsap)
+        ? gsap.quickTo(btn, "x", { duration: 0.36, ease: "power3.out" })
+        : null;
+      const yTo = (!reduced.matches && gsap)
+        ? gsap.quickTo(btn, "y", { duration: 0.36, ease: "power3.out" })
+        : null;
+
       btn.addEventListener("pointermove", (e) => {
         const r = btn.getBoundingClientRect();
-        btn.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
-        btn.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+        const lx = e.clientX - r.left;
+        const ly = e.clientY - r.top;
+        btn.style.setProperty("--mx", lx.toFixed(1) + "px");
+        btn.style.setProperty("--my", ly.toFixed(1) + "px");
+        if (xTo && yTo) {
+          const dx = ((lx / (r.width || 1)) - 0.5) * 9;
+          const dy = ((ly / (r.height || 1)) - 0.5) * 6;
+          xTo(Math.max(-5, Math.min(5, dx)));
+          yTo(Math.max(-3.5, Math.min(3.5, dy)));
+        }
       }, { passive: true });
+
+      if (xTo && yTo) {
+        btn.addEventListener("pointerleave", () => {
+          xTo(0);
+          yTo(0);
+        }, { passive: true });
+      }
     });
   }
 
-  // 7. Sticky detail sub-navigation active section spy
+  // 10. Sticky detail sub-navigation active section spy
   const quickLinks = [...document.querySelectorAll(".quick a[href^='#']")];
   if (quickLinks.length && "IntersectionObserver" in window) {
     const map = new Map();
@@ -131,12 +484,12 @@
     map.forEach((_, sec) => spy.observe(sec));
   }
 
-  // 8. Below-the-fold scroll-reveal choreography (never touches hero or initial viewport)
+  // 11. Staggered below-the-fold scroll-reveal choreography (never hides hero or initial viewport)
   if (!reduced.matches && "IntersectionObserver" in window) {
     const targets = document.querySelectorAll(
-      ".section h2, .pathrow, .specialty, .team-roles li, .commercial > div, .stages li, .steps li, .time, .leadrole, .branches a, .formats > div, .handover .wrap > *, .copy > h3, .copy > img"
+      ".section h2, .paths > div, .pathrow, .specialty, .team-roles li, .commercial > div, .stages li, .steps li, .time, .bali-ops-showcase, .sun-arc-card, .leadrole, .branches a, .formats > div, .handover .wrap > *, .copy > h3, .copy > img"
     );
-    const fold = window.innerHeight * 0.92;
+    const fold = window.innerHeight * 0.94;
     const rev = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -144,7 +497,7 @@
           rev.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -48px 0px", threshold: 0.08 });
+    }, { rootMargin: "0px 0px -42px 0px", threshold: 0.06 });
 
     let groupParent = null;
     let groupIdx = 0;
@@ -158,13 +511,13 @@
         groupParent = el.parentElement;
         groupIdx = 0;
       }
-      if (groupIdx > 0) el.style.setProperty("--d", (groupIdx * 45) + "ms");
+      if (groupIdx > 0) el.style.setProperty("--d", (groupIdx * 48) + "ms");
       el.setAttribute("data-reveal", "");
       rev.observe(el);
     });
   }
 
-  // 9. Instant hover/touch HTML prefetch + cross-page top gold progress sheen
+  // 12. Instant hover/touch HTML prefetch + cross-page top gold progress sheen
   const prefetched = new Set();
   const prefetchUrl = (a) => {
     const href = a.getAttribute("href") || "";
@@ -198,7 +551,7 @@
   });
   window.addEventListener("pageshow", () => header?.classList.remove("is-loading"));
 
-  // 10. Route #contact-form submissions directly through WhatsApp (with silent background API backup)
+  // 13. Route #contact-form submissions directly through WhatsApp (with silent background API backup)
   const contactForm = document.querySelector("#contact-form");
   if (contactForm) {
     const roleNamesEn = {
