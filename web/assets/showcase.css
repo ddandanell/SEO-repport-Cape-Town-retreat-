@@ -99,3 +99,107 @@
 @media (prefers-reduced-motion: reduce) {
   .rp-showcase [data-slide], .rp-showcase [data-slide] * { animation: none !important; transition: none !important }
 }
+
+.rp-showcase .showcase-kicker {
+  display: inline-flex;
+  width: fit-content;
+  margin: 0 0 18px;
+  padding: 7px 13px;
+  border: 1px solid var(--accent-champagne-soft);
+  border-radius: 2em;
+  background: rgba(12,29,22,.66);
+  color: var(--gold);
+  font: 500 clamp(10px,.78vw,12px)/1.3 var(--sans,DM,sans-serif);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.rp-showcase .slide-copy p { max-width: 48ch; margin-bottom: 14px }
+.rp-showcase .slide-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  color: var(--gold);
+  font-size: clamp(13px,1.05vw,16px);
+  font-weight: 600;
+}
+.rp-showcase .slide-values li + li::before { content: '·'; padding-right: 12px }
+.rp-showcase .showcase-actions { display: flex; gap: 12px; flex-wrap: wrap }
+.rp-showcase .showcase-secondary {
+  border: 1px solid rgba(247,229,195,.64);
+  color: var(--paper);
+  background: rgba(12,29,22,.66);
+  backdrop-filter: blur(9px);
+}
+.rp-showcase .showcase-secondary:is(:hover,:focus-visible) { background: var(--gold); color: var(--ink) }
+.rp-showcase .showcase-foot {
+  position: absolute;
+  inset: auto 0 max(16px,env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(247,229,195,.42);
+  padding-top: 15px;
+}
+.rp-showcase .showcase-trust {
+  display: flex;
+  margin: 0;
+  list-style: none;
+  padding: 9px 16px;
+  border: 1px solid var(--accent-champagne-soft);
+  border-radius: 8px;
+  background: rgba(12,29,22,.75);
+  backdrop-filter: blur(12px);
+}
+.rp-showcase .showcase-trust li { display: grid; gap: 1px; padding: 0 18px }
+.rp-showcase .showcase-trust li:first-child { padding-left: 0 }
+.rp-showcase .showcase-trust li:last-child { padding-right: 0 }
+.rp-showcase .showcase-trust li + li { border-left: 1px solid var(--accent-champagne-soft) }
+.rp-showcase .showcase-trust strong { font: 480 clamp(16px,1.4vw,23px)/1.15 var(--serif); color: var(--gold) }
+.rp-showcase .showcase-trust span { font-size: 12px; color: var(--paper) }
+.rp-showcase .slide-controls { position: static; flex: none; width: auto }
+@media (prefers-reduced-motion: no-preference) {
+  .rp-showcase .is-active .slide-values { animation-delay: .14s }
+  .rp-showcase .is-active .showcase-actions { animation-delay: .20s }
+  .rp-showcase .showcase-foot { animation: showcase-rise .7s ease-out .24s backwards }
+}
+@media (max-width:760px) {
+  .rp-showcase [data-slide] { padding: 96px 0 150px }
+  .rp-showcase .showcase-kicker { margin-bottom: 12px; font-size: 10px }
+  .rp-showcase .showcase-foot { align-items: start; flex-direction: column; gap: 4px; padding-top: 8px; bottom: max(7px,env(safe-area-inset-bottom)) }
+  .rp-showcase .showcase-trust { width: 100%; justify-content: space-between; padding: 8px 10px }
+  .rp-showcase .showcase-trust li { padding: 0 8px }
+  .rp-showcase .showcase-trust strong { font-size: clamp(15px,4vw,20px) }
+  .rp-showcase .showcase-trust span { font-size: 11px }
+  .rp-showcase .slide-values { font-size: 13px; margin-bottom: 16px; gap: 2px 7px }
+  .rp-showcase .slide-values li + li::before { padding-right: 7px }
+  .rp-showcase .showcase-actions { gap: 7px }
+  .rp-showcase .showcase-actions .button { padding: 10px 13px; font-size: 14px; gap: 5px; min-height: 44px }
+}
+@media (max-width:480px) and (max-height:700px) {
+  .rp-showcase [data-slide] { padding: 76px 0 120px }
+  .rp-showcase .slide-copy :is(h1,h2) { font-size: clamp(30px,8.5vw,39px) }
+  .rp-showcase .slide-copy p { font-size: 15px; line-height: 1.38; margin-bottom: 8px }
+  .rp-showcase .showcase-kicker { padding: 5px 9px; margin-bottom: 7px }
+  .rp-showcase .slide-values { margin-bottom: 9px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .rp-showcase [data-slide] { padding: 71px 0 80px }
+  .rp-showcase .showcase-kicker { padding: 3px 8px; margin-bottom: 4px }
+  .rp-showcase .slide-copy p { margin-bottom: 5px }
+  .rp-showcase .slide-values { margin-bottom: 5px }
+  .rp-showcase .showcase-foot { flex-direction: row; align-items: center; bottom: 5px; padding-top: 5px }
+  .rp-showcase .showcase-trust { width: auto; padding: 5px 10px }
+  .rp-showcase .showcase-trust strong { font-size: 15px }
+  .rp-showcase .showcase-trust span { font-size: 11px }
+}
+@media (max-width:360px) and (max-height:640px) {
+  .rp-showcase .showcase-actions .button { padding-inline: 10px; font-size: 13px }
+  .rp-showcase .showcase-trust li { padding-inline: 5px }
+  .rp-showcase .showcase-trust span { line-height: 1.2 }
+}

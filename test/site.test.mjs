@@ -88,6 +88,13 @@ test('English and Indonesian homepages expose three responsive photos and access
     assert.equal([...section.matchAll(/<button\b[^>]*\sdata-jump=/g)].length, 3)
     assert.match(section, /<button\b[^>]*\sdata-pause\s[^>]*aria-label="[^"]+"/)
     assert.doesNotMatch(section, /<video\b/)
+    const actionGroups = [...section.matchAll(/<div class="showcase-actions">([\s\S]*?)<\/div>/g)]
+    assert.equal(actionGroups.length, 3)
+    for (const [, actions] of actionGroups) {
+      assert.equal([...actions.matchAll(/<a\b[^>]*href="[^"]+"/g)].length, 2)
+    }
+    assert.match(section, /<ul class="showcase-trust" aria-label="[^"]+"/)
+    assert.equal([...section.matchAll(/<template data-slide-photo>/g)].length, 2)
     const photos = [...section.matchAll(/<picture>([\s\S]*?)<\/picture>/g)].map(match => match[1])
     assert.equal(photos.length, 3)
     for (const photo of photos) {
