@@ -31,7 +31,7 @@ export default async function handler(req,res) {
   const token=process.env.RESEND_API_KEY
   if (!token) return send(503)
   const payload={
-    from:FROM,to:TO,subject:'[Retreat Partners] Villa ROI preview — '+fields.Name,
+    from:FROM,to:TO,subject:'[Retreat Partners] Villa package request — '+fields.Name,
     text:'Villa retreat add-on enquiry via retreatpartners.id\n\n'+Object.entries(fields).map(([k,v])=>k+': '+v).join('\n'),
     ...(fields.Email?{reply_to:fields.Email}:{})
   }

@@ -44,10 +44,13 @@ export function bookingContext(data, endpoint) {
   // in the note. Never derive email recipients, prices or access from user input.
   const details = brief.split('\n').filter(line => /^(Agency size or monthly volume|Target retreat style|Who is travelling\?|Age ranges|Preferred setting|Key priority|Sessions you will lead|Villa or area, if booked|Course or certification|Ticket tiers and target enrolment): .{1,58}$/.test(line))
   requireValid(details.length <= 3, 'details')
+  const message = data.message ?? ''
+  requireValid(typeof message === 'string' && message.length <= 500 && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(message), 'message')
   const summary = [
     'Source: ' + path, 'Profile: ' + organiserType, ...details,
     'Services: ' + (services.join(', ') || 'discuss'), 'Branding: ' + branding,
     'Booking support: ' + bookingSupport, platform.trim() && 'Platform: ' + platform.trim(),
+    message.trim() && 'Question: ' + message.trim().replace(/\s+/g, ' '),
   ].filter(Boolean).join('\n')
   return {profile, sourcePath: path, organiserType, lang, services: [...services], branding,
     bookingSupport, platform: platform.trim(), brief: summary}

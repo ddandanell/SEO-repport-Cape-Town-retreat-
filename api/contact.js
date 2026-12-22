@@ -51,10 +51,10 @@ export default async function handler(req,res) {
   }
   if (context) fields['Retreat brief']='\n'+context.brief
   else if (agencyEnquiry) fields['Retreat brief']=clean(body.brief,800)
-  const subject=agencyEnquiry?'Agency package enquiry':'Partner call requested'
+  const subject=agencyEnquiry?'Agency package enquiry':'Retreat enquiry'
   const text=subject+' via retreatpartners.id\n\n'+Object.entries(fields)
     .map(([k,v])=>k+': '+(v||'Open')).join('\n')
-  const payload={from:FROM,to:TO,subject:'[Retreat Partners] '+(agencyEnquiry?'Agency package enquiry':'Partner call request')+' — '+name,
+  const payload={from:FROM,to:TO,subject:'[Retreat Partners] '+(agencyEnquiry?'Agency package enquiry':'Retreat enquiry')+' — '+name,
     text,...(email?{reply_to:reply}:{})}
   const key=createHash('sha256').update(JSON.stringify(payload)).digest('hex')
   try {
