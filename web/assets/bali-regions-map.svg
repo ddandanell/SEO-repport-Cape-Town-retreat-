@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" width="680" height="390" fill="none">
+  <defs>
+    <radialGradient id="rp-island-glow" cx="56%" cy="58%" r="58%">
+      <stop offset="0%" stop-color="#edd5a8" stop-opacity="0.18"/>
+      <stop offset="65%" stop-color="#1d3c2e" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b1a14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rp-coast-fill" x1="90" y1="70" x2="590" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#183529"/>
+      <stop offset="55%" stop-color="#142d22"/>
+      <stop offset="100%" stop-color="#0f231a"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="680" height="390" rx="20" fill="#0b1a14"/>
+  <rect x="0.75" y="0.75" width="678.5" height="388.5" rx="19.25" stroke="#edd5a8" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect width="680" height="390" rx="20" fill="url(#rp-island-glow)"/>
+
+  <!-- Subtle meridian latitude/longitude hairline reference -->
+  <g stroke="#edd5a8" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 110h680M0 215h680M0 315h680"/>
+    <path d="M165 0v390M345 0v390M525 0v390"/>
+  </g>
+
+  <!-- Stylized Bali Island Coastline & Southern Bukit Peninsula -->
+  <path d="M74 128 C102 106, 152 104, 198 112 C248 120, 294 92, 356 88 C418 84, 478 102, 536 124 C578 140, 608 166, 598 192 C589 216, 545 224, 502 230 C464 235, 434 252, 412 276 C399 290, 396 306, 411 320 C425 332, 416 349, 391 352 C366 355, 344 344, 338 327 C334 313, 349 300, 352 286 C355 271, 335 256, 304 242 C264 224, 214 212, 168 194 C124 176, 86 164, 68 146 C61 139, 64 134, 74 128 Z"
+        fill="url(#rp-coast-fill)" stroke="#edd5a8" stroke-opacity="0.46" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- Nusa Penida / Lembongan silhouette -->
+  <path d="M484 274 C504 266, 532 275, 542 293 C548 305, 536 318, 515 316 C494 314, 476 298, 478 283 C479 278, 481 276, 484 274 Z"
+        fill="#132a20" stroke="#edd5a8" stroke-opacity="0.28" stroke-width="1.2"/>
+
+  <!-- Volcanic highland topographic contours (Mount Batukaru -> Batur -> Agung) -->
+  <g stroke="#edd5a8" stroke-opacity="0.16" stroke-width="1.1" fill="none">
+    <path d="M162 146 C220 132, 316 112, 422 126 C482 134, 530 156, 548 178 C516 196, 444 202, 368 206 C290 210, 206 184, 162 146 Z"/>
+    <path d="M254 146 C312 130, 392 128, 468 146 C494 153, 506 166, 492 178 C456 188, 378 190, 312 180 C272 174, 244 158, 254 146 Z"/>
+    <ellipse cx="454" cy="156" rx="34" ry="16"/>
+  </g>
+
+  <!-- Operational coordination routes from Denpasar HQ -->
+  <g stroke="#edd5a8" stroke-opacity="0.48" stroke-width="1.35" stroke-dasharray="3.5 4.5" stroke-linecap="round">
+    <path d="M380 258 Q372 218 368 184"/>
+    <path d="M380 258 Q352 252 330 244"/>
+    <path d="M380 258 Q360 266 346 268"/>
+    <path d="M380 258 Q378 296 362 334"/>
+    <path d="M380 258 Q396 254 408 250"/>
+  </g>
+
+  <!-- Active Villa Zones -->
+  <!-- Ubud -->
+  <g transform="translate(368 184)">
+    <circle r="9" fill="#edd5a8" fill-opacity="0.16"/>
+    <circle r="4" fill="#edd5a8"/>
+    <text x="14" y="-3" fill="#fbf9f3" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Ubud</text>
+    <text x="14" y="12" fill="#b9c8be" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">VALLEY &amp; JUNGLE ESTATES</text>
+  </g>
+
+  <!-- Canggu -->
+  <g transform="translate(330 244)">
+    <circle r="8" fill="#edd5a8" fill-opacity="0.15"/>
+    <circle r="3.8" fill="#edd5a8"/>
+    <text x="-13" y="-4" text-anchor="end" fill="#fbf9f3" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Canggu</text>
+    <text x="-13" y="10" text-anchor="end" fill="#b9c8be" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">TRAINING &amp; SURF VILLAS</text>
+  </g>
+
+  <!-- Seminyak -->
+  <g transform="translate(346 268)">
+    <circle r="3.5" fill="#edd5a8" fill-opacity="0.88"/>
+    <text x="-12" y="4" text-anchor="end" fill="#dce5de" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Seminyak</text>
+  </g>
+
+  <!-- Sanur -->
+  <g transform="translate(408 250)">
+    <circle r="3.5" fill="#edd5a8" fill-opacity="0.88"/>
+    <text x="11" y="4" fill="#dce5de" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Sanur</text>
+  </g>
+
+  <!-- Uluwatu -->
+  <g transform="translate(362 334)">
+    <circle r="8.5" fill="#edd5a8" fill-opacity="0.16"/>
+    <circle r="3.8" fill="#edd5a8"/>
+    <text x="-14" y="2" text-anchor="end" fill="#fbf9f3" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600">Uluwatu</text>
+    <text x="-14" y="16" text-anchor="end" fill="#b9c8be" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">CLIFFTOP ESTATES</text>
+  </g>
+
+  <!-- Denpasar HQ (Primary Hub) -->
+  <g transform="translate(380 258)">
+    <circle r="15" stroke="#c97a57" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle r="9" fill="#c97a57" fill-opacity="0.28"/>
+    <circle r="4.8" fill="#edd5a8" stroke="#0b1a14" stroke-width="1.5"/>
+    <rect x="16" y="8" width="176" height="38" rx="8" fill="#132b21" stroke="#edd5a8" stroke-opacity="0.38"/>
+    <text x="26" y="24" fill="#edd5a8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" font-weight="600" letter-spacing="1.1">DENPASAR HQ · PANJER</text>
+    <text x="26" y="38" fill="#fbf9f3" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="500">Project &amp; Kitchen Dispatch</text>
+  </g>
+
+  <!-- Top-left map legend caption -->
+  <text x="28" y="36" fill="#edd5a8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="600" letter-spacing="1.8">BALI OPERATIONS COVERAGE · WITA (UTC+8)</text>
+  <text x="28" y="55" fill="#c6d3ca" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">On-site villa checks, private chefs, coaches &amp; drivers dispatched across South &amp; Central Bali</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 124" width="560" height="124" fill="none">
+  <rect width="560" height="124" rx="14" fill="#ebe5d6" fill-opacity="0.72"/>
+  <rect x="0.6" y="0.6" width="558.8" height="122.8" rx="13.4" stroke="#12261e" stroke-opacity="0.12" stroke-width="1.2"/>
+  <!-- Horizon baseline -->
+  <path d="M36 92h488" stroke="#12261e" stroke-opacity="0.2" stroke-width="1.2"/>
+  <!-- Solar trajectory arc -->
+  <path d="M64 92 C 166 14, 394 14, 496 92" stroke="#6a531d" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+  <!-- Dawn node (06:30) -->
+  <g transform="translate(64 92)">
+    <circle r="5" fill="#fcfaf5" stroke="#6a531d" stroke-width="1.8"/>
+    <text y="20" text-anchor="middle" fill="#12261e" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600" letter-spacing="1">06:30 DAWN</text>
+  </g>
+  <!-- Morning movement node (08:30) -->
+  <g transform="translate(172 48)">
+    <circle r="4" fill="#6a531d" fill-opacity="0.75"/>
+  </g>
+  <!-- Zenith node (12:30) -->
+  <g transform="translate(280 33)">
+    <circle r="11" fill="#6a531d" fill-opacity="0.14"/>
+    <circle r="5.5" fill="#9e5538"/>
+    <path d="M0 -13v-4M9 -9l3-3M-9 -9l-3-3" stroke="#6a531d" stroke-width="1.4" stroke-linecap="round"/>
+    <text y="24" text-anchor="middle" fill="#12261e" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600" letter-spacing="1">12:30 VILLA LUNCH</text>
+  </g>
+  <!-- Afternoon recovery node (16:30) -->
+  <g transform="translate(388 48)">
+    <circle r="4" fill="#6a531d" fill-opacity="0.75"/>
+  </g>
+  <!-- Dusk node (20:00) -->
+  <g transform="translate(496 92)">
+    <circle r="5" fill="#12261e" stroke="#6a531d" stroke-width="1.6"/>
+    <text y="20" text-anchor="middle" fill="#12261e" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="600" letter-spacing="1">20:00 EVENING</text>
+  </g>
+</svg>
