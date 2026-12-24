@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
-import handler, {isBaliInboxRecipient} from '../api/inbound.js';
+import handler, {resolveInboxRecipient} from '../api/inbound.js';
 
 const BALI='hello@retreatpartners.id';
 const CT='hello@retreatpartners.co.za';
@@ -21,7 +21,7 @@ function response(){
 }
 async function run(t,data,email,opts={}){
  const calls=[];
- const env={RESEND_WEBHOOK_SECRET:SIGNING_KEY,RESEND_INBOUND_API_KEY:FAKE_KEY,INBOUND_FORWARD_TO:'bali@mychef.id'};
+ const env={RESEND_WEBHOOK_SECRET:SIGNING_KEY,RESEND_INBOUND_API_KEY:FAKE_KEY,RETREAT_INBOUND_FORWARD_TO:'owner@example.net'};
  const saved=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
  Object.assign(process.env,env);
  const mock=t.mock.method(globalThis,'fetch',async (url,options={})=>{
@@ -40,28 +40,33 @@ async function run(t,data,email,opts={}){
  }
 }
 
-test('recipient isolation accepts only an exact Bali destination',()=>{
- for(const to of [[BALI],['HELLO@RETREATPARTNERS.ID'],['Bali Inbox <hello@retreatpartners.id>']])assert.equal(isBaliInboxRecipient({to}),true);
- for(const to of [[CT],[BALI,CT],[],undefined,['hello+tag@retreatpartners.id'],['hello@retreatpartners.id.attacker.example']])assert.equal(isBaliInboxRecipient({to}),false);
- assert.equal(isBaliInboxRecipient({to:[BALI],received_for:[CT]}),false);
- assert.equal(isBaliInboxRecipient({headers:{to:BALI}}),false);
+test('recipient isolation accepts only supported exact brand destinations',()=>{
+ for(const to of [[BALI],['HELLO@RETREATPARTNERS.ID'],['Bali Inbox <hello@retreatpartners.id>']])assert.equal(resolveInboxRecipient({to}),BALI);
+ assert.equal(resolveInboxRecipient({to:[CT]}),CT);
+ for(const to of [[BALI,CT],[],undefined,['hello+tag@retreatpartners.id'],['hello@retreatpartners.id.attacker.example'],['hello@other.example']])assert.equal(resolveInboxRecipient({to}),'');
+ assert.equal(resolveInboxRecipient({to:[BALI],received_for:[CT]}),'');
+ assert.equal(resolveInboxRecipient({headers:{to:BALI}}),'');
 });
 
-test('Bali event may be forwarded only after fresh recipient check',async t=>{
- const {res,calls}=await run(t,{to:[BALI]},{to:[BALI],from:'sender@example.net',subject:'Synthetic test'});
- assert.equal(res.statusCode,200);
- assert.equal(res.body.forwardedId,'synthetic-forward');
- assert.equal(calls.length,3);
- const sent=JSON.parse(calls[2].options.body);
- assert.deepEqual(sent.to,['bali@mychef.id']);
- assert.match(sent.from,/@retreatpartners\.id>/);
+test('both brands use their own sender, preserve reply-to, and forward only to configured owner',async t=>{
+ for(const inbox of [BALI,CT]){
+  const {res,calls}=await run(t,{to:[inbox]},{to:[inbox],from:'Customer <sender@example.net>',subject:'Synthetic test'});
+  assert.equal(res.statusCode,200);
+  assert.equal(res.body.forwardedId,'synthetic-forward');
+  assert.equal(calls.length,3);
+  const sent=JSON.parse(calls[2].options.body);
+  assert.deepEqual(sent.to,['owner@example.net']);
+  assert.ok(sent.from.endsWith('<'+inbox+'>'));
+  assert.equal(sent.reply_to,'sender@example.net');
+  assert.ok(sent.html.includes('Forwarded message · '+inbox.split('@')[1]));
+ }
 });
 
-test('Cape Town and mixed-recipient events are ignored prior to fetching email content',async t=>{
- for(const to of [[CT],[BALI,CT],[],undefined]){
+test('mixed and unrelated recipient events ignored before fetching body',async t=>{
+ for(const to of [[BALI,CT],['other@example.net'],[],undefined]){
   const {res,calls}=await run(t,{to},{to:[CT]});
   assert.equal(res.statusCode,200);
-  assert.deepEqual(res.body,{ok:true,skipped:'non_bali_recipient'});
+  assert.deepEqual(res.body,{ok:true,skipped:'unsupported_recipient'});
   assert.equal(calls.length,0);
  }
 });
@@ -69,7 +74,7 @@ test('Cape Town and mixed-recipient events are ignored prior to fetching email c
 test('unexpected fetched recipient is blocked before attachment retrieval or sending',async t=>{
  for(const to of [[CT],[BALI,CT],undefined]){
   const {res,calls}=await run(t,{to:[BALI]},{to,headers:{to:BALI}});
-  assert.deepEqual(res.body,{ok:true,skipped:'non_bali_recipient'});
+  assert.deepEqual(res.body,{ok:true,skipped:'unsupported_recipient'});
   assert.equal(calls.length,1);
   assert.equal(calls[0].options.method,undefined);
  }
@@ -85,4 +90,12 @@ test('invalid webhook signature remains blocked',async t=>{
  const {res,calls}=await run(t,{to:[BALI]},{to:[BALI]},{badSignature:true});
  assert.equal(res.statusCode,401);
  assert.equal(calls.length,0);
+});
+
+test('forwarding recipient has no legacy fallback',async()=>{
+ const {parseForwardTo}=await import('../api/inbound.js');
+ assert.deepEqual(parseForwardTo(''),[]);
+ assert.deepEqual(parseForwardTo('owner@example.net,other@example.net'),[]);
+ assert.deepEqual(parseForwardTo(BALI),[]);
+ assert.deepEqual(parseForwardTo('owner@example.net'),['owner@example.net']);
 });
