@@ -60,6 +60,14 @@ function firstEmail(value){
  }
  return extractEmail(value);
 }
+// Resend's email.received webhook is account-wide. Forward only messages
+// addressed exclusively to the Bali inbox; fail closed on absent or mixed
+// routing data, and never infer the destination from user-controlled headers.
+export function isBaliInboxRecipient(message={}){
+ const to=asList(message.to).map(value=>extractEmail(value).toLowerCase());
+ const forwardedFor=asList(message.received_for).map(value=>extractEmail(value).toLowerCase());
+ return to.length>0&&to.every(value=>value===INBOX)&&forwardedFor.every(value=>value===INBOX);
+}
 export function parseForwardTo(value=process.env.INBOUND_FORWARD_TO||DEFAULT_TO){
  return String(value||DEFAULT_TO).split(',').map(part=>part.trim()).filter(Boolean);
 }
@@ -286,6 +294,10 @@ export default async function handler(req,res){
   json(res,400,{ok:false,error:'Missing email_id'});
   return;
  }
+ if(!isBaliInboxRecipient(event.data)){
+  json(res,200,{ok:true,skipped:'non_bali_recipient'});
+  return;
+ }
  const key=apiKey();
  if(!key){
   console.error('RESEND_INBOUND_API_KEY is not configured');
@@ -306,6 +318,12 @@ export default async function handler(req,res){
   return;
  }
  const email=received.payload||{};
+ // Revalidate provider-returned recipient before reading attachments or
+ // sending. The dedicated Resend inbox still retains skipped messages.
+ if(!isBaliInboxRecipient(email)){
+  json(res,200,{ok:true,skipped:'non_bali_recipient'});
+  return;
+ }
  if(shouldSkipLoop(email)){
   json(res,200,{ok:true,skipped:'loop'});
   return;
