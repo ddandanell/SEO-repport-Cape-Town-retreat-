@@ -1,8 +1,9 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
 
-const FROM='Retreat Partners Inbox <hello@retreatpartners.id>';
-const INBOX='hello@retreatpartners.id';
-const DEFAULT_TO='bali@mychef.id';
+const INBOXES=new Map([
+ ['hello@retreatpartners.id','Retreat Partners Bali'],
+ ['hello@retreatpartners.co.za','Retreat Partners Cape Town']
+]);
 const FORWARD_HEADER='x-retreatpartners-forwarded';
 const MAX_ATTACHMENT_BYTES=5*1024*1024;
 const SVIX_TOLERANCE_SEC=5*60;
@@ -60,8 +61,19 @@ function firstEmail(value){
  }
  return extractEmail(value);
 }
-export function parseForwardTo(value=process.env.INBOUND_FORWARD_TO||DEFAULT_TO){
- return String(value||DEFAULT_TO).split(',').map(part=>part.trim()).filter(Boolean);
+// Resend's email.received webhook is account-wide. Route only the two
+// explicitly supported Retreat Partners inboxes, and fail closed on
+// absent/mixed recipients. Never infer routing from message headers.
+export function resolveInboxRecipient(message={}){
+ const to=asList(message.to).map(value=>extractEmail(value).toLowerCase());
+ const forwardedFor=asList(message.received_for).map(value=>extractEmail(value).toLowerCase());
+ const inbox=to[0];
+ return INBOXES.has(inbox)&&to.every(value=>value===inbox)&&forwardedFor.every(value=>value===inbox)?inbox:'';
+}
+export function parseForwardTo(value=process.env.RETREAT_INBOUND_FORWARD_TO){
+ const to=String(value||'').trim();
+ // The owner authorized one private forwarding address. No legacy fallback.
+ return /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(to)&&!INBOXES.has(to.toLowerCase())?[to]:[];
 }
 function decodeSecret(secret){
  const raw=String(secret||'').trim();
@@ -116,7 +128,7 @@ export function shouldSkipLoop(email={}){
  if(headerValue(headers,FORWARD_HEADER)==='1')return 'loop';
  const sender=extractEmail(email.from||headerValue(headers,'from')).toLowerCase();
  const subject=String(email.subject||headerValue(headers,'subject')||'');
- if(sender===INBOX&&(subject.startsWith('[Fwd:')||isAutoForwardLoop(headers)))return 'loop';
+ if(INBOXES.has(sender)&&(subject.startsWith('[Fwd:')||isAutoForwardLoop(headers)))return 'loop';
  return '';
 }
 function formatAddressList(value){
@@ -125,7 +137,10 @@ function formatAddressList(value){
 function originalDate(email){
  return String(email.created_at||headerValue(email.headers,'date')||'').trim();
 }
-export function buildForwardPayload(email={},attachments=[]){
+export function buildForwardPayload(email={},attachments=[],inbox=resolveInboxRecipient(email)){
+ if(!INBOXES.has(inbox))throw new Error('Unsupported Retreat Partners inbox');
+ const brand=INBOXES.get(inbox);
+ const domain=inbox.split('@')[1];
  const originalFrom=String(email.from||headerValue(email.headers,'from')||'').trim();
  const originalTo=formatAddressList(email.to)||headerValue(email.headers,'to');
  const replySource=asList(email.reply_to).length?email.reply_to:originalFrom;
@@ -137,7 +152,7 @@ export function buildForwardPayload(email={},attachments=[]){
   ?String(email.html)
   :'<pre style="white-space:pre-wrap;font-family:Georgia,serif;margin:0">'+escapeHtml(textBody)+'</pre>';
  const payload={
-  from:FROM,
+  from:brand+' Inbox <'+inbox+'>',
   to:parseForwardTo(),
   reply_to:replyTo||undefined,
   subject,
@@ -148,7 +163,7 @@ export function buildForwardPayload(email={},attachments=[]){
   },
   html:'<div style="font-family:Georgia,serif;color:#143c30">'+
    '<div style="background:#faf8f0;border:1px solid #e6e1d4;padding:16px 18px;margin:0 0 20px">'+
-   '<p style="margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase">Forwarded message · retreatpartners.id</p>'+
+   '<p style="margin:0 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase">Forwarded message · '+escapeHtml(domain)+'</p>'+
    '<p style="margin:0"><strong>From:</strong> '+escapeHtml(originalFrom||'Unknown')+'</p>'+
    '<p style="margin:4px 0 0"><strong>To:</strong> '+escapeHtml(originalTo||'Unknown')+'</p>'+
    '<p style="margin:4px 0 0"><strong>Date:</strong> '+escapeHtml(date||'Unknown')+'</p>'+
@@ -286,6 +301,11 @@ export default async function handler(req,res){
   json(res,400,{ok:false,error:'Missing email_id'});
   return;
  }
+ const inbox=resolveInboxRecipient(event.data);
+ if(!inbox){
+  json(res,200,{ok:true,skipped:'unsupported_recipient'});
+  return;
+ }
  const key=apiKey();
  if(!key){
   console.error('RESEND_INBOUND_API_KEY is not configured');
@@ -306,17 +326,23 @@ export default async function handler(req,res){
   return;
  }
  const email=received.payload||{};
+ // Revalidate provider-returned recipient before reading attachments or
+ // sending. The dedicated Resend inbox still retains skipped messages.
+ if(resolveInboxRecipient(email)!==inbox){
+  json(res,200,{ok:true,skipped:'unsupported_recipient'});
+  return;
+ }
  if(shouldSkipLoop(email)){
   json(res,200,{ok:true,skipped:'loop'});
   return;
  }
- const attachments=await loadAttachments(emailId,key,email);
- const payload=buildForwardPayload(email,attachments);
- const recipients=payload.to;
+ const recipients=parseForwardTo();
  if(!recipients.length){
   json(res,500,{ok:false,error:'Inbound forwarding is unavailable'});
   return;
  }
+ const attachments=await loadAttachments(emailId,key,email);
+ const payload=buildForwardPayload(email,attachments,inbox);
  try{
   const response=await fetch('https://api.resend.com/emails',{
    method:'POST',
